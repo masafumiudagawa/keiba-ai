@@ -9,6 +9,10 @@ import pandas as pd
 import numpy as np
 import requests as http_requests
 
+from backend.core.research import (
+    load_research, race_content_score, training_score, expert_points, expert_score, review_score,
+)
+
 router = APIRouter()
 
 RACES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "races")
@@ -143,7 +147,7 @@ def get_features(race_id: str):
     jockey = pd.DataFrame()
     jockey_path = os.path.join(COMMON_DIR, "jockey_stats.csv")
     if os.path.exists(jockey_path):
-        jockey = pd.read_csv(jockey_path, encoding="utf-8-sig")
+        jockey = pd.read_csv(jockey_path, encoding="utf-8-sig").fillna(0)
     youtube = _load_csv(race_id, "youtube.csv")
     news = _load_csv(race_id, "news.csv")
     training = _load_csv(race_id, "training.csv")
@@ -165,6 +169,11 @@ def get_features(race_id: str):
 
     # 枠番バイアス（config.jsonから取得）
     gate_bias = trends.get("gate_bias", {})
+
+    # 定性リサーチ（レース内容・追切・予想家・総合レビュー）
+    research = load_research(_race_dir(race_id))
+    has_research = bool(research["horses"] or research["experts"] or research["reviews"])
+    ex_pts = expert_points(research["experts"])
 
     horses = []
     if entries.empty:
@@ -403,6 +412,20 @@ def get_features(race_id: str):
                 "popularity": int(odds_df[odds_df["horse_name"].str.strip() == name.strip()].iloc[0].get("popularity", 0)) if not odds_df.empty and name.strip() in odds_df["horse_name"].str.strip().values else 0,
             },
         }
+        if has_research:
+            rh = research["horses"].get(name, {})
+            rv = research["reviews"].get(name, {})
+            # 26. レース内容: 着順を不利・展開・ペースで補正した近5走評価
+            horse["scores"]["race_content"] = race_content_score(rh, config.get("surface", "芝"))
+            # 27. 追切評価: 1週前→最終の内容と上積み（A〜D + 上昇/下降）
+            horse["scores"]["training_grade"] = training_score(rh)
+            # 28. 予想家コンセンサス: 各予想家の印をポイント化
+            horse["scores"]["expert_consensus"] = expert_score(name, ex_pts)
+            # 29. 総合レビュー評価: 全情報を踏まえた定性評価 S〜D
+            horse["scores"]["review_grade"] = review_score(rv)
+            horse["raw"]["review_grade"] = rv.get("grade", "")
+            horse["raw"]["training_grade"] = (rh.get("training") or {}).get("grade", "")
+            horse["raw"]["expert_marks"] = ex_pts.get(name, {}).get("counts", {})
         horses.append(horse)
 
     # ── フィールド内正規化: 外れ値を抑制 ──
@@ -432,7 +455,92 @@ def get_features(race_id: str):
 
     weather_info = weather.iloc[-1].to_dict() if not weather.empty else {}
 
-    return {"features": horses, "config": config, "weather": weather_info}
+    def _sanitize(o, in_scores=False):
+        """NaN/inf を JSON 化できる値へ（スコアは0、その他は None / 空文字）"""
+        if isinstance(o, dict):
+            return {k: _sanitize(v, in_scores or k == "scores") for k, v in o.items()}
+        if isinstance(o, list):
+            return [_sanitize(v, in_scores) for v in o]
+        if isinstance(o, (float, np.floating)):
+            f = float(o)
+            if np.isnan(f) or np.isinf(f):
+                return 0.0 if in_scores else None
+            return f
+        if isinstance(o, np.integer):
+            return int(o)
+        if isinstance(o, str) and o.strip().lower() in ("nan", "none"):
+            return ""
+        return o
+
+    return _sanitize({"features": horses, "config": config, "weather": weather_info})
+
+
+# ── 出走馬レビュー（定性リサーチ）──
+
+@router.get("/races/{race_id}/research")
+def get_research(race_id: str):
+    """出走馬ごとのレース内容・追切・予想家の印・総合レビューをまとめて返す。"""
+    research = load_research(_race_dir(race_id))
+    entries = _load_csv(race_id, "entries.csv")
+    experts = research["experts"]
+    ex_list = experts.get("experts") or []
+    ex_pts = expert_points(experts)
+
+    def _clean(v):
+        if isinstance(v, float) and np.isnan(v):
+            return None
+        if isinstance(v, (np.integer,)):
+            return int(v)
+        if isinstance(v, (np.floating,)):
+            return float(v)
+        return v
+
+    horses = []
+    names = list(entries["horse_name"].dropna()) if not entries.empty else list(research["horses"].keys())
+    for name in names:
+        e = entries[entries["horse_name"] == name].iloc[0].to_dict() if not entries.empty else {}
+        rh = research["horses"].get(name, {})
+        rv = research["reviews"].get(name, {})
+        opinions = []
+        for ex in ex_list:
+            mark = (ex.get("marks") or {}).get(name)
+            if mark:
+                opinions.append({
+                    "name": ex.get("name"), "type": ex.get("type"), "mark": mark,
+                    "reason": ex.get("reason") if ex.get("honmei") == name else None,
+                    "source": ex.get("source"),
+                })
+        odds = (experts.get("odds") or {}).get(name, {})
+        horses.append({
+            "horse_name": name,
+            "entry": {k: _clean(v) for k, v in e.items()},
+            "profile": rh.get("profile", {}),
+            "races": rh.get("races", []),
+            "training": rh.get("training", {}),
+            "notes": rh.get("notes", []),
+            "review": rv,
+            "opinions": opinions,
+            "expert_points": ex_pts.get(name, {}),
+            "odds": odds,
+            "scores": {
+                "race_content": race_content_score(rh, _load_config(race_id).get("surface", "芝")),
+                "training_grade": training_score(rh),
+                "expert_consensus": expert_score(name, ex_pts),
+                "review_grade": review_score(rv),
+            },
+        })
+
+    return {
+        "config": _load_config(race_id),
+        "horses": horses,
+        "experts": [{k: v for k, v in ex.items() if k != "marks"} | {"marks": ex.get("marks", {})} for ex in ex_list],
+        "odds_fetched_at": experts.get("odds_fetched_at"),
+        "weather": experts.get("weather", {}),
+        "pace_forecast": experts.get("pace_forecast", {}),
+        "trends": experts.get("trends", []),
+        "track_bias": experts.get("track_bias"),
+        "conclusion": research["conclusion"],
+    }
 
 
 # ── 馬画像 API ──

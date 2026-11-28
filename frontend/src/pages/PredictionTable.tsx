@@ -25,6 +25,11 @@ const WEIGHT_GROUPS = [
   { key: 'trainer', label: '厩舎', scores: ['trainer_score'] },
   { key: 'weight', label: '体重', scores: ['weight_trend'] },
   { key: 'gate', label: '枠番', scores: ['gate_bias', 'exchange_bonus'] },
+  // 定性リサーチ（research/*.json があるレースのみ値が入る）
+  { key: 'content', label: '内容', scores: ['race_content'] },
+  { key: 'oikiri', label: '追切', scores: ['training_grade'] },
+  { key: 'expert', label: '予想家', scores: ['expert_consensus'] },
+  { key: 'review', label: '総評', scores: ['review_grade'] },
 ]
 // scoreキー → グループキーの逆引きマップ
 const SCORE_TO_GROUP: Record<string, string> = {}
@@ -35,11 +40,13 @@ const WEIGHT_CATEGORIES = WEIGHT_GROUPS.map(g => ({ key: g.key, label: g.label }
 
 const PRESETS: Record<string, Record<string, number>> = {
   standard: Object.fromEntries(WEIGHT_GROUPS.map(g => [g.key, 1.0])),
-  data: { age:1,recent:1.3,g1:1.3,winrate:1.2,distance:1.2,venue:1,jockey:1,last3f:1.5,speed:1.5,pedigree:1,opinion:0.3,training:0.8,style:1,h2h:1.2,rest:1,trainer:0.8,weight:1,gate:1 },
-  upset: { age:0.5,recent:0.5,g1:0.3,winrate:0.5,distance:1,venue:1.5,jockey:0.5,last3f:2,speed:1.5,pedigree:1.2,opinion:0.2,training:1.5,style:1.5,h2h:0.5,rest:1.2,trainer:0.5,weight:1,gate:1.5 },
-  pedigree: { age:0.8,recent:0.8,g1:1,winrate:0.8,distance:1.3,venue:1,jockey:0.8,last3f:1,speed:1,pedigree:2,opinion:0.3,training:0.8,style:1,h2h:0.8,rest:1,trainer:1,weight:1,gate:1 },
-  jockey: { age:1,recent:1,g1:1,winrate:1,distance:1,venue:1.2,jockey:2,last3f:1,speed:1,pedigree:0.8,opinion:0.5,training:1.2,style:1,h2h:1,rest:1,trainer:1.2,weight:1,gate:1 },
-  course: { age:0.8,recent:1,g1:0.8,winrate:1,distance:1.8,venue:2,jockey:1,last3f:1.2,speed:1,pedigree:1.3,opinion:0.3,training:1,style:1.2,h2h:1,rest:1,trainer:1,weight:1,gate:1.5 },
+  data: { age:1,recent:1.3,g1:1.3,winrate:1.2,distance:1.2,venue:1,jockey:1,last3f:1.5,speed:1.5,pedigree:1,opinion:0.3,training:0.8,style:1,h2h:1.2,rest:1,trainer:0.8,weight:1,gate:1,content:1,oikiri:0.8,expert:0.3,review:0.5 },
+  upset: { age:0.5,recent:0.5,g1:0.3,winrate:0.5,distance:1,venue:1.5,jockey:0.5,last3f:2,speed:1.5,pedigree:1.2,opinion:0.2,training:1.5,style:1.5,h2h:0.5,rest:1.2,trainer:0.5,weight:1,gate:1.5,content:1.8,oikiri:1.5,expert:0.2,review:1 },
+  pedigree: { age:0.8,recent:0.8,g1:1,winrate:0.8,distance:1.3,venue:1,jockey:0.8,last3f:1,speed:1,pedigree:2,opinion:0.3,training:0.8,style:1,h2h:0.8,rest:1,trainer:1,weight:1,gate:1,content:1,oikiri:0.8,expert:0.3,review:0.8 },
+  jockey: { age:1,recent:1,g1:1,winrate:1,distance:1,venue:1.2,jockey:2,last3f:1,speed:1,pedigree:0.8,opinion:0.5,training:1.2,style:1,h2h:1,rest:1,trainer:1.2,weight:1,gate:1,content:1,oikiri:1.2,expert:0.5,review:1 },
+  course: { age:0.8,recent:1,g1:0.8,winrate:1,distance:1.8,venue:2,jockey:1,last3f:1.2,speed:1,pedigree:1.3,opinion:0.3,training:1,style:1.2,h2h:1,rest:1,trainer:1,weight:1,gate:1.5,content:1.2,oikiri:1,expert:0.3,review:1 },
+  // レース内容・追切・総評を重視（数字だけで判断しない）
+  insight: { age:0.8,recent:0.6,g1:1,winrate:0.8,distance:1,venue:1,jockey:1,last3f:1,speed:1,pedigree:0.8,opinion:0.3,training:0.3,style:1,h2h:0.8,rest:1,trainer:0.8,weight:1,gate:1,content:2,oikiri:1.5,expert:1,review:1.5 },
 }
 
 interface Recent { date:string;venue:string;race:string;dist:number;finish:number|string;grade:string;time:string;last3f:string;passing:string }
@@ -109,7 +116,7 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
       </div>
       {showWeights&&<div className="bg-white rounded-xl border border-slate-200 p-3 mb-3 shadow-sm">
         <div className="flex flex-wrap gap-1.5 mb-2 pb-2 border-b border-slate-100">
-          {[['standard','標準'],['data','データ重視'],['pedigree','血統重視'],['jockey','騎手重視'],['course','コース重視'],['upset','穴馬発掘']].map(([k,l])=>(<button key={k} onClick={()=>setWeights(PRESETS[k])} className="px-2 py-1 rounded text-xs bg-slate-50 border border-slate-200 hover:bg-blue-50">{l}</button>))}
+          {[['standard','標準'],['insight','内容重視'],['data','データ重視'],['pedigree','血統重視'],['jockey','騎手重視'],['course','コース重視'],['upset','穴馬発掘']].map(([k,l])=>(<button key={k} onClick={()=>setWeights(PRESETS[k])} className="px-2 py-1 rounded text-xs bg-slate-50 border border-slate-200 hover:bg-blue-50">{l}</button>))}
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5">
           {WEIGHT_CATEGORIES.map(c=>(<div key={c.key} className="flex items-center gap-1"><span className="text-[10px] text-slate-500 w-8 shrink-0">{c.label}</span><input type="range" min="0" max="2" step="0.1" value={weights[c.key]??1} onChange={e=>setWeights({...weights,[c.key]:parseFloat(e.target.value)})} className="flex-1 h-2 accent-blue-600"/><span className={`text-[10px] font-mono w-6 text-right ${(weights[c.key]??1)!==1?'text-blue-700 font-bold':'text-slate-400'}`}>{(weights[c.key]??1).toFixed(1)}</span></div>))}

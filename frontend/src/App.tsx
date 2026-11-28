@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import PredictionTable from './pages/PredictionTable'
 import RaceSimulation from './pages/RaceSimulation'
 import BettingOptimizer from './pages/BettingOptimizer'
+import HorseReviews from './pages/HorseReviews'
 
 interface RaceInfo { id: string; name: string; date: string; venue: string; distance: number; surface: string; grade: string }
 
 const TABS = [
   { id: 'prediction', label: '予測一覧', icon: '📊' },
+  { id: 'reviews', label: '出走馬レビュー', icon: '📝' },
   { id: 'simulation', label: 'シミュレーション', icon: '🏇' },
   { id: 'betting', label: '買い目最適化', icon: '💰' },
 ] as const
@@ -21,10 +23,13 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/races').then(r => r.json()).then(d => {
-      setRaces(d.races || [])
-      if (d.races?.length > 0 && !d.races.find((r: RaceInfo) => r.id === activeRace)) {
-        setActiveRace(d.races[0].id)
-      }
+      const list: RaceInfo[] = d.races || []
+      setRaces(list)
+      // 直近の開催予定レースを初期表示（なければ先頭）
+      const today = new Date().toISOString().slice(0, 10)
+      const upcoming = list.filter(r => r.date && r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
+      if (upcoming) setActiveRace(upcoming.id)
+      else if (list.length > 0 && !list.find(r => r.id === activeRace)) setActiveRace(list[0].id)
     }).catch(() => {})
   }, [])
 
@@ -134,6 +139,7 @@ export default function App() {
       {/* Main */}
       <main className="max-w-7xl mx-auto px-2 sm:px-4 py-4 sm:py-6">
         {activeTab === 'prediction' && <PredictionTable raceId={activeRace} />}
+        {activeTab === 'reviews' && <HorseReviews raceId={activeRace} />}
         {activeTab === 'simulation' && <RaceSimulation raceId={activeRace} />}
         {activeTab === 'betting' && <BettingOptimizer raceId={activeRace} />}
       </main>

@@ -1,0 +1,46 @@
+{
+  "id": "japan_cup_2026",
+  "name": "ジャパンカップ",
+  "date": "2026-11-29",
+  "venue": "東京",
+  "distance": 2400,
+  "surface": "芝",
+  "grade": "G1",
+  "course_type": "左・Cコース",
+  "post_time": "15:40",
+  "trends": {
+    "age_bias": {
+      "3": 22,
+      "4": 20,
+      "5": 16,
+      "6": 6,
+      "7": 2,
+      "8": 0
+    },
+    "style_bias": {
+      "nige": 5,
+      "senko": 7,
+      "sashi": 6,
+      "oikomi": 2
+    },
+    "gate_bias": {
+      "1": 6,
+      "2": 2,
+      "3": 2,
+      "4": 0,
+      "5": -1,
+      "6": -1,
+      "7": -2,
+      "8": -3
+    },
+    "gate_bias_note": "過去10年 枠別: 1枠5-3-0-8 / 勝ち馬10頭中9頭が1〜3枠 / 5〜8枠は未勝利 (日刊スポーツ集計, keiba-king.net経由)",
+    "pace_tendency": "balanced",
+    "key_factors": [
+      "race_content",
+      "last_3f",
+      "g1_record",
+      "tokyo2400"
+    ]
+  },
+  "netkeiba_race_id": "202605050812"
+}

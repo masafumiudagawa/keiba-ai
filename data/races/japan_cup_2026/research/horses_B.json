@@ -1,0 +1,583 @@
+{
+  "マスカレードボール": {
+    "profile": {
+      "sire": "ドゥラメンテ", "dam_sire": "ディープインパクト", "trainer": "手塚貴久 (美浦)", "owner": "社台レースホース",
+      "career": "通算 11戦4勝 [4-3-1-3] (主な勝ち鞍: 2025天皇賞・秋(G1), 共同通信杯(G3), アイビーS(L))",
+      "running_style": "差し",
+      "tokyo2400_record": "東京芝2400m 0-2-0-0 (2025東京優駿2着, 2025ジャパンC2着 ※カランダガンにアタマ差)"
+    },
+    "races": [
+      {
+        "date": "2026/11/01", "race_name": "天皇賞・秋", "grade": "G1",
+        "venue": "東京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 17, "finish": 11, "popularity": 2, "jockey": "C.ルメール",
+        "time": "1:57.8", "margin": "1.1",
+        "passing": "14-14-14", "last3f": 34.2, "last3f_rank": 6,
+        "pace": "M",
+        "pace_detail": "前半1000m 58.8 - 後半1000m 57.9, 上がり4F45.8-3F34.0。レディネス逃げ。先行勢が総崩れ(逃げ・番手が15〜17着)で、勝ち馬ダノンデサイル(14-16-16)・4着タガノデュード(16-17-17)と後方勢が上位。",
+        "trouble": "スタート直後につまずいて後方14番手。直線は内にこだわって狭いところへ入り、他馬に寄られ前が壁。外に持ち出した時には手遅れでほとんど追えず",
+        "content_grade": 2,
+        "content_comment": "11着の主因はスタートのつまずきで位置を下げたことと、直線で内の密集した馬群に入って進路を失ったこと。展開自体は後方有利だったので、同じような位置から上がり2位で4着に来たタガノデュードと比べても、スムーズなら掲示板〜上位争いは可能だったと推定。着差1.1秒だが7〜10着とは0.1秒差の団子で、上がり34.2は不完全燃焼の数字。なお海外遠征(キングジョージ)帰り初戦で精神面の影響を指摘する記事もあるが、陣営は状態は良かったと強調。",
+        "jockey_comment": "ルメール: いいポジションが取れず、直線もスムーズでなかった。次はもっとうまく乗りたい。手塚師: スタートで位置が下がり最後も追えなかった。状態は良く能力負けではない。",
+        "sources": ["https://db.netkeiba.com/race/202605041111/", "https://www.daily.co.jp/umaya/news/2026/11/02/0020992215.shtml", "https://keibachannel.jp/news/37358/2/", "https://keibachannel.jp/news/37358/", "https://www.oricon.co.jp/article/3425985/", "https://www.tv-tokyo.co.jp/sports/articles/2026/11/042832.html"]
+      },
+      {
+        "date": "2026/07/25", "race_name": "キングジョージ6世&クイーンエリザベスS", "grade": "G1",
+        "venue": "アスコット(英)", "distance": 2390, "surface": "芝", "track": "良 (Good to Firm)",
+        "field_size": 9, "finish": 7, "popularity": 2, "jockey": "C.ルメール",
+        "time": null, "margin": null,
+        "passing": null, "last3f": null, "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "勝ちタイム2:27.72 (カルパナ)。陣営は想定より流れが遅かったと説明。斤量61kg。",
+        "trouble": "スタートが決まらず後方。下り坂で普段と違って折り合いを欠き、坂までに脚を使って直線で再加速できず。最後は苦しくなって外にモタれた",
+        "content_grade": 0,
+        "content_comment": "初の欧州遠征で、出負け+スローでの掛かりが響いて見せ場なし。1〜4着から大きく離された7着で、着順なりの内容。掛かったのは馬自身の課題で、不利と言える材料は少ない。",
+        "jockey_comment": "ルメール: スタートが課題で後ろからに。坂まで頑張りすぎて最後に加速できず申し訳ない。手塚師: 流れが遅く下りで折り合いを欠いたのが惜しい。",
+        "sources": ["https://www.keibanomiryoku.com/article/king-george-2026-results.html", "https://www.daily.co.jp/umaya/news/2026/07/27/0020636804.shtml", "https://db.netkeiba.com/horse/result/2022105519/"]
+      },
+      {
+        "date": "2026/04/26", "race_name": "クイーンエリザベス2世C", "grade": "G1",
+        "venue": "シャティン(香港)", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 8, "finish": 2, "popularity": 2, "jockey": "C.ルメール",
+        "time": "2:00.8", "margin": "0.2",
+        "passing": "7-8-8-8", "last3f": null, "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "勝ちタイム2:00.64 (ロマンチックウォリアー)。向こう正面で流れず、ヨーイドンの瞬発力勝負(陣営・他陣営談)。",
+        "trouble": "ゲート先入れで待たされ一歩目が遅れ、先頭から離れた最後方近くを追走。スローで後方不利",
+        "content_grade": 1,
+        "content_comment": "スローの後方から、ラスト300mで良い脚を使い香港の王者ロマンチックウォリアーに1馬身差の2着。展開不利の中で日本馬最先着(ジョバンニ5着、ジューンテイク8着)、海外G1級の力を示した内容。",
+        "jockey_comment": "ルメール: 惜しかった、最後300mは良い脚。手塚師: 出遅れたが我慢強く走り、折り合いも問題なし。流れていれば違ったかも。",
+        "sources": ["https://www.keibanomiryoku.com/article/qeii-cup-2026-results.html", "https://db.netkeiba.com/horse/result/2022105519/"]
+      },
+      {
+        "date": "2025/11/30", "race_name": "ジャパンC", "grade": "G1",
+        "venue": "東京", "distance": 2400, "surface": "芝", "track": "良",
+        "field_size": 17, "finish": 2, "popularity": 1, "jockey": "C.ルメール",
+        "time": "2:20.3", "margin": "0.0",
+        "passing": "10-8-9-9", "last3f": 33.4, "last3f_rank": 2,
+        "pace": "H",
+        "pace_detail": "前半1000m 57.6, 前後半3F 34.5-34.6, 勝ちタイム2:20.3の高速決着。",
+        "trouble": "なし (特に報道なし)",
+        "content_grade": 0,
+        "content_comment": "3歳56kgで中団から上がり2位、カランダガンにアタマ差の2着。3着ダノンデサイルには0.5秒差をつけており、高速決着の東京2400で世界級の力を証明。着順通り非常に強い内容。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202505050812/", "https://www.daily.co.jp/umaya/news/2025/11/29/0019758605.shtml"]
+      },
+      {
+        "date": "2025/11/02", "race_name": "天皇賞・秋", "grade": "G1",
+        "venue": "東京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 1, "popularity": 1, "jockey": "C.ルメール",
+        "time": "1:58.6", "margin": "-0.1",
+        "passing": "9-6-8", "last3f": 32.3, "last3f_rank": 3,
+        "pace": "S",
+        "pace_detail": "前半1000m 62.0の超スロー, 後半3F 10.9-10.9-11.1 (37.1-32.9)。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "超スローの瞬発力勝負を中団から差し切り、ミュージアムマイルに3/4馬身差。上位は0.2秒内に6頭の接戦で、スローに助けられた面はあるが、3歳で古馬G1を制した決め手は本物。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202505041111/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": null, "course": "美浦W (不良)", "time": "6F 85.4-69.7-52.8-38.0", "last1f": 11.5,
+                       "style": "G前仕掛け", "partner": "フィーリウス(強め)の内0.9秒追走0.1秒先着", "eval": "重い馬場で終い11.5としっかり。騎乗は嶋田純次"},
+      "final": {"date": "2026/11/25", "course": "美浦W (稍重)", "time": "7F 98.8-83.4(6F)-69.3-54.3-39.1", "last1f": 11.8,
+                "style": "G前仕掛け", "partner": "レイヤードレッド(直強め)の内0.6秒追走0.2秒先着", "eval": "全体時計は控えめだが前走時と同等以上の気配。今回から左のみチークピーシーズを着用し、コーナーでの走りがスムーズになったとの評価。netkeiba評価B「上積十分」"},
+      "trend": "上昇",
+      "grade": "B",
+      "trainer_comment": "中3週で体調は良好。直線で手前を替えるとまっすぐ走る。課題は道中の行きっぷり(折り合い・リズム)で、左チークで修正を図る。",
+      "body_weight_note": "前走天皇賞・秋 474kg(±0)。キングジョージは計量不明。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://jra-van.jp/fun/tokusyu/g1/jc/training.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812"]
+    },
+    "notes": [
+      "天皇賞秋11着は出遅れ(つまずき)+直線で進路なしの明確な不利。上がり34.2は出し切っていない数字で、着順での評価下げは過剰と考えられる。",
+      "東京2400はダービー2着・JC2着(アタマ差)と最良の舞台。2025JCではカランダガンと実質互角。",
+      "懸念: 近3走いずれもスタートが課題(QE2・KG・天皇賞秋)。KGでは掛かりも。今回左チーク着用で折り合い・コーナリング改善狙い。",
+      "海外遠征2回(香港・英国)を挟んだ4歳秋で、精神面の疲労を指摘する記事あり(推測レベル)。",
+      "6番枠、ルメール継続騎乗。"
+    ]
+  },
+  "ファイアンクランツ": {
+    "profile": {
+      "sire": "ドゥラメンテ", "dam_sire": "ハーツクライ", "trainer": "堀宣行 (美浦)", "owner": "サンデーレーシング",
+      "career": "通算 11戦2勝 [2-3-2-4] (主な勝ち鞍: 2026目黒記念(G2))",
+      "running_style": "差し",
+      "tokyo2400_record": "東京芝2400m 0-2-0-1 (2025ゆりかもめ賞2着, 青葉賞2着, 東京優駿9着)"
+    },
+    "races": [
+      {
+        "date": "2026/11/08", "race_name": "アルゼンチン共和国杯", "grade": "G2",
+        "venue": "東京", "distance": 2500, "surface": "芝", "track": "良",
+        "field_size": 18, "finish": 8, "popularity": 3, "jockey": "岩田望来",
+        "time": "2:31.6", "margin": "0.7",
+        "passing": "15-15-11-11", "last3f": 33.6, "last3f_rank": 5,
+        "pace": "M",
+        "pace_detail": "ラップ 7.2-11.2-11.2-12.5-12.0-12.3-12.5-12.5-12.4-12.2-11.5-11.6-11.8 (前半1000m 推定60秒前後), 縦長の隊列。前残り決着(勝ち馬4-4-4-4, 3着2-2-2-2)。",
+        "trouble": "スタート3完歩目でつまずき行き脚がつかず、想定より後ろの15番手。前残りの流れで位置を上げきれず",
+        "content_grade": 1,
+        "content_comment": "つまずいて後方になり、前残りの縦長展開で届かない形。上がり33.6(5位タイ)で伸びてはいたが、トップハンデ級58kgもあり8着。勝ち馬とは0.7秒差で、スムーズなら上位争いできたと推定。叩き台としては許容範囲。",
+        "jockey_comment": "岩田望: 3完歩目でつまずいて思ったより後ろに。リズムは取り戻したが位置を上げられず、ロスが大きかった。",
+        "sources": ["https://db.netkeiba.com/race/202605050211/", "https://www.keibanomiryoku.com/?p=92265"]
+      },
+      {
+        "date": "2026/05/31", "race_name": "目黒記念", "grade": "G2",
+        "venue": "東京", "distance": 2500, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 1, "popularity": 3, "jockey": "D.レーン",
+        "time": "2:29.8", "margin": "-0.0",
+        "passing": "5-5-5-4", "last3f": 33.7, "last3f_rank": 5,
+        "pace": "S",
+        "pace_detail": "ラップ 7.3-11.4-11.7-13.1-12.6-12.2-12.2-12.1-11.8-11.4-11.2-11.2-11.6 (前半1000m 推定62秒台), 後半の持続力勝負。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "スロー気味の流れを好位5番手で運び、直線で抜け出してウィクトルウェルス(1人気)にクビ差、3着ダノンシーマとハナ差の接戦を制した。56kgで位置取りの利もあり、着順はほぼ能力通り。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202605021212/"]
+      },
+      {
+        "date": "2026/02/21", "race_name": "ダイヤモンドS", "grade": "G3",
+        "venue": "東京", "distance": 3400, "surface": "芝", "track": "良",
+        "field_size": 15, "finish": 2, "popularity": 3, "jockey": "大野拓弥",
+        "time": "3:32.2", "margin": "0.2",
+        "passing": "9-10-10-8", "last3f": 34.4, "last3f_rank": 1,
+        "pace": "M",
+        "pace_detail": "前半1000m 63.4, 中盤13秒台の緩み, 上がり3F 11.4-11.5-11.9。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "休み明け(約5か月)のハンデ54kgで、中団から上がり最速タイ。勝ち馬スティンガーグラス(1人気)には1馬身1/4届かずも、長距離適性を示した。ヴェルテンベルク(4着)には先着。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202605010711/"]
+      },
+      {
+        "date": "2025/09/15", "race_name": "セントライト記念", "grade": "G2",
+        "venue": "中山", "distance": 2200, "surface": "芝", "track": "良",
+        "field_size": 12, "finish": 12, "popularity": 3, "jockey": "J.モレイラ",
+        "time": "2:12.6", "margin": "1.8",
+        "passing": "9-9-3-3", "last3f": 36.4, "last3f_rank": 12,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.3, 35.6-34.9。",
+        "trouble": "不明 (3角で9番手から3番手へ早めに押し上げたが直線で失速)",
+        "content_grade": 0,
+        "content_comment": "向こう正面から一気に好位へ上がったが、直線で全く伸びず上がり最下位の最下位12着。敗因の報道は確認できず。この後約5か月休養しており、状態面に問題があった可能性(推定)。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202506040511/"]
+      },
+      {
+        "date": "2025/06/01", "race_name": "東京優駿", "grade": "G1",
+        "venue": "東京", "distance": 2400, "surface": "芝", "track": "良",
+        "field_size": 18, "finish": 9, "popularity": 14, "jockey": "佐々木大輔",
+        "time": "2:24.6", "margin": "0.9",
+        "passing": "5-5-4-4", "last3f": 34.9, "last3f_rank": 13,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.0, 35.7-34.8。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "8枠16番から好位4〜5番手で運んだが、直線は止まりはしないものの決め手負けの9着。当時の世代トップとは差があった。勝ち馬クロワデュノール、2着マスカレードボール。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202505021211/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": null, "course": "美浦坂路 (良)", "time": "4F 55.9-41.0-26.5", "last1f": 12.7,
+                       "style": "馬なり", "partner": "単走", "eval": "中2週のため軽め、坂路で整える程度"},
+      "final": {"date": "2026/11/25", "course": "美浦W (稍重)", "time": "6F 82.7-67.2-52.7-38.0", "last1f": 12.1,
+                "style": "馬なり", "partner": "サトノヘラクレス(馬なり)の外0.8秒先行0.1秒先着 (※oyaji-sportsの『3頭併せ併入』と表記差あり)", "eval": "馬なりでリズム重視、フットワークの質はやや向上。netkeiba評価B「叩き良化」"},
+      "trend": "上昇",
+      "grade": "B",
+      "trainer_comment": "中2週でも馬体は維持(481kg程度)、前走の疲れもなく落ち着いている。リズム重視の調整で終いの感触は良い。相手は強いが付け入る隙はある、との趣旨。",
+      "body_weight_note": "前走480kg(+4)。陣営談で481kg前後。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812"]
+    },
+    "notes": [
+      "モレイラへの乗り替わり(前走岩田望来)。モレイラは2025年青葉賞2着・セントライト12着で騎乗経験あり。",
+      "中2週のローテ。前走はつまずきの不利があり、叩き2戦目の上積み見込み。",
+      "東京2500m重賞勝ち・3400m2着とスタミナ型。G1では2025ダービー9着のみで、トップ級との力関係は未知数。",
+      "最終追切の併せ馬内容は情報源で表記差あり(3頭併せ併入 vs 1頭に0.1秒先着)。"
+    ]
+  },
+  "ヴェルテンベルク": {
+    "profile": {
+      "sire": "キタサンブラック", "dam_sire": "フレンチデピュティ", "trainer": "宮本博 (栗東)", "owner": "吉田照哉",
+      "career": "通算 29戦4勝 [4-5-3-17] (主な勝ち鞍: 2025ストークS(3勝クラス)。重賞未勝利だが2026天皇賞・春2着)",
+      "running_style": "追込",
+      "tokyo2400_record": "東京芝2400m 出走なし (東京は2026ダイヤモンドS(3400m)4着のみ)"
+    },
+    "races": [
+      {
+        "date": "2026/10/04", "race_name": "京都大賞典", "grade": "G2",
+        "venue": "京都", "distance": 2400, "surface": "芝", "track": "稍重",
+        "field_size": 18, "finish": 7, "popularity": 7, "jockey": "古川吉洋",
+        "time": "2:24.7", "margin": "0.7",
+        "passing": "17-17-16-7", "last3f": 34.9, "last3f_rank": 8,
+        "pace": "M",
+        "pace_detail": "前半1000m 59.7 (稍重), 35.0-34.9。勝ち馬エコロディノス2-2-2-2の前残り。",
+        "trouble": "後方17番手から3〜4角で大外を一気に押し上げ(16番手→7番手)、距離ロス大",
+        "content_grade": 1,
+        "content_comment": "前残り決着の中、最後方近くから4角で大きく外を回して進出した分、直線は伸び切れず7着。上がりは8位タイと平凡で、秋初戦としても物足りないが、展開と距離ロスを考えれば着順ほどの負けではない。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202608040211/"]
+      },
+      {
+        "date": "2026/07/25", "race_name": "キングジョージ6世&クイーンエリザベスS", "grade": "G1",
+        "venue": "アスコット(英)", "distance": 2390, "surface": "芝", "track": "良 (Good to Firm)",
+        "field_size": 9, "finish": 9, "popularity": 7, "jockey": "O.マーフィー",
+        "time": null, "margin": null,
+        "passing": null, "last3f": null, "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "勝ちタイム2:27.72 (カルパナ)。流れは遅め(手塚師談)。",
+        "trouble": "中団のインを追走したが苦しくなり大きく後退。最後は無理をせず",
+        "content_grade": 0,
+        "content_comment": "流れが合わず直線で脚がなくなり最下位。高速馬場・スローの英G1は適性外で、着順通りの完敗。",
+        "jockey_comment": "マーフィー: 流れが合わず、脚が残っていなかったので最後は無理をしなかった。宮本師: 楽な競馬にならなかった。",
+        "sources": ["https://www.keibanomiryoku.com/article/king-george-2026-results.html", "https://www.daily.co.jp/umaya/news/2026/07/27/0020636804.shtml"]
+      },
+      {
+        "date": "2026/05/03", "race_name": "天皇賞・春", "grade": "G1",
+        "venue": "京都", "distance": 3200, "surface": "芝", "track": "良",
+        "field_size": 15, "finish": 2, "popularity": 12, "jockey": "松若風馬",
+        "time": "3:13.7", "margin": "0.0",
+        "passing": "15-15-15-12", "last3f": 34.3, "last3f_rank": 1,
+        "pace": "M",
+        "pace_detail": "前半1000m 59.9とやや速め, 中盤13.2-13.1と緩む, 36.0-35.4。",
+        "trouble": "なし (序盤最後方から大外を追い込み)",
+        "content_grade": 0,
+        "content_comment": "単勝208倍の12番人気ながら最後方から上がり最速34.3で大外を追い込み、クロワデュノールにハナ差(写真判定)の2着。長距離での末脚は一線級だが、序盤が流れて後方有利の面もあった。",
+        "jockey_comment": "松若: もう少し細かいところでうまく乗れていれば(と悔しさ)。馬の走りは高く評価。",
+        "sources": ["https://db.netkeiba.com/race/202608030411/", "https://www.daily.co.jp/umaya/news/2026/05/04/0020316949.shtml"]
+      },
+      {
+        "date": "2026/02/21", "race_name": "ダイヤモンドS", "grade": "G3",
+        "venue": "東京", "distance": 3400, "surface": "芝", "track": "良",
+        "field_size": 15, "finish": 4, "popularity": 4, "jockey": "H.キング",
+        "time": "3:32.6", "margin": "0.6",
+        "passing": "11-12-13-12", "last3f": 34.4, "last3f_rank": 1,
+        "pace": "M",
+        "pace_detail": "前半1000m 63.4, 上がり3F 11.4-11.5-11.9。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "後方から上がり最速タイ(ファイアンクランツと同じ34.4)で追い込むも4着。位置取りの差がそのまま着差になった形で、ファイアンクランツには0.4秒先着を許した。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202605010711/"]
+      },
+      {
+        "date": "2025/12/06", "race_name": "ステイヤーズS", "grade": "G2",
+        "venue": "中山", "distance": 3600, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 6, "popularity": 7, "jockey": "松若風馬",
+        "time": "3:47.5", "margin": "0.3",
+        "passing": "8-8-7-6", "last3f": 34.0, "last3f_rank": 5,
+        "pace": "S",
+        "pace_detail": "前半1000m 64.7, 中盤13秒台連発の超スロー, 上がり3F 11.6-11.1-11.6 (39.2-34.3)。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "超スローの上がり勝負で中団から伸びたが、勝ち馬と0.3秒差の6着。瞬発力勝負では決め手不足。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202506050111/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": "2026/11/18", "course": "栗東CW (重)", "time": "6F 81.0-65.8-50.4-35.5", "last1f": 11.4,
+                       "style": "一杯", "partner": "エチゴドラゴン(馬なり)の内0.8秒追走0.1秒遅れ", "eval": "横山典騎乗。重馬場で6F81.0-11.4と時計は優秀だが、一杯に追って馬なりの相手に遅れ"},
+      "final": {"date": null, "course": "栗東坂路 (稍重)", "time": "4F 55.0-39.9-26.2", "last1f": 13.4,
+                "style": "一杯", "partner": "オースミライト(馬なり)を1.5秒追走0.3秒遅れ", "eval": "一杯に追って終い13.4、遅れ。oyaji-sportsでは11/23坂路4F60.0-13.2の記載もあり(日曜時計か)。netkeiba評価C「反応平凡」"},
+      "trend": "平行",
+      "grade": "C",
+      "trainer_comment": "時計は重い馬場の影響で目立たないが状態は良い。もともと稽古では動かないタイプで、スタミナが生きる展開を期待。",
+      "body_weight_note": "前走484kg(±0)。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812"]
+    },
+    "notes": [
+      "横山典弘へ乗り替わり(1週前追切にも騎乗)。極端な後方待機が予想される。",
+      "東京2400は初。本質はステイヤー(天皇賞春2着)で、2400のスピード決着では位置取りの不利が出やすい。",
+      "追切は2本とも一杯で併入遅れ。稽古で動かないタイプとはいえ評価は割引。"
+    ]
+  },
+  "アーバンシック": {
+    "profile": {
+      "sire": "スワーヴリチャード", "dam_sire": "ハービンジャー", "trainer": "武井亮 (美浦)", "owner": "シルクレーシング",
+      "career": "通算 14戦4勝 [4-1-1-8] (主な勝ち鞍: 2024菊花賞(G1), 2024セントライト記念(G2))",
+      "running_style": "差し",
+      "tokyo2400_record": "東京芝2400m 0-0-0-1 (2024東京優駿11着)"
+    },
+    "races": [
+      {
+        "date": "2026/08/30", "race_name": "新潟記念", "grade": "G3",
+        "venue": "新潟", "distance": 2000, "surface": "芝", "track": "稍重",
+        "field_size": 11, "finish": 5, "popularity": 7, "jockey": "三浦皇成",
+        "time": "1:59.9", "margin": "0.3",
+        "passing": "8-6", "last3f": 34.0, "last3f_rank": 4,
+        "pace": "S",
+        "pace_detail": "前半1000m 60.6 (稍重), 36.3-34.2。行く馬が少なくスロー。",
+        "trouble": "返し馬から馬場(稍重)が合わない感触。59kgのトップハンデ",
+        "content_grade": 1,
+        "content_comment": "8か月半ぶり、59kg、合わない稍重馬場、スローの上がり勝負と条件が悪い中で勝ち馬と0.3秒差の5着。上がり4位タイで最後まで脚を使っており、内容は着順以上。",
+        "jockey_comment": "三浦: 返し馬で馬場が合わないと感じたが、最後までしっかりファイトしてくれた。力はある。",
+        "sources": ["https://db.netkeiba.com/race/202604030408/", "https://www.keibanomiryoku.com/article/niigata-kinen-2026-results.html"]
+      },
+      {
+        "date": "2026/03/15", "race_name": "金鯱賞", "grade": "G2",
+        "venue": "中京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 14, "popularity": 7, "jockey": "三浦皇成",
+        "time": "1:59.1", "margin": "1.0",
+        "passing": "9-10-8-8", "last3f": 34.7, "last3f_rank": 11,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.4, 36.1-35.1。",
+        "trouble": "不明 (報道確認できず)",
+        "content_grade": 0,
+        "content_comment": "中団から伸びずしんがり負け。ただし1.0秒差で上位は混戦。香港遠征帰りの休み明けで、敗因の具体的報道は確認できず。この後また5か月半休養。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202607010211/"]
+      },
+      {
+        "date": "2025/12/14", "race_name": "香港ヴァーズ", "grade": "G1",
+        "venue": "シャティン(香港)", "distance": 2400, "surface": "芝", "track": "良",
+        "field_size": 11, "finish": 10, "popularity": 2, "jockey": "C.ルメール",
+        "time": null, "margin": null,
+        "passing": null, "last3f": null, "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "勝ちタイム2:28.05 (ソジー)。前半スロー。",
+        "trouble": "スローで折り合えず壁も作れず、ルメールが自ら位置を上げていく形でリズムを崩した",
+        "content_grade": 0,
+        "content_comment": "2番人気に推されたがスローで掛かり、途中から動いて失速の10着。折り合い面の課題が出たもので、展開不利というより自滅に近い。",
+        "jockey_comment": "武井師(ルメール談の伝聞含む): ペースが遅く自分から上げていった。収まらず壁も作れずリズムが悪かった。",
+        "sources": ["https://www.keibanomiryoku.com/article/hong-kong-vase-2025-results.html", "https://db.netkeiba.com/horse/result/2021105436/"]
+      },
+      {
+        "date": "2025/11/02", "race_name": "天皇賞・秋", "grade": "G1",
+        "venue": "東京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 5, "popularity": 11, "jockey": "A.プーシャン",
+        "time": "1:58.8", "margin": "0.2",
+        "passing": "12-11-11", "last3f": 32.2, "last3f_rank": 2,
+        "pace": "S",
+        "pace_detail": "前半1000m 62.0の超スロー, 37.1-32.9。",
+        "trouble": "超スローで後方待機、展開不向き",
+        "content_grade": 1,
+        "content_comment": "超スローの上がり勝負を後方11番手から上がり2位32.2で追い込み、マスカレードボールと0.2秒差の5着(2〜6着はクビ差の団子)。展開を考えれば勝ち馬と互角に近い内容で、今回騎乗のプーシャンとの好相性を示した一戦。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202505041111/"]
+      },
+      {
+        "date": "2025/06/15", "race_name": "宝塚記念", "grade": "G1",
+        "venue": "阪神", "distance": 2200, "surface": "芝", "track": "稍重",
+        "field_size": 17, "finish": 14, "popularity": 6, "jockey": "C.ルメール",
+        "time": "2:13.5", "margin": "2.4",
+        "passing": "14-14-12-10", "last3f": 37.3, "last3f_rank": 13,
+        "pace": "H",
+        "pace_detail": "前半1000m 59.1 (稍重), 34.8-36.0の消耗戦。逃げたメイショウタバルが圧勝。",
+        "trouble": "稍重の消耗戦で後方から伸びず",
+        "content_grade": 0,
+        "content_comment": "後方から全く伸びず2.4秒差の大敗。時計のかかる稍重馬場が合わなかった可能性が高く(新潟記念でも馬場を気にした)、良馬場の東京では度外視可。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202509030411/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": null, "course": "美浦W (不良)", "time": "7F 96.8-66.8-52.9-38.6", "last1f": 12.1,
+                       "style": "馬なり", "partner": "ボーモンド(馬なり)の内1.3秒追走同入", "eval": "不良馬場で長めから馬なり併入、順調"},
+      "final": {"date": "2026/11/25", "course": "美浦W (稍重)", "time": "7F 97.2-6F81.2-66.2-51.5-37.2", "last1f": 11.7,
+                "style": "馬なり", "partner": "単走", "eval": "馬なりで6F81.2-11.7と好時計。netkeiba評価C「仕上がる」"},
+      "trend": "上昇",
+      "grade": "B",
+      "trainer_comment": "今年一番の状態。動きが良く東京コースも合う。道中うまく折り合えれば好勝負できる、との趣旨。",
+      "body_weight_note": "前走新潟記念522kg(±0)。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812"]
+    },
+    "notes": [
+      "新潟記念以来約3か月ぶり(叩き2戦目)。2025年以降は勝ち星なし、近5走で馬券圏内ゼロ。",
+      "プーシャン騎乗時は2025天皇賞秋5着(上がり2位)と好内容。良馬場の東京で決め手を生かせるかが鍵。",
+      "道悪(稍重)で連続凡走、スローで掛かる面(香港)が弱点。",
+      "菊花賞馬でスタミナは十分、東京2400はダービー11着のみ。"
+    ]
+  },
+  "タガノデュード": {
+    "profile": {
+      "sire": "ヤマカツエース", "dam_sire": "ハーツクライ", "trainer": "宮徹 (栗東)", "owner": "八木良司",
+      "career": "通算 31戦5勝 [5-2-8-16] (主な勝ち鞍: 2026小倉大賞典(G3))",
+      "running_style": "追込",
+      "tokyo2400_record": "東京芝2400m 出走なし"
+    },
+    "races": [
+      {
+        "date": "2026/11/01", "race_name": "天皇賞・秋", "grade": "G1",
+        "venue": "東京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 17, "finish": 4, "popularity": 14, "jockey": "M.デムーロ",
+        "time": "1:57.4", "margin": "0.7",
+        "passing": "16-17-17", "last3f": 33.3, "last3f_rank": 2,
+        "pace": "M",
+        "pace_detail": "前半1000m 58.8 - 後半57.9。先行勢総崩れで後方有利。",
+        "trouble": "なし (最後方から外をスムーズに追い込み)",
+        "content_grade": -1,
+        "content_comment": "最後方から上がり2位33.3で追い込み、14番人気で4着。ただし前崩れ・後方有利の展開がハマり、密集した内で詰まる馬が多い中スムーズに外を回れた恩恵も大きい。G1で通用する末脚は本物だが、着順はやや展開に恵まれた。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202605041111/", "https://www.oricon.co.jp/article/3425985/"]
+      },
+      {
+        "date": "2026/09/12", "race_name": "チャレンジC", "grade": "G3",
+        "venue": "阪神", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 16, "finish": 11, "popularity": 4, "jockey": "古川吉洋",
+        "time": "1:58.6", "margin": "1.0",
+        "passing": "14-14-14-13", "last3f": 34.7, "last3f_rank": 6,
+        "pace": "M",
+        "pace_detail": "前半1000m 59.4, 35.2-34.9。勝ち馬5-5-4-4の好位勢決着。",
+        "trouble": "なし (後方からで前が止まらない展開)",
+        "content_grade": 0,
+        "content_comment": "秋初戦、後方待機から上がり6位では届かず11着。前が止まらない流れで脚質的に不利だが、末脚も平凡で叩き台の内容。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202609040311/"]
+      },
+      {
+        "date": "2026/06/14", "race_name": "宝塚記念", "grade": "G1",
+        "venue": "阪神", "distance": 2200, "surface": "芝", "track": "重",
+        "field_size": 18, "finish": 5, "popularity": 10, "jockey": "高杉吏麒",
+        "time": "2:13.5", "margin": "1.4",
+        "passing": "18-18-17-16", "last3f": 35.2, "last3f_rank": 2,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.3 (重), 35.4-35.6。逃げ・番手(コスモキュランダ、メイショウタバル)が残る前有利。",
+        "trouble": "なし (最後方追走、前残り展開)",
+        "content_grade": 1,
+        "content_comment": "重馬場の前残り決着を最後方から上がり2位タイで5着まで追い上げた。上位3頭とは力差があったが、展開不利の中では健闘。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202609030411/"]
+      },
+      {
+        "date": "2026/05/03", "race_name": "天皇賞・春", "grade": "G1",
+        "venue": "京都", "distance": 3200, "surface": "芝", "track": "良",
+        "field_size": 15, "finish": 6, "popularity": 5, "jockey": "D.レーン",
+        "time": "3:14.5", "margin": "0.8",
+        "passing": "13-13-13-12", "last3f": 35.2, "last3f_rank": 6,
+        "pace": "M",
+        "pace_detail": "前半1000m 59.9, 36.0-35.4。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "同じような後方位置から2着したヴェルテンベルクに0.8秒離された6着。3200mはやや長く、着順通りの内容。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202608030411/"]
+      },
+      {
+        "date": "2026/04/05", "race_name": "大阪杯", "grade": "G1",
+        "venue": "阪神", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 15, "finish": 4, "popularity": 13, "jockey": "古川吉洋",
+        "time": "1:57.9", "margin": "0.3",
+        "passing": "13-13-12-7", "last3f": 34.8, "last3f_rank": 1,
+        "pace": "H",
+        "pace_detail": "前半1000m 58.1, 34.9-35.5。逃げたメイショウタバルが2着に粘る。",
+        "trouble": "なし",
+        "content_grade": 1,
+        "content_comment": "13番人気で後方から上がり最速34.8、3着ダノンデサイルとクビ差の4着。逃げ馬が2着に残る中での追い込みで、G1級の末脚を示した好内容。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202609020411/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": null, "course": "栗東CW (重)", "time": "6F 80.3-64.9-50.1-36.0", "last1f": 11.6,
+                       "style": "末強め", "partner": "ウインデイジー(強め)の外1.9秒先行0.4秒先着", "eval": "重馬場で6F80秒台前半、併せ先着と好内容"},
+      "final": {"date": "2026/11/25", "course": "栗東CW (重)", "time": "6F 84.4-68.0-52.5-36.9", "last1f": 11.6,
+                "style": "馬なり", "partner": "単走", "eval": "1週前に負荷をかけ、終いだけ伸ばす調整。netkeiba評価B「力強い」"},
+      "trend": "上昇",
+      "grade": "B",
+      "trainer_comment": "使って良くなるタイプで上積みあり。エンジンのかかりが遅いので2400mは合う。毛ヅヤ良く気合も乗っている、との趣旨。",
+      "body_weight_note": "前走498kg(-10)。絞れて好走。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812"]
+    },
+    "notes": [
+      "M.デムーロ継続騎乗。秋3戦目。",
+      "典型的な追込馬で展開依存度が高い。G1で大阪杯4着・宝塚5着・天皇賞秋4着と堅実に掲示板前後。",
+      "東京2400は初。天皇賞秋の4着は前崩れ展開に恵まれた面があり過大評価に注意。"
+    ]
+  },
+  "エキサイトバイオ": {
+    "profile": {
+      "sire": "レイデオロ", "dam_sire": "ゼンノロブロイ", "trainer": "今野貞一 (栗東)", "owner": "竹田寿",
+      "career": "通算 9戦2勝 [2-1-2-4] (主な勝ち鞍: 2025ラジオNIKKEI賞(G3))",
+      "running_style": "先行",
+      "tokyo2400_record": "東京芝2400m 出走なし (東京コース自体初出走)"
+    },
+    "races": [
+      {
+        "date": "2025/12/28", "race_name": "有馬記念", "grade": "G1",
+        "venue": "中山", "distance": 2500, "surface": "芝", "track": "良",
+        "field_size": 16, "finish": 8, "popularity": 7, "jockey": "荻野極",
+        "time": "2:32.1", "margin": "0.6",
+        "passing": "10-9-8-7", "last3f": 35.5, "last3f_rank": 6,
+        "pace": "M",
+        "pace_detail": "ラップ 6.9-11.0-11.8-12.2-12.1-12.6-12.4-12.0-12.6-12.3-11.9-11.6-12.1。",
+        "trouble": "なし (サンライズアース回避による繰り上がり出走、1枠1番)",
+        "content_grade": 0,
+        "content_comment": "3歳56kgで中団から運び、勝ち馬ミュージアムマイルと0.6秒差の8着。古馬一線級相手に大きくは負けておらず、着順通りの内容。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202506050811/", "https://www.daily.co.jp/umaya/news/2025/12/24/0019846370.shtml"]
+      },
+      {
+        "date": "2025/10/26", "race_name": "菊花賞", "grade": "G1",
+        "venue": "京都", "distance": 3000, "surface": "芝", "track": "稍重",
+        "field_size": 18, "finish": 3, "popularity": 13, "jockey": "荻野極",
+        "time": "3:04.4", "margin": "0.4",
+        "passing": "4-5-2-1", "last3f": 35.7, "last3f_rank": 8,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.8, 中盤13秒前後に緩む, 36.4-35.3。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "好位から4角先頭の積極策で、差し馬エネルジコ・エリキングには屈したが13番人気3着。自ら動いて粘った内容は評価できる。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202508030911/"]
+      },
+      {
+        "date": "2025/06/29", "race_name": "ラジオNIKKEI賞", "grade": "G3",
+        "venue": "福島", "distance": 1800, "surface": "芝", "track": "良",
+        "field_size": 14, "finish": 1, "popularity": 4, "jockey": "荻野極",
+        "time": "1:46.9", "margin": "-0.1",
+        "passing": "7-8-7-7", "last3f": 34.8, "last3f_rank": 2,
+        "pace": "M",
+        "pace_detail": "前半1000m 59.7, 35.2-35.4。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "ハンデ53kgの軽量を生かし中団から上がり2位で差し切り重賞初制覇。斤量の恩恵はあったが内容は堅実。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202503020211/"]
+      },
+      {
+        "date": "2025/05/17", "race_name": "あずさ賞 (1勝クラス)", "grade": "1勝",
+        "venue": "京都", "distance": 2000, "surface": "芝", "track": "不良",
+        "field_size": 10, "finish": 2, "popularity": 6, "jockey": "松山弘平",
+        "time": "2:00.9", "margin": "0.1",
+        "passing": "2-3-4-2", "last3f": 35.5, "last3f_rank": 2,
+        "pace": "M",
+        "pace_detail": "前半1000m 60.6 (不良), 35.8-35.7。",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "不良馬場で好位から粘り込みクビ差2着。道悪をこなした。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202508020709/"]
+      },
+      {
+        "date": "2025/03/30", "race_name": "3歳未勝利", "grade": "未勝利",
+        "venue": "中京", "distance": 2000, "surface": "芝", "track": "良",
+        "field_size": 13, "finish": 1, "popularity": 3, "jockey": "川田将雅",
+        "time": "2:02.1", "margin": "-0.0",
+        "passing": "2-2-2-2", "last3f": 34.8, "last3f_rank": 2,
+        "pace": "S",
+        "pace_detail": "前半1000m 62.4のスロー, 36.8-34.9。",
+        "trouble": "なし",
+        "content_grade": -1,
+        "content_comment": "スローの番手から逃げ馬をクビ差捕らえて勝ち上がり。展開利のある勝利。",
+        "jockey_comment": null,
+        "sources": ["https://db.netkeiba.com/race/202507020604/"]
+      }
+    ],
+    "training": {
+      "week_before": {"date": null, "course": "栗東坂路 (重)", "time": "4F 55.9-40.6-25.8", "last1f": 12.9,
+                       "style": "末強め", "partner": "単走", "eval": "重い坂路で平凡な時計"},
+      "final": {"date": "2026/11/25", "course": "栗東坂路 (重)", "time": "4F 53.7-39.8-26.9", "last1f": 14.0,
+                "style": "一杯", "partner": "単走 (荻野琢真騎乗)", "eval": "前半速く終い14.0と大きく失速。netkeiba評価C「目立たず」"},
+      "trend": "平行",
+      "grade": "C",
+      "trainer_comment": "休み明けの割に仕上がっており、古馬になって力強さが増した。終いはかかったが止まってはいない。外枠で乗り方は騎手に任せる、との趣旨。",
+      "body_weight_note": "前走有馬記念482kg(+2)。約11か月の休養明けで馬体重に注意。",
+      "sources": ["https://www.keibanomiryoku.com/article/japan-cup-2026-work-out.html", "https://race.netkeiba.com/race/oikiri.html?race_id=202605050812", "https://www.daily.co.jp/umaya/news/2026/11/18/0021045372.shtml"]
+    },
+    "notes": [
+      "2025有馬記念以来 約11か月の休養明け。休養理由は報道で確認できず(2026年2月のレッドシーターフHC招待は辞退)。",
+      "11/21福島記念に登録していたが回避し、ジャパンCへ直行。",
+      "東京コース初出走。先行力と持久力型(菊花賞3着)だが、追切の終い14.0は不安材料。",
+      "15番枠、荻野極継続騎乗。"
+    ]
+  }
+}
