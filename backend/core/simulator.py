@@ -49,7 +49,7 @@ GATE_COLORS = {
 
 
 def simulate_race(horses: list[dict], n_simulations: int = 1000,
-                  track_condition: str = "良") -> dict:
+                  track_condition: str = "良", distance: int = 2200) -> dict:
     """モンテカルロシミュレーションを実行
 
     Args:
@@ -72,7 +72,8 @@ def simulate_race(horses: list[dict], n_simulations: int = 1000,
             return default
 
     n_horses = len(horses)
-    n_checkpoints = len(CHECKPOINTS)
+    checkpoints = list(range(0, int(distance) + 1, 200))
+    n_checkpoints = len(checkpoints)
 
     # 馬場補正
     condition_map = {"良": 1.0, "稍重": 0.99, "重": 0.97, "不良": 0.95,
@@ -269,8 +270,8 @@ def simulate_race(horses: list[dict], n_simulations: int = 1000,
             "avg_winning_time": f"{int(np.mean(all_finish_times[:, np.argmin(median_times)]) // 60)}:{np.mean(all_finish_times[:, np.argmin(median_times)]) % 60:04.1f}",
         },
         "representative_race": {
-            "total_distance": 2200,
-            "checkpoints": CHECKPOINTS,
+            "total_distance": int(distance),
+            "checkpoints": checkpoints,
             "horses": horse_results,
             "pace": {
                 "first_1000m": f"{first_1000m:.1f}",

@@ -82,6 +82,8 @@ def list_races():
                 "distance": cfg.get("distance", 0),
                 "surface": cfg.get("surface", ""),
                 "grade": cfg.get("grade", ""),
+                "post_time": cfg.get("post_time", ""),
+                "course_type": cfg.get("course_type", ""),
             })
     return {"races": races}
 

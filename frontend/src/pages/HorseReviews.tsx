@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Waku as WakuBadge, Fin as FinBadge, MARK_COLOR, Loading, Empty } from '../ui'
 
 // ── 型 ──
 interface RaceRow {
@@ -26,14 +27,13 @@ interface ResearchResp {
 }
 
 // ── 表示用定数 ──
-const WAKU_BG: Record<number, string> = { 1: 'bg-white border border-slate-300 text-slate-800', 2: 'bg-gray-900 text-white', 3: 'bg-red-600 text-white', 4: 'bg-blue-600 text-white', 5: 'bg-yellow-400 text-gray-900', 6: 'bg-green-600 text-white', 7: 'bg-orange-500 text-white', 8: 'bg-pink-500 text-white' }
 const GRADE_STYLE: Record<string, string> = {
-  S: 'bg-gradient-to-br from-amber-400 to-orange-500 text-white', A: 'bg-red-600 text-white', B: 'bg-blue-600 text-white',
-  C: 'bg-slate-500 text-white', D: 'bg-slate-300 text-slate-700',
+  S: 'bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 text-ink-950 shadow-[0_0_0_3px_rgba(212,166,42,.18)]',
+  A: 'bg-ink-900 text-white', B: 'bg-brand-600 text-white',
+  C: 'bg-slate-200 text-slate-700', D: 'bg-slate-100 text-slate-400',
 }
-const MARK_COLOR: Record<string, string> = { '◎': 'text-red-600', '○': 'text-blue-600', '〇': 'text-blue-600', '▲': 'text-amber-600', '☆': 'text-purple-600', '△': 'text-slate-600', '注': 'text-emerald-600' }
 const PACE_LABEL: Record<string, [string, string]> = { S: ['スロー', 'bg-sky-100 text-sky-700'], M: ['平均', 'bg-slate-100 text-slate-600'], H: ['ハイ', 'bg-rose-100 text-rose-700'] }
-const APT_COLOR: Record<string, string> = { '◎': 'bg-red-50 text-red-700 border-red-200', '○': 'bg-blue-50 text-blue-700 border-blue-200', '△': 'bg-amber-50 text-amber-700 border-amber-200', '×': 'bg-slate-100 text-slate-500 border-slate-200', '?': 'bg-slate-50 text-slate-400 border-slate-200' }
+const APT_COLOR: Record<string, string> = { '◎': 'bg-rose-50 text-rose-700 border-rose-200', '○': 'bg-brand-50 text-brand-700 border-brand-200', '△': 'bg-amber-50 text-amber-700 border-amber-200', '×': 'bg-slate-100 text-slate-500 border-slate-200', '?': 'bg-slate-50 text-slate-400 border-slate-200' }
 const GRADE_RANK: Record<string, number> = { S: 5, A: 4, B: 3, C: 2, D: 1 }
 
 function contentChip(cg: number | null | undefined) {
@@ -46,21 +46,14 @@ function contentChip(cg: number | null | undefined) {
   return <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${cls}`}>{cg > 0 ? '+' : ''}{cg} {label}</span>
 }
 
-const Fin = ({ v }: { v?: number | null }) => {
-  const bg = v === 1 ? 'bg-red-600 text-white' : v === 2 ? 'bg-blue-600 text-white' : v === 3 ? 'bg-green-600 text-white' : 'bg-slate-200 text-slate-600'
-  return <span className={`w-7 h-7 rounded-full ${bg} text-xs font-bold inline-flex items-center justify-center shrink-0`}>{v ?? '-'}</span>
-}
+const Fin = ({ v }: { v?: number | null }) => <FinBadge v={v} />
 
-const Waku = ({ p, g }: { p: number; g: number }) => (
-  <div className={`w-8 h-9 rounded flex flex-col items-center justify-center font-bold leading-tight shrink-0 ${WAKU_BG[p] || 'bg-slate-200'}`}>
-    <div className="text-[8px] opacity-70">{p}枠</div><div className="text-sm">{g}</div>
-  </div>
-)
+const Waku = ({ p, g }: { p: number; g: number }) => <WakuBadge p={p} g={g} />
 
 const Section = ({ title, children, right }: { title: string; children: React.ReactNode; right?: React.ReactNode }) => (
   <div className="mt-4">
     <div className="flex items-center justify-between mb-2">
-      <h4 className="text-xs font-bold text-slate-500 tracking-wider">{title}</h4>{right}
+      <h4 className="eyebrow !text-slate-500 !normal-case !tracking-wider">{title}</h4>{right}
     </div>
     {children}
   </div>
@@ -71,10 +64,22 @@ const Sources = ({ urls }: { urls?: string[] }) => !urls?.length ? null : (
     {urls.map((u, i) => {
       let host = u
       try { host = new URL(u).hostname.replace('www.', '') } catch { /* keep raw */ }
-      return <a key={i} href={u} target="_blank" rel="noreferrer" className="text-[10px] text-blue-600 hover:underline bg-blue-50 px-1.5 py-0.5 rounded">{host}</a>
+      return <a key={i} href={u} target="_blank" rel="noreferrer" className="text-[10px] text-slate-500 hover:text-brand-700 bg-slate-100 hover:bg-brand-50 px-1.5 py-0.5 rounded transition-colors">{host}</a>
     })}
   </div>
 )
+
+// 長文を数行で折りたたみ、クリックで全文
+function Clamp({ text, lines = 3 }: { text: string; lines?: number }) {
+  const [open, setOpen] = useState(false)
+  const long = text.length > lines * 45
+  return (
+    <div className="mt-1">
+      <p className="text-xs text-slate-600 leading-relaxed" style={open || !long ? undefined : { display: '-webkit-box', WebkitLineClamp: lines, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{text}</p>
+      {long && <button onClick={() => setOpen(!open)} className="text-[11px] font-semibold text-brand-700 mt-0.5">{open ? '閉じる' : '続きを読む'}</button>}
+    </div>
+  )
+}
 
 // ── 近走レース内容 ──
 function RaceTimeline({ races }: { races: RaceRow[] }) {
@@ -84,7 +89,7 @@ function RaceTimeline({ races }: { races: RaceRow[] }) {
       {races.map((r, i) => {
         const pace = r.pace ? PACE_LABEL[r.pace] : null
         return (
-          <div key={i} className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
+          <div key={i} className="rounded-xl p-3.5 bg-slate-50/70 ring-1 ring-inset ring-slate-200/70">
             <div className="flex items-start gap-3">
               <Fin v={r.finish} />
               <div className="flex-1 min-w-0">
@@ -122,7 +127,7 @@ function RaceTimeline({ races }: { races: RaceRow[] }) {
 // ── 追切 ──
 function WorkCard({ label, w }: { label: string; w?: Work }) {
   return (
-    <div className="flex-1 border border-slate-200 rounded-lg p-3 bg-white min-w-0">
+    <div className="flex-1 rounded-xl p-3.5 bg-white ring-1 ring-inset ring-slate-200 min-w-0">
       <div className="text-[10px] font-bold text-slate-400">{label}</div>
       {!w || (!w.time && !w.eval && !w.course) ? <div className="text-xs text-slate-400 mt-1">情報なし</div> : (
         <>
@@ -166,13 +171,13 @@ function HorseCard({ h, open, onToggle, conclusionMark }: { h: HorseR; open: boo
   const e = h.entry || {}
   const counts = h.expert_points?.counts || {}
   return (
-    <div className={`bg-white rounded-xl shadow-sm border ${open ? 'border-blue-300 ring-1 ring-blue-100' : 'border-slate-200'} overflow-hidden`}>
-      <button onClick={onToggle} className="w-full text-left p-3 sm:p-4 flex items-start gap-3 hover:bg-slate-50">
+    <div className={`card card-hover overflow-hidden ${open ? 'ring-2 ring-brand-200' : ''}`}>
+      <button onClick={onToggle} className="w-full text-left p-4 sm:p-5 flex items-start gap-3.5">
         <Waku p={Number(e.post_position) || 0} g={Number(e.gate_number) || 0} />
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {conclusionMark && <span className={`text-xl font-black ${MARK_COLOR[conclusionMark] || ''}`}>{conclusionMark}</span>}
-            <span className="font-bold text-slate-900 text-base">{h.horse_name}</span>
+            <span className="font-extrabold text-slate-900 text-[17px] tracking-tight">{h.horse_name}</span>
             <span className="text-xs text-slate-500">{e.sex}{e.age} {e.weight_carried}kg {e.jockey_name}</span>
             {h.profile?.running_style && <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded">{h.profile.running_style}</span>}
           </div>
@@ -191,23 +196,23 @@ function HorseCard({ h, open, onToggle, conclusionMark }: { h: HorseR; open: boo
           </div>
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
-          {rv.grade && <span className={`w-9 h-9 rounded-lg text-lg font-black flex items-center justify-center ${GRADE_STYLE[rv.grade] || 'bg-slate-200'}`}>{rv.grade}</span>}
+          {rv.grade && <span className={`w-11 h-11 rounded-xl text-xl font-black flex items-center justify-center ${GRADE_STYLE[rv.grade] || 'bg-slate-200'}`}>{rv.grade}</span>}
           {h.odds?.win && <span className="text-[11px] text-slate-500 font-mono">{h.odds.win}倍 {h.odds.popularity}人気</span>}
         </div>
       </button>
 
       {open && (
-        <div className="px-3 sm:px-5 pb-5 border-t border-slate-100">
+        <div className="px-4 sm:px-6 pb-6 border-t border-slate-100 animate-fade-up">
           {/* 総合レビュー */}
           {(rv.summary || rv.strengths?.length || rv.concerns?.length) && (
             <Section title="総合レビュー">
               {rv.summary && <p className="text-sm text-slate-800 leading-relaxed">{rv.summary}</p>}
               <div className="grid sm:grid-cols-2 gap-2 mt-3">
-                <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-3">
+                <div className="bg-emerald-50/70 ring-1 ring-inset ring-emerald-100 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-emerald-700 mb-1">強み</div>
                   <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.strengths || []).map((s, i) => <li key={i}>{s}</li>)}</ul>
                 </div>
-                <div className="bg-rose-50 border border-rose-100 rounded-lg p-3">
+                <div className="bg-rose-50/70 ring-1 ring-inset ring-rose-100 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-rose-700 mb-1">不安</div>
                   <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.concerns || []).map((s, i) => <li key={i}>{s}</li>)}</ul>
                 </div>
@@ -219,7 +224,7 @@ function HorseCard({ h, open, onToggle, conclusionMark }: { h: HorseR; open: boo
                   ))}
                 </div>
               )}
-              {rv.verdict && <div className="mt-3 text-sm font-bold text-blue-900 bg-blue-50 border-l-4 border-blue-500 px-3 py-2 rounded-r">結論: {rv.verdict}</div>}
+              {rv.verdict && <div className="mt-3 text-sm font-bold text-brand-900 bg-brand-50 border-l-4 border-brand-600 px-3 py-2.5 rounded-r-lg">結論: {rv.verdict}</div>}
             </Section>
           )}
 
@@ -274,13 +279,13 @@ function ExpertSummary({ horses, experts }: { horses: HorseR[]; experts: Expert[
   const maxPt = Math.max(...rows.map(h => h.expert_points?.points || 0), 1)
   const withReason = experts.filter(e => e.reason && e.honmei)
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3 sm:p-4">
+    <div className="card p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <h3 className="font-bold text-slate-800 text-sm">予想家の印（{experts.length}人）</h3>
         <span className="text-[10px] text-slate-400">pt = ◎5 ○3 ▲2 ☆1.5 △1</span>
         <span className="flex-1" />
-        <button onClick={() => setShowReasons(!showReasons)} className="text-xs text-blue-600 hover:underline">{showReasons ? '本命の根拠を閉じる' : `本命の根拠を見る（${withReason.length}）`}</button>
-        <button onClick={() => setShowAll(!showAll)} className="text-xs text-blue-600 hover:underline">{showAll ? '全員の印を閉じる' : '全員の印を見る'}</button>
+        <button onClick={() => setShowReasons(!showReasons)} className="text-xs font-semibold text-brand-700 hover:text-brand-900">{showReasons ? '本命の根拠を閉じる' : `本命の根拠を見る（${withReason.length}）`}</button>
+        <button onClick={() => setShowAll(!showAll)} className="text-xs font-semibold text-brand-700 hover:text-brand-900">{showAll ? '全員の印を閉じる' : '全員の印を見る'}</button>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
@@ -301,7 +306,7 @@ function ExpertSummary({ horses, experts }: { horses: HorseR[]; experts: Expert[
                   {MARK_ORDER.map(m => <td key={m} className={`text-center font-mono ${c[m] ? 'text-slate-800 font-bold' : 'text-slate-300'}`}>{c[m] || '·'}</td>)}
                   <td className="pl-2 w-1/3 min-w-32">
                     <div className="flex items-center gap-2">
-                      <div className="h-2.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600" style={{ width: `${(pt / maxPt) * 100}%` }} />
+                      <div className="h-2 rounded-full bg-gradient-to-r from-brand-400 to-brand-700" style={{ width: `${(pt / maxPt) * 100}%` }} />
                       <span className="font-mono text-slate-600">{pt}</span>
                     </div>
                   </td>
@@ -318,7 +323,7 @@ function ExpertSummary({ horses, experts }: { horses: HorseR[]; experts: Expert[
               <div className="flex items-center gap-1.5 text-xs">
                 <span className="font-black text-red-600">◎</span><b className="text-slate-800">{e.honmei}</b>
                 <span className="text-slate-400">—</span>
-                {e.source ? <a href={e.source} target="_blank" rel="noreferrer" className="text-blue-700 hover:underline">{e.name}</a> : <span>{e.name}</span>}
+                {e.source ? <a href={e.source} target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">{e.name}</a> : <span>{e.name}</span>}
                 {e.type && <span className="text-[10px] text-slate-400">{e.type}</span>}
               </div>
               <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{e.reason}</p>
@@ -392,8 +397,8 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
     return hs
   }, [data, sort])
 
-  if (loading) return <div className="text-center py-20 text-slate-400">読み込み中...</div>
-  if (!data || !data.horses.length) return <div className="text-center py-20 text-slate-400">このレースのレビューデータはまだありません</div>
+  if (loading) return <Loading />
+  if (!data || !data.horses.length) return <Empty>このレースのレビューデータはまだありません</Empty>
 
   const hasResearch = data.horses.some(h => h.races.length || h.review?.grade)
   const c = data.conclusion
@@ -403,22 +408,22 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
     <div className="space-y-4">
       {/* 結論 */}
       {c && (
-        <div className="rounded-xl overflow-hidden shadow-md bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white p-4 sm:p-5">
-          <div className="text-[11px] tracking-widest text-blue-200 font-bold">FINAL VERDICT</div>
+        <div className="card-dark overflow-hidden p-5 sm:p-6">
+          <div className="eyebrow !text-gold-300">FINAL VERDICT · 最終結論</div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 mt-2">
             {Object.entries(c.marks || {}).map(([name, m]) => (
               <div key={name} className="flex items-center gap-1.5">
-                <span className="text-2xl font-black text-amber-300">{m}</span>
-                <span className="font-bold">{name}</span>
+                <span className="text-2xl font-black text-gold-400">{m}</span>
+                <span className="font-bold text-[15px]">{name}</span>
               </div>
             ))}
           </div>
-          {c.summary && <p className="text-sm text-blue-50 mt-3 leading-relaxed">{c.summary}</p>}
-          {c.scenario && <p className="text-xs text-blue-200 mt-2">想定展開: {c.scenario}</p>}
+          {c.summary && <p className="text-sm text-white/85 mt-4 leading-relaxed">{c.summary}</p>}
+          {c.scenario && <p className="text-xs text-white/55 mt-2 leading-relaxed">想定展開: {c.scenario}</p>}
           {!!c.bets?.length && (
             <div className="flex flex-wrap gap-2 mt-3">
               {c.bets.map((b, i) => (
-                <span key={i} className="bg-white/10 border border-white/20 rounded-lg px-2.5 py-1 text-xs"><b className="text-amber-300">{b.type}</b> {b.selection}{b.note ? <span className="text-blue-200"> ({b.note})</span> : null}</span>
+                <span key={i} className="bg-white/[0.07] border border-white/10 rounded-lg px-3 py-1.5 text-xs font-mono"><b className="text-gold-300 font-sans mr-1">{b.type}</b> {b.selection}{b.note ? <span className="text-white/50"> ({b.note})</span> : null}</span>
               ))}
             </div>
           )}
@@ -427,22 +432,26 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
 
       {/* レース条件 */}
       <div className="grid sm:grid-cols-3 gap-3">
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
-          <div className="text-[11px] font-bold text-slate-400">天気・馬場</div>
-          <div className="text-sm font-bold text-slate-800 mt-1">{data.weather?.forecast || '—'} / {data.weather?.track_condition || '—'}</div>
-          {data.weather?.note && <p className="text-xs text-slate-600 mt-1">{data.weather.note}</p>}
-          {data.track_bias && <p className="text-xs text-slate-600 mt-2 border-t border-slate-100 pt-2">🧭 {data.track_bias}</p>}
+        <div className="card p-3">
+          <div className="eyebrow">天気・馬場</div>
+          <div className="flex items-baseline gap-2 mt-1">
+            <span className="text-2xl font-black text-emerald-600">{data.weather?.track_condition || '—'}</span>
+            <span className="text-xs text-slate-500">想定馬場</span>
+          </div>
+          {data.weather?.forecast && <Clamp text={data.weather.forecast} lines={2} />}
+          {data.weather?.note && <Clamp text={data.weather.note} lines={2} />}
+          {data.track_bias && <div className="mt-2 pt-2 border-t border-slate-100"><div className="eyebrow mb-1">馬場傾向</div><Clamp text={data.track_bias} lines={4} /></div>}
         </div>
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
-          <div className="text-[11px] font-bold text-slate-400">展開予想</div>
+        <div className="card p-3">
+          <div className="eyebrow">展開予想</div>
           <div className="text-sm font-bold text-slate-800 mt-1">
             {data.pace_forecast?.expected_pace ? PACE_LABEL[data.pace_forecast.expected_pace]?.[0] || data.pace_forecast.expected_pace : '—'}ペース
             {data.pace_forecast?.leaders?.length ? <span className="font-normal text-xs text-slate-500"> 逃げ候補: {data.pace_forecast.leaders.join('・')}</span> : null}
           </div>
-          {data.pace_forecast?.comment && <p className="text-xs text-slate-600 mt-1">{data.pace_forecast.comment}</p>}
+          {data.pace_forecast?.comment && <Clamp text={data.pace_forecast.comment} lines={6} />}
         </div>
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
-          <div className="text-[11px] font-bold text-slate-400">過去の傾向</div>
+        <div className="card p-3">
+          <div className="eyebrow">過去の傾向</div>
           <ul className="text-xs text-slate-600 mt-1 space-y-0.5 list-disc pl-4">{(data.trends || []).slice(0, 6).map((t, i) => <li key={i}>{t}</li>)}</ul>
         </div>
       </div>
@@ -451,12 +460,14 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
 
       {/* 一覧 */}
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="font-bold text-slate-800 text-sm mr-2">出走馬レビュー</h3>
-        {([['grade', '評価順'], ['gate', '馬番順'], ['expert', '予想家pt順'], ['odds', '人気順']] as const).map(([k, l]) => (
-          <button key={k} onClick={() => setSort(k)} className={`px-2.5 py-1 rounded-full text-xs border ${sort === k ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>{l}</button>
-        ))}
+        <h3 className="text-lg font-extrabold tracking-tight text-slate-900 mr-2">出走馬レビュー</h3>
+        <div className="seg">
+          {([['grade', '評価順'], ['gate', '馬番順'], ['expert', '予想家pt順'], ['odds', '人気順']] as const).map(([k, l]) => (
+            <button key={k} onClick={() => setSort(k)} className={`seg-item ${sort === k ? 'seg-active' : ''}`}>{l}</button>
+          ))}
+        </div>
         <span className="flex-1" />
-        <button onClick={() => setOpenSet(openSet.size ? new Set() : new Set(horses.map(h => h.horse_name)))} className="text-xs text-blue-600 hover:underline">
+        <button onClick={() => setOpenSet(openSet.size ? new Set() : new Set(horses.map(h => h.horse_name)))} className="btn btn-ghost">
           {openSet.size ? 'すべて閉じる' : 'すべて開く'}
         </button>
       </div>

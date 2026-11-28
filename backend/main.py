@@ -99,9 +99,13 @@ if os.path.isdir(FRONTEND_DIR):
 
     app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")
 
+    # index.html は毎回最新を取りに行かせる（古い画面がキャッシュで残るのを防ぐ）。
+    # assets/ 配下はファイル名にハッシュが付くので長期キャッシュで問題ない。
+    NO_CACHE = {"Cache-Control": "no-cache, no-store, must-revalidate"}
+
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
         file_path = os.path.join(FRONTEND_DIR, full_path)
-        if os.path.isfile(file_path):
+        if full_path and os.path.isfile(file_path):
             return FileResponse(file_path)
-        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"), headers=NO_CACHE)

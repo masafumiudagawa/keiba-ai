@@ -43,6 +43,7 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
 
     const w = canvas.width, h = canvas.height
     const horses = data.representative_race.horses
+    const total = data.representative_race.total_distance || 2200
 
     ctx.fillStyle = '#1e6b3a'
     ctx.fillRect(0, 0, w, h)
@@ -84,9 +85,9 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
     ctx.font = `${fs}px sans-serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    for (let d = 400; d <= 2000; d += 400) {
-      const a = goalAngle + (Math.PI * 2) * (d / 2200)
-      ctx.fillText(`${2200 - d}m`, cx + (rx + 35) * Math.cos(a), cy + (ry + 35) * Math.sin(a))
+    for (let d = 400; d < total; d += 400) {
+      const a = goalAngle + (Math.PI * 2) * (d / total)
+      ctx.fillText(`${total - d}m`, cx + (rx + 35) * Math.cos(a), cy + (ry + 35) * Math.sin(a))
     }
     ctx.fillStyle = '#fff'
     ctx.font = `bold ${Math.max(11, w * 0.016)}px sans-serif`
@@ -135,7 +136,7 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
     })
 
     // HUD
-    const remaining = Math.max(0, Math.round(2200 * (1 - prog)))
+    const remaining = Math.max(0, Math.round(total * (1 - prog)))
     ctx.fillStyle = 'rgba(0,0,0,0.6)'
     const hudW = Math.max(120, w * 0.18)
     ctx.fillRect(8, 8, hudW, 28)
@@ -184,19 +185,19 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-4">
         <button onClick={runSimulation} disabled={loading}
-          className="bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white px-4 py-2 rounded-lg font-medium text-sm">
+          className="btn btn-primary !px-4 !py-2 !text-sm">
           {loading ? '計算中...' : 'シミュレーション実行'}
         </button>
         {data && <>
           <button onClick={() => { if (!playing) startTimeRef.current = performance.now() - progressRef.current * (15000/speed); setPlaying(!playing) }}
-            className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded text-sm">
+            className="btn btn-ghost !py-2">
             {playing ? '⏸' : '▶'}
           </button>
           <button onClick={() => { progressRef.current = 0; setProgress(0); setPlaying(false); draw(0) }}
-            className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded text-sm">⏮</button>
+            className="btn btn-ghost !py-2">⏮</button>
           {[1, 2, 4].map(s => (
             <button key={s} onClick={() => setSpeed(s)}
-              className={`px-2.5 py-1.5 rounded text-xs font-medium ${speed === s ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-600'}`}>
+              className={`btn ${speed === s ? 'btn-dark' : 'btn-ghost'}`}>
               {s}x
             </button>
           ))}
@@ -204,21 +205,21 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
       </div>
 
       {data ? (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 bg-white rounded-xl shadow border border-slate-200 p-3">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          <div className="lg:col-span-2 card p-3">
             <canvas ref={canvasRef} className="w-full rounded-lg" />
             <div className="mt-2 bg-slate-200 rounded-full h-2 cursor-pointer"
               onClick={e => { const r = e.currentTarget.getBoundingClientRect(); const p = Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); progressRef.current=p; setProgress(p); setPlaying(false); draw(p) }}>
-              <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${progress * 100}%` }} />
+              <div className="bg-brand-600 h-2 rounded-full" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
           <div className="space-y-3">
-            <div className="bg-white rounded-xl p-3 shadow border border-slate-200">
+            <div className="card p-4">
               <h3 className="text-xs font-semibold text-slate-500 mb-2">着順結果</h3>
               <div className="space-y-0.5 max-h-64 overflow-y-auto">
                 {data.representative_race.horses.map((h, i) => (
-                  <div key={h.horse_name} className={`flex items-center gap-1.5 text-xs py-0.5 px-1 rounded ${i < 3 ? 'bg-blue-50' : ''}`}>
-                    <span className={`w-4 font-bold text-right ${i === 0 ? 'text-red-600' : i < 3 ? 'text-blue-600' : 'text-slate-400'}`}>{h.finish_position}</span>
+                  <div key={h.horse_name} className={`flex items-center gap-1.5 text-xs py-0.5 px-1 rounded ${i < 3 ? 'bg-brand-50' : ''}`}>
+                    <span className={`w-4 font-bold text-right ${i === 0 ? 'text-red-600' : i < 3 ? 'text-brand-600' : 'text-slate-400'}`}>{h.finish_position}</span>
                     <span className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold border border-slate-300 shrink-0"
                       style={{ backgroundColor: h.color, color: ['#111111','#dc2626','#2563eb','#db2777'].includes(h.color) ? '#fff' : '#000' }}>{h.gate_number}</span>
                     <span className="flex-1 truncate text-slate-700">{h.horse_name}</span>
@@ -227,23 +228,23 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-xl p-3 shadow border border-slate-200">
+            <div className="card p-4">
               <h3 className="text-xs font-semibold text-slate-500 mb-1">1着回数 / {data.summary.num_simulations}回</h3>
               {Object.entries(data.summary.win_counts).sort((a,b) => b[1]-a[1]).slice(0,6).map(([name, count]) => (
                 <div key={name} className="flex items-center gap-1.5 text-xs py-0.5">
                   <span className="w-20 truncate text-slate-600">{name}</span>
                   <div className="flex-1 bg-slate-200 rounded-full h-1.5">
-                    <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: `${Math.min((count/data.summary.num_simulations)*300, 100)}%` }} />
+                    <div className="bg-brand-600 h-1.5 rounded-full" style={{ width: `${Math.min((count/data.summary.num_simulations)*300, 100)}%` }} />
                   </div>
                   <span className="w-10 text-right font-mono text-[9px] text-slate-500">{((count/data.summary.num_simulations)*100).toFixed(1)}%</span>
                 </div>
               ))}
             </div>
-            <div className="bg-white rounded-xl p-3 shadow border border-slate-200 text-xs text-slate-600">
+            <div className="card p-4 text-xs text-slate-600">
               <div className="flex flex-wrap gap-x-3">
                 <span>前半1000m: <b className="font-mono">{data.representative_race.pace.first_1000m}秒</b></span>
                 <span>上がり3F: <b className="font-mono">{data.representative_race.pace.last_600m}秒</b></span>
-                <span className={`font-bold ${data.representative_race.pace.type === 'H' ? 'text-red-600' : data.representative_race.pace.type === 'S' ? 'text-blue-600' : 'text-emerald-600'}`}>
+                <span className={`font-bold ${data.representative_race.pace.type === 'H' ? 'text-red-600' : data.representative_race.pace.type === 'S' ? 'text-brand-600' : 'text-emerald-600'}`}>
                   {data.representative_race.pace.type === 'H' ? 'ハイ' : data.representative_race.pace.type === 'S' ? 'スロー' : 'ミドル'}ペース
                 </span>
               </div>

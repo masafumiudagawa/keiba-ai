@@ -53,9 +53,18 @@ def run_simulation(req: SimulationRequest):
         else:
             return {"error": "No entries found"}
 
+    distance = 2200
+    try:
+        import json
+        with open(os.path.join(RACES_DIR, req.race_id, "config.json"), encoding="utf-8") as f:
+            distance = int(json.load(f).get("distance", 2200) or 2200)
+    except Exception:
+        pass
+
     result = simulate_race(
         horses=horses,
         n_simulations=req.num_simulations,
         track_condition=req.track_condition,
+        distance=distance,
     )
     return result

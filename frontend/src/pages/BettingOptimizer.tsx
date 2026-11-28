@@ -8,7 +8,7 @@ const BET_TYPES = [
 ]
 
 const MODES = [
-  { id: 'value', label: 'バリュー分析', icon: '📊' },
+  { id: 'value', label: 'バリュー分析', icon: '' },
   { id: 'auto', label: 'AI最適化', icon: '🤖' },
   { id: 'compare', label: '3パターン比較', icon: '⚖' },
   { id: 'pivot', label: '軸馬流し', icon: '🎯' },
@@ -73,7 +73,7 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       <div className="flex flex-wrap gap-1">
         {horses.map(h=>(
           <button key={h} onClick={()=>onToggle(h)}
-            className={`px-2 py-1 rounded text-xs font-medium border ${selected.includes(h)?'bg-blue-700 text-white border-blue-700':'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}`}>
+            className={`px-2 py-1 rounded-lg text-xs font-medium border ${selected.includes(h)?'bg-brand-600 text-white border-brand-600':'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}`}>
             {h.length>6?h.slice(0,5)+'…':h}
           </button>
         ))}
@@ -83,7 +83,7 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
 
   const VERDICT_STYLE: Record<string, {bg:string; text:string; label:string}> = {
     STRONG_BUY: {bg:'bg-emerald-100', text:'text-emerald-700', label:'狙い目'},
-    BUY: {bg:'bg-blue-100', text:'text-blue-700', label:'妙味あり'},
+    BUY: {bg:'bg-brand-100', text:'text-brand-700', label:'妙味あり'},
     FAIR: {bg:'bg-slate-100', text:'text-slate-500', label:'適正'},
     OVERVALUED: {bg:'bg-red-100', text:'text-red-600', label:'過大評価'},
     NO_ODDS: {bg:'bg-slate-100', text:'text-slate-400', label:'オッズ無'},
@@ -96,9 +96,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
         オッズデータが未取得です。update_odds.cmd を実行するか scheduler_v2.py update-odds を実行してください。
       </div>}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm bg-white rounded-lg overflow-hidden border border-slate-200">
+        <table className="w-full text-sm card overflow-hidden">
           <thead>
-            <tr className="bg-slate-700 text-white text-xs">
+            <tr className="bg-ink-900 text-white/80 text-[11px] tracking-wide">
               <th className="px-2 py-2 text-left">馬名</th>
               <th className="px-2 py-2 text-center">AI順位</th>
               <th className="px-2 py-2 text-center">人気</th>
@@ -112,11 +112,11 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
           <tbody>
             {items.map((v,i) => {
               const vs = VERDICT_STYLE[v.verdict] || VERDICT_STYLE.FAIR
-              const rowBg = v.verdict==='STRONG_BUY'?'bg-emerald-50':v.verdict==='BUY'?'bg-blue-50':''
+              const rowBg = v.verdict==='STRONG_BUY'?'bg-emerald-50':v.verdict==='BUY'?'bg-brand-50':''
               return (
               <tr key={i} className={`border-t border-slate-100 ${rowBg}`}>
                 <td className="px-2 py-2 font-medium">{v.horse_name}</td>
-                <td className="px-2 py-2 text-center font-mono font-bold text-blue-700">{v.ai_rank}</td>
+                <td className="px-2 py-2 text-center font-mono font-bold text-brand-700">{v.ai_rank}</td>
                 <td className="px-2 py-2 text-center font-mono">{v.market_rank || '-'}</td>
                 <td className="px-2 py-2 text-center">
                   {v.rank_diff !== 0 && <span className={`font-mono font-bold ${v.rank_diff>0?'text-emerald-600':'text-red-500'}`}>
@@ -124,9 +124,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
                   </span>}
                   {v.rank_diff === 0 && <span className="text-slate-400">-</span>}
                 </td>
-                <td className="px-2 py-2 text-right font-mono text-blue-700">{(v.ai_win_prob*100).toFixed(1)}%</td>
+                <td className="px-2 py-2 text-right font-mono text-brand-700">{(v.ai_win_prob*100).toFixed(1)}%</td>
                 <td className="px-2 py-2 text-right font-mono">{v.market_odds > 0 ? `${v.market_odds}x` : '-'}</td>
-                <td className={`px-2 py-2 text-right font-mono font-bold ${v.value_ratio>=1.5?'text-emerald-600':v.value_ratio>=1.2?'text-blue-600':v.value_ratio>=0.8?'text-slate-500':'text-red-500'}`}>
+                <td className={`px-2 py-2 text-right font-mono font-bold ${v.value_ratio>=1.5?'text-emerald-600':v.value_ratio>=1.2?'text-brand-600':v.value_ratio>=0.8?'text-slate-500':'text-red-500'}`}>
                   {v.value_ratio > 0 ? `${v.value_ratio.toFixed(2)}x` : '-'}
                 </td>
                 <td className="px-2 py-2 text-center">
@@ -151,10 +151,10 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
         ['投資', `${r.total_budget.toLocaleString()}円`, ''],
         ['期待回収', `${r.expected_return.toLocaleString()}円`, r.expected_return>r.total_budget?'text-emerald-600':'text-red-600'],
         ['回収率', `${(r.expected_roi*100).toFixed(0)}%`, r.expected_roi>=1?'text-emerald-600':'text-red-600'],
-        ['最高払戻', `${r.risk_metrics.best_case.toLocaleString()}円`, 'text-blue-700'],
+        ['最高払戻', `${r.risk_metrics.best_case.toLocaleString()}円`, 'text-brand-700'],
         ['バリュー', `${r.risk_metrics.value_bet_count}点`, r.risk_metrics.value_bet_count>0?'text-emerald-600':'text-slate-400'],
       ] as [string,string,string][]).map(([l,v,c])=>(
-        <div key={l} className="bg-slate-50 rounded-lg p-2 text-center border border-slate-200">
+        <div key={l} className="stat text-center">
           <div className="text-[10px] text-slate-400">{l}</div>
           <div className={`text-sm font-bold font-mono ${c}`}>{v}</div>
         </div>
@@ -165,9 +165,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
   // ── 買い目テーブル ──
   const BetTable = ({recs}:{recs:BetRec[]}) => (
     <>
-      <table className="hidden md:table w-full text-sm bg-white rounded-lg overflow-hidden border border-slate-200">
+      <table className="hidden md:table w-full text-sm card overflow-hidden">
         <thead>
-          <tr className="bg-slate-700 text-white text-xs">
+          <tr className="bg-ink-900 text-white/80 text-[11px] tracking-wide">
             <th className="px-3 py-2 text-left">種別</th>
             <th className="px-3 py-2 text-left">買い目</th>
             <th className="px-3 py-2 text-right">金額</th>
@@ -180,12 +180,12 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
         <tbody>
           {recs.map((r,i)=>(
             <tr key={i} className={`border-t border-slate-100 ${r.expected_value>=1.0?'bg-emerald-50':''}`}>
-              <td className="px-3 py-2"><span className="bg-slate-100 px-2 py-0.5 rounded text-xs">{r.bet_type_ja}</span></td>
+              <td className="px-3 py-2"><span className="bg-slate-100 px-2 py-0.5 rounded-lg text-xs">{r.bet_type_ja}</span></td>
               <td className="px-3 py-2 font-medium text-slate-800 text-xs">{r.selection}</td>
               <td className="px-3 py-2 text-right font-mono">{r.amount?.toLocaleString()}円</td>
               <td className="px-3 py-2 text-right font-mono text-slate-500">{r.odds?.toLocaleString()}x</td>
               <td className="px-3 py-2 text-right font-mono text-slate-500">{(r.hit_prob*100).toFixed(2)}%</td>
-              <td className="px-3 py-2 text-right font-mono font-bold text-blue-700">{r.payout?.toLocaleString()}円</td>
+              <td className="px-3 py-2 text-right font-mono font-bold text-brand-700">{r.payout?.toLocaleString()}円</td>
               <td className={`px-3 py-2 text-right font-mono font-bold ${r.expected_value>=1?'text-emerald-600':'text-slate-400'}`}>{r.expected_value?.toFixed(2)}</td>
             </tr>
           ))}
@@ -202,7 +202,7 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
             <div className="text-sm font-medium text-slate-800 mt-1 truncate">{r.selection}</div>
             <div className="flex justify-between text-[11px] text-slate-500 mt-0.5">
               <span>{r.amount?.toLocaleString()}円 / {r.odds?.toLocaleString()}x</span>
-              <span className="text-blue-700 font-bold">払戻{r.payout?.toLocaleString()}円</span>
+              <span className="text-brand-700 font-bold">払戻{r.payout?.toLocaleString()}円</span>
             </div>
           </div>
         ))}
@@ -213,11 +213,11 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
   return (
     <div>
       {/* Mode tabs */}
-      <div className="flex gap-1 mb-4 overflow-x-auto pb-1">
+      <div className="seg mb-5 overflow-x-auto no-scrollbar max-w-full">
         {MODES.map(m=>(
           <button key={m.id} onClick={()=>setMode(m.id)}
-            className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap border ${mode===m.id?'bg-blue-700 text-white border-blue-700':'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
-            <span className="mr-1">{m.icon}</span>{m.label}
+            className={`seg-item ${mode===m.id?'seg-active':''}`}>
+            {m.label}
           </button>
         ))}
       </div>
@@ -225,9 +225,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       {/* ═══ バリュー分析 ═══ */}
       {mode === 'value' && (
         <div>
-          <div className="bg-gradient-to-r from-emerald-800 to-blue-900 text-white rounded-xl p-4 mb-4">
+          <div className="card-dark p-5 mb-4">
             <h2 className="font-bold text-lg mb-1">AI vs 市場 バリュー分析</h2>
-            <p className="text-emerald-200 text-xs">AIの順位と人気順位を比較。AIが市場より高く評価している馬（順位差がプラス・バリュー比が高い）が狙い目です。</p>
+            <p className="text-white/60 text-xs mt-1">AIの順位と人気順位を比較。AIが市場より高く評価している馬（順位差がプラス・バリュー比が高い）が狙い目です。</p>
           </div>
           {loading ? <div className="text-center py-20 text-slate-400">分析中...</div>
            : result?.value_analysis ? <ValueTable items={result.value_analysis} hasRealOdds={result.has_real_odds} />
@@ -238,18 +238,18 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       {/* ═══ AI最適化 / 軸馬流し ═══ */}
       {(mode === 'auto' || mode === 'pivot') && (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div className="card p-4 space-y-3">
             {mode === 'pivot' && (
               <HorsePicker selected={pivotHorses} onToggle={h=>setPivotHorses(toggle(pivotHorses,h))} label={`軸馬（${pivotHorses.length}/2頭）`}/>
             )}
             <div>
               <label className="text-xs text-slate-500 mb-1 block">予算</label>
               <input type="number" step={1000} value={budget} onChange={e=>setBudget(Number(e.target.value))}
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-mono focus:border-blue-500 focus:outline-none"/>
+                className="w-full input"/>
             </div>
             <div className="flex gap-1.5">
               {[3000,5000,10000,30000].map(v=>(
-                <button key={v} onClick={()=>setBudget(v)} className={`flex-1 py-1.5 rounded text-xs border ${budget===v?'bg-blue-700 text-white border-blue-700':'bg-white text-slate-500 border-slate-300'}`}>
+                <button key={v} onClick={()=>setBudget(v)} className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border ${budget===v?'bg-brand-600 text-white border-brand-600':'bg-white text-slate-500 border-slate-300'}`}>
                   {v>=10000?`${v/10000}万`:`${v/1000}千`}
                 </button>
               ))}
@@ -258,7 +258,7 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
               <label className="text-xs text-slate-500 mb-1 block">リスク</label>
               <div className="flex gap-1.5">
                 {([['low','堅実'],['medium','バランス'],['high','大穴狙い']] as const).map(([v,l])=>(
-                  <button key={v} onClick={()=>setRisk(v)} className={`flex-1 py-1.5 rounded text-xs font-medium border ${risk===v?'bg-blue-700 text-white border-blue-700':'bg-white text-slate-600 border-slate-300'}`}>{l}</button>
+                  <button key={v} onClick={()=>setRisk(v)} className={`flex-1 py-1.5 rounded-lg text-xs font-medium border ${risk===v?'bg-brand-600 text-white border-brand-600':'bg-white text-slate-600 border-slate-300'}`}>{l}</button>
                 ))}
               </div>
             </div>
@@ -267,12 +267,12 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
               <div className="flex flex-wrap gap-1">
                 {BET_TYPES.map(bt=>(
                   <button key={bt.id} onClick={()=>setBetTypes(toggle(betTypes,bt.id))}
-                    className={`px-2.5 py-1 rounded text-xs font-medium border ${betTypes.includes(bt.id)?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-300'}`}>{bt.label}</button>
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${betTypes.includes(bt.id)?'bg-ink-900 text-white border-ink-900':'bg-white text-slate-600 border-slate-300'}`}>{bt.label}</button>
                 ))}
               </div>
             </div>
             <button onClick={runOptimize} disabled={loading || (mode==='pivot' && pivotHorses.length===0)}
-              className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm">
+              className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm">
               {loading?'計算中...':mode==='pivot'?`${pivotHorses.length}軸流し`:'バリュー最適化実行'}
             </button>
           </div>
@@ -286,20 +286,20 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
               <BetTable recs={result.recommendations}/>
 
               {/* 収支シミュレーション */}
-              <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+              <div className="card p-4">
                 <h3 className="text-sm font-bold text-slate-700 mb-2">収支シミュレーション</h3>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {['1着','2着','3着'].map((l,idx)=>(
                     <div key={l} className="flex-1 min-w-[90px]">
                       <label className="text-[10px] text-slate-500">{l}</label>
-                      <select className="w-full border border-slate-300 rounded px-2 py-1 text-sm bg-white"
+                      <select className="input !py-1.5 !font-sans"
                         value={[simFirst,simSecond,simThird][idx]} onChange={e=>[setSimFirst,setSimSecond,setSimThird][idx](e.target.value)}>
                         <option value="">-</option>
                         {horses.map(h=><option key={h} value={h}>{h}</option>)}
                       </select>
                     </div>
                   ))}
-                  <button onClick={runSim} className="bg-slate-700 hover:bg-slate-800 text-white px-4 py-1 rounded text-sm self-end">計算</button>
+                  <button onClick={runSim} className="bg-ink-900 hover:bg-ink-800 text-white px-4 py-1 rounded text-sm self-end">計算</button>
                 </div>
                 {simResult && (
                   <div className={`p-2.5 rounded-lg text-sm font-mono ${simResult.profit>0?'bg-emerald-50 border border-emerald-200':'bg-red-50 border border-red-200'}`}>
@@ -325,24 +325,24 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
             <div>
               <label className="text-xs text-slate-500 block mb-1">予算</label>
               <input type="number" step={1000} value={budget} onChange={e=>setBudget(Number(e.target.value))}
-                className="w-32 bg-white border border-slate-300 rounded px-3 py-1.5 font-mono text-sm"/>
+                className="input !w-32 !py-1.5"/>
             </div>
             <div className="flex gap-1">
               {[3000,5000,10000,30000].map(v=>(
-                <button key={v} onClick={()=>setBudget(v)} className={`px-2 py-1.5 rounded text-xs border ${budget===v?'bg-blue-700 text-white border-blue-700':'bg-white text-slate-500 border-slate-300'}`}>
+                <button key={v} onClick={()=>setBudget(v)} className={`px-2 py-1.5 rounded-lg text-xs font-semibold border ${budget===v?'bg-brand-600 text-white border-brand-600':'bg-white text-slate-500 border-slate-300'}`}>
                   {v>=10000?`${v/10000}万`:`${v/1000}千`}
                 </button>
               ))}
             </div>
             <button onClick={runCompare} disabled={loading}
-              className="bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white px-5 py-1.5 rounded-lg font-bold text-sm">
+              className="bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white px-5 py-1.5 rounded-lg font-bold text-sm">
               {loading?'計算中...':'3パターン比較'}
             </button>
           </div>
           <div className="flex flex-wrap gap-1 mb-4">
             {BET_TYPES.map(bt=>(
               <button key={bt.id} onClick={()=>setBetTypes(toggle(betTypes,bt.id))}
-                className={`px-2.5 py-1 rounded text-xs font-medium border ${betTypes.includes(bt.id)?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-500 border-slate-300'}`}>{bt.label}</button>
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${betTypes.includes(bt.id)?'bg-ink-900 text-white border-ink-900':'bg-white text-slate-500 border-slate-300'}`}>{bt.label}</button>
             ))}
           </div>
           {compareResult && (
@@ -351,9 +351,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
                 const p = compareResult.patterns[rk]
                 if(!p) return null
                 return (
-                  <div key={rk} className={`bg-white rounded-xl border-2 shadow-sm p-4 ${rk==='medium'?'border-blue-500':'border-slate-200'}`}>
+                  <div key={rk} className={`card border-2 p-4 ${rk==='medium'?'border-brand-500':'border-slate-200'}`}>
                     <div className="flex items-center justify-between mb-3">
-                      <span className={`text-sm font-bold ${rk==='low'?'text-blue-600':rk==='medium'?'text-amber-600':'text-red-600'}`}>{p.label}</span>
+                      <span className={`text-sm font-bold ${rk==='low'?'text-brand-600':rk==='medium'?'text-amber-600':'text-red-600'}`}>{p.label}</span>
                       <div className="flex gap-2 text-xs">
                         <span className="text-slate-400">{p.recommendations?.length}点</span>
                         <span className={`font-bold ${p.risk_metrics?.value_bet_count>0?'text-emerald-600':'text-slate-400'}`}>
@@ -366,9 +366,9 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
                         ['投資', `${p.total_budget?.toLocaleString()}円`, ''],
                         ['期待回収', `${p.expected_return?.toLocaleString()}円`, p.expected_roi>=1?'text-emerald-600':'text-slate-700'],
                         ['回収率', `${(p.expected_roi*100).toFixed(0)}%`, p.expected_roi>=1?'text-emerald-600':'text-slate-700'],
-                        ['最高払戻', `${p.risk_metrics?.best_case?.toLocaleString()}円`, 'text-blue-700'],
+                        ['最高払戻', `${p.risk_metrics?.best_case?.toLocaleString()}円`, 'text-brand-700'],
                       ] as [string,string,string][]).map(([l,v,c])=>(
-                        <div key={l} className="bg-slate-50 rounded p-1.5 text-center">
+                        <div key={l} className="stat text-center !py-1.5">
                           <div className="text-slate-400">{l}</div>
                           <div className={`font-mono font-bold ${c}`}>{v}</div>
                         </div>
@@ -396,21 +396,21 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       {/* ═══ フォーメーション ═══ */}
       {mode === 'formation' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <div className="card p-4">
             <HorsePicker selected={formation.first} onToggle={h=>setFormation({...formation,first:toggle(formation.first,h)})} label="1着候補"/>
             <HorsePicker selected={formation.second} onToggle={h=>setFormation({...formation,second:toggle(formation.second,h)})} label="2着候補"/>
             <HorsePicker selected={formation.third} onToggle={h=>setFormation({...formation,third:toggle(formation.third,h)})} label="3着候補"/>
             <button onClick={runFormation} disabled={loading||formation.first.length===0}
-              className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm mt-2">
+              className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm mt-2">
               三連複フォーメーション計算
             </button>
           </div>
           <div className="lg:col-span-2">
             {formationResult ? (
-              <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+              <div className="card p-4">
                 <div className="flex flex-wrap gap-3 mb-3 text-sm items-center">
                   <span className="font-bold">三連複フォーメーション</span>
-                  <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">{formationResult.total_bets}点</span>
+                  <span className="bg-brand-100 text-brand-700 px-2 py-0.5 rounded font-bold">{formationResult.total_bets}点</span>
                   <span className="font-mono text-emerald-600 font-bold">{formationResult.total_cost?.toLocaleString()}円</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs">
@@ -420,14 +420,14 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
                     ['回収率', `${((formationResult.expected_roi||0)*100).toFixed(0)}%`],
                     ['最高払戻', `${formationResult.best_payout?.toLocaleString()}円`],
                   ] as [string,string][]).map(([l,v])=>(
-                    <div key={l} className="bg-slate-50 rounded p-2 text-center"><div className="text-slate-400">{l}</div><div className="font-mono font-bold">{v}</div></div>
+                    <div key={l} className="stat text-center"><div className="text-slate-400">{l}</div><div className="font-mono font-bold">{v}</div></div>
                   ))}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
                   {formationResult.combinations?.map((c:any,i:number)=>(
                     <div key={i} className={`rounded px-2 py-1.5 flex justify-between text-xs ${c.expected_value>=1.0?'bg-emerald-50 border border-emerald-200':'bg-slate-50'}`}>
                       <span className="text-slate-700 font-mono">{c.selection}</span>
-                      <span className={`font-mono font-bold ml-2 ${c.expected_value>=1.0?'text-emerald-600':'text-blue-600'}`}>EV{c.expected_value?.toFixed(1)}</span>
+                      <span className={`font-mono font-bold ml-2 ${c.expected_value>=1.0?'text-emerald-600':'text-brand-600'}`}>EV{c.expected_value?.toFixed(1)}</span>
                     </div>
                   ))}
                 </div>
@@ -440,28 +440,28 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       {/* ═══ ボックス ═══ */}
       {mode === 'box' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <div className="card p-4">
             <div className="mb-3">
               <label className="text-xs text-slate-500 mb-1 block">馬券種別</label>
               <div className="flex gap-1.5">
                 {[['quinella','馬連'],['wide','ワイド'],['exacta','馬単'],['trio','三連複']].map(([v,l])=>(
                   <button key={v} onClick={()=>setBoxBetType(v)}
-                    className={`flex-1 py-1.5 rounded text-xs font-medium border ${boxBetType===v?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-300'}`}>{l}</button>
+                    className={`flex-1 py-1.5 rounded-lg text-xs font-medium border ${boxBetType===v?'bg-ink-900 text-white border-ink-900':'bg-white text-slate-600 border-slate-300'}`}>{l}</button>
                 ))}
               </div>
             </div>
             <HorsePicker selected={boxHorses} onToggle={h=>setBoxHorses(toggle(boxHorses,h))} label={`BOX馬（${boxHorses.length}頭）`}/>
             <button onClick={runBox} disabled={loading||boxHorses.length<(boxBetType==='trio'?3:2)}
-              className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm mt-2">
+              className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white py-2 rounded-lg font-bold text-sm mt-2">
               ボックス計算
             </button>
           </div>
           <div className="lg:col-span-2">
             {boxResult ? (
-              <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+              <div className="card p-4">
                 <div className="flex flex-wrap gap-3 mb-3 text-sm items-center">
                   <span className="font-bold">{{quinella:'馬連',wide:'ワイド',trio:'三連複',exacta:'馬単'}[boxBetType]} BOX</span>
-                  <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">{boxResult.total_bets}点</span>
+                  <span className="bg-brand-100 text-brand-700 px-2 py-0.5 rounded font-bold">{boxResult.total_bets}点</span>
                   <span className="font-mono text-emerald-600 font-bold">{boxResult.total_cost?.toLocaleString()}円</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs">
@@ -471,14 +471,14 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
                     ['回収率', `${((boxResult.expected_roi||0)*100).toFixed(0)}%`],
                     ['最高払戻', `${boxResult.best_payout?.toLocaleString()}円`],
                   ] as [string,string][]).map(([l,v])=>(
-                    <div key={l} className="bg-slate-50 rounded p-2 text-center"><div className="text-slate-400">{l}</div><div className="font-mono font-bold">{v}</div></div>
+                    <div key={l} className="stat text-center"><div className="text-slate-400">{l}</div><div className="font-mono font-bold">{v}</div></div>
                   ))}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
                   {boxResult.combinations?.map((c:any,i:number)=>(
                     <div key={i} className={`rounded px-2 py-1.5 flex justify-between text-xs ${c.expected_value>=1.0?'bg-emerald-50 border border-emerald-200':'bg-slate-50'}`}>
                       <span className="text-slate-700 font-mono">{c.selection}</span>
-                      <span className={`font-mono font-bold ml-2 ${c.expected_value>=1.0?'text-emerald-600':'text-blue-600'}`}>EV{c.expected_value?.toFixed(1)}</span>
+                      <span className={`font-mono font-bold ml-2 ${c.expected_value>=1.0?'text-emerald-600':'text-brand-600'}`}>EV{c.expected_value?.toFixed(1)}</span>
                     </div>
                   ))}
                 </div>
