@@ -204,6 +204,7 @@ export default function RaceSimulation({ raceId }: { raceId: string }) {
         </>}
       </div>
 
+      <p className="text-[11px] text-slate-500 mb-3">出走馬レビューの勝率見立て（ある場合）をもとに各馬の能力を設定し、500回走らせた結果です。脚質は道中の位置取りに反映します。</p>
       {data ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
           <div className="lg:col-span-2 card p-3">

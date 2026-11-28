@@ -295,11 +295,49 @@ def update_odds_jra(race: dict):
             df = pd.DataFrame(odds_list).sort_values("gate_number")
             df.to_csv(os.path.join(RACES_DIR, race_id, "odds.csv"), index=False, encoding="utf-8-sig")
             log.info(f"  JRAオッズ更新: {len(odds_list)}馬")
+            # 複勝・馬連・ワイド・3連複・3連単も保存（資金配分プランの実オッズ用）
+            if os.path.isdir(os.path.join(RACES_DIR, race_id, "research")):
+                _update_combo_odds_jra(race_id, netkeiba_race_id, odds_raw, headers)
         else:
             log.info("  JRAオッズデータなし")
 
     except Exception as e:
         log.error(f"  JRAオッズ更新エラー: {e}")
+
+
+def _update_combo_odds_jra(race_id: str, netkeiba_race_id: str, win_data: dict, headers: dict):
+    """research/combo_odds.json を最新の組み合わせオッズで更新する"""
+    import json
+    out = {}
+    for k, v in (win_data.get("odds", {}).get("2", {}) or {}).items():
+        try:
+            out[f"複勝:{int(k)}"] = float(v[0])
+        except (ValueError, IndexError):
+            pass
+    for t, bt, n in [(4, "馬連", 2), (5, "ワイド", 2), (7, "3連複", 3), (8, "3連単", 3)]:
+        try:
+            time.sleep(1.0)
+            r = requests.get("https://race.netkeiba.com/api/api_get_jra_odds.html",
+                             params={"race_id": netkeiba_race_id, "type": str(t), "action": "update"},
+                             headers=headers, timeout=20)
+            d = (r.json().get("data") or {}).get("odds", {}).get(str(t), {})
+        except Exception as e:
+            log.warning(f"  組み合わせオッズ取得失敗 type={t}: {e}")
+            continue
+        for k, v in d.items():
+            nums = [int(k[i:i + 2]) for i in range(0, 2 * n, 2)]
+            if bt != "3連単":
+                nums = sorted(nums)
+            try:
+                out[f"{bt}:{'-'.join(map(str, nums))}"] = float(v[0])
+            except (ValueError, IndexError):
+                pass
+    if out:
+        path = os.path.join(RACES_DIR, race_id, "research", "combo_odds.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"fetched_at": win_data.get("official_datetime") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                       "source": "netkeiba api_get_jra_odds", "odds": out}, f, ensure_ascii=False)
+        log.info(f"  組み合わせオッズ更新: {len(out)}件")
 
 
 def _find_jra_race_id(race: dict) -> str:

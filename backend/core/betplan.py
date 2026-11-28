@@ -1,0 +1,160 @@
+"""資金配分プラン（reviews.json の conclusion.bet_plan）を評価する。
+
+- 的中率: 総合レビューの勝率見立て（conclusion.win_probs）から Harville 式で算出
+- 推定オッズ: 単勝オッズ（市場）から Harville 式で各組み合わせの確率を出し、控除率で割り戻す
+  実オッズ（odds_combos）が入っていればそちらを優先
+- 予算を変えたら各行の金額を比例配分し 100円単位に丸める
+"""
+from itertools import permutations
+
+PAYOUT_RATE = {"単勝": 0.80, "複勝": 0.80, "馬連": 0.775, "ワイド": 0.775, "馬単": 0.75, "3連複": 0.75, "3連単": 0.725}
+
+
+def _norm(p: dict) -> dict:
+    s = sum(v for v in p.values() if v > 0) or 1.0
+    return {k: max(v, 0) / s for k, v in p.items()}
+
+
+def _p_order(p: dict, order: tuple) -> float:
+    """Harville: 指定した順番で上位に来る確率"""
+    prob, rest = 1.0, 1.0
+    for h in order:
+        ph = p.get(h, 0.0)
+        if rest <= 1e-9:
+            return 0.0
+        prob *= ph / rest
+        rest -= ph
+    return prob
+
+
+def _top_k_set(p: dict, horses: tuple, k: int) -> float:
+    """horses（集合）の全員が k着以内に入る確率（他の馬で枠を埋める組み合わせも全列挙）"""
+    names = list(p.keys())
+    need = set(horses)
+    total = 0.0
+    others = [n for n in names if n not in need]
+    slots = k - len(need)
+    if slots < 0:
+        return 0.0
+    # k 着までの並びのうち need を全員含むもの
+    from itertools import combinations
+    for extra in combinations(others, slots):
+        for order in permutations(tuple(need) + extra):
+            total += _p_order(p, order)
+    return total
+
+
+def hit_prob(p: dict, bet_type: str, sel: list) -> float:
+    sel = tuple(sel)
+    if bet_type == "単勝":
+        return p.get(sel[0], 0.0)
+    if bet_type == "複勝":
+        return _top_k_set(p, sel, 3)
+    if bet_type == "馬連":
+        return _p_order(p, sel) + _p_order(p, sel[::-1])
+    if bet_type == "馬単":
+        return _p_order(p, sel)
+    if bet_type == "ワイド":
+        return _top_k_set(p, sel, 3)
+    if bet_type == "3連複":
+        return sum(_p_order(p, o) for o in permutations(sel))
+    if bet_type == "3連単":
+        return _p_order(p, sel)
+    return 0.0
+
+
+def market_probs(win_odds: dict) -> dict:
+    return _norm({k: (1.0 / v if v and v > 0 else 0.0) for k, v in win_odds.items()})
+
+
+def est_odds(mp: dict, bet_type: str, sel: list) -> float:
+    q = hit_prob(mp, bet_type, sel)
+    if q <= 0:
+        return 0.0
+    o = PAYOUT_RATE.get(bet_type, 0.75) / q
+    # ワイド・複勝は的中が複数出るぶん実際の配当は低めに出る
+    if bet_type in ("ワイド", "複勝"):
+        o *= 0.8
+    return round(max(o, 1.0), 1)
+
+
+def _combo_key(bet_type: str, sel) -> str:
+    s = list(sel)
+    if bet_type in ("馬連", "ワイド", "3連複", "複勝"):
+        s = sorted(s)
+    return f"{bet_type}:{'-'.join(map(str, s))}"
+
+
+def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: int | None = None,
+             combo_odds: dict | None = None) -> dict:
+    """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}"""
+    base = plan.get("budget") or sum(l.get("amount", 0) for l in plan.get("lines", [])) or 1
+    budget = int(budget or base)
+    scale = budget / base
+    p = _norm({int(k): float(v) for k, v in win_probs_by_no.items()})
+    mp = market_probs({int(k): float(v) for k, v in win_odds_by_no.items() if v})
+    combo_odds = combo_odds or {}
+
+    lines = []
+    for l in plan.get("lines", []):
+        bt, sel = l["type"], [int(x) for x in l["sel"]]
+        amount = int(round(l.get("amount", 0) * scale / 100.0)) * 100
+        if amount <= 0:
+            continue
+        key = _combo_key(bt, sel)
+        real = combo_odds.get(key)
+        odds = float(real) if real else (float(win_odds_by_no.get(sel[0], 0)) if bt == "単勝" else est_odds(mp, bt, sel))
+        hp = hit_prob(p, bt, sel)
+        lines.append({
+            "type": bt, "sel": sel, "amount": amount, "odds": odds, "odds_is_real": bool(real) or bt == "単勝",
+            "hit_prob": round(hp, 4), "payout": int(amount * odds), "ev": round(hp * odds, 2),
+            "group": l.get("group", ""), "note": l.get("note", ""),
+        })
+
+    total = sum(x["amount"] for x in lines)
+    # 丸め誤差を最大行で吸収して予算ぴったりに
+    if lines and total != budget:
+        big = max(lines, key=lambda x: x["amount"])
+        big["amount"] += budget - total
+        big["payout"] = int(big["amount"] * big["odds"])
+        total = budget
+
+    # 着順シナリオ別の払戻（上位候補の 1-2-3着 の組み合わせ）
+    def payout_for(order):
+        got = 0
+        for x in lines:
+            s, bt = x["sel"], x["type"]
+            top2, top3 = set(order[:2]), set(order[:3])
+            win = (
+                (bt == "単勝" and s[0] == order[0]) or
+                (bt == "複勝" and s[0] in top3) or
+                (bt == "馬連" and set(s) == top2) or
+                (bt == "馬単" and tuple(s) == tuple(order[:2])) or
+                (bt == "ワイド" and set(s) <= top3) or
+                (bt == "3連複" and set(s) == top3) or
+                (bt == "3連単" and tuple(s) == tuple(order[:3]))
+            )
+            if win:
+                got += x["payout"]
+        return got
+
+    # 全頭の 1-2-3着 の並びを列挙して、的中確率と期待回収を出す
+    scen = []
+    for order in permutations(p.keys(), 3):
+        pr = _p_order(p, order)
+        if pr <= 0:
+            continue
+        scen.append({"order": list(order), "prob": pr, "return": payout_for(order)})
+    hit_p = sum(s["prob"] for s in scen if s["return"] > 0)
+    exp_ret = sum(s["prob"] * s["return"] for s in scen)
+    scen.sort(key=lambda s: -s["prob"])
+    # 主な外れパターン（本命が3着外）の確率
+    anchor = max(p, key=lambda h: p[h]) if p else None
+    miss_anchor = sum(s["prob"] for s in scen if anchor not in s["order"])
+
+    return {
+        "budget": budget, "total": total, "lines": lines,
+        "hit_prob": round(hit_p, 3), "expected_return": int(exp_ret),
+        "anchor": anchor, "anchor_out_prob": round(miss_anchor, 3),
+        "scenarios": [{**s, "prob": round(s["prob"], 4), "profit": s["return"] - total} for s in scen[:12]],
+    }

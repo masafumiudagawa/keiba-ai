@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import BetPlan from './BetPlan'
 import { Waku as WakuBadge, Fin as FinBadge, MARK_COLOR, Loading, Empty } from '../ui'
 
 // ── 型 ──
@@ -18,7 +19,7 @@ interface HorseR {
   odds: { win?: number; popularity?: number }; scores: Record<string, number>
 }
 interface Expert { name: string; type?: string; published?: string; marks: Record<string, string>; honmei?: string; reason?: string; bets?: string; source?: string }
-interface Conclusion { marks?: Record<string, string>; summary?: string; scenario?: string; bets?: { type: string; selection: string; note?: string }[] }
+interface Conclusion { marks?: Record<string, string>; summary?: string; scenario?: string; bets?: { type: string; selection: string; note?: string }[]; win_probs?: Record<string, number>; bet_plan?: unknown }
 interface ResearchResp {
   config: any; horses: HorseR[]; experts: Expert[]; odds_fetched_at?: string
   weather?: { forecast?: string; track_condition?: string; note?: string; source?: string }
@@ -166,7 +167,7 @@ function TrainingBlock({ t }: { t: Training }) {
 }
 
 // ── 1頭分のカード ──
-function HorseCard({ h, open, onToggle, conclusionMark }: { h: HorseR; open: boolean; onToggle: () => void; conclusionMark?: string }) {
+function HorseCard({ h, open, onToggle, conclusionMark, winProb }: { h: HorseR; open: boolean; onToggle: () => void; conclusionMark?: string; winProb?: number }) {
   const rv = h.review || {}
   const e = h.entry || {}
   const counts = h.expert_points?.counts || {}
@@ -197,6 +198,7 @@ function HorseCard({ h, open, onToggle, conclusionMark }: { h: HorseR; open: boo
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
           {rv.grade && <span className={`w-11 h-11 rounded-xl text-xl font-black flex items-center justify-center ${GRADE_STYLE[rv.grade] || 'bg-slate-200'}`}>{rv.grade}</span>}
+          {winProb !== undefined && <span className="text-[11px] font-mono font-bold text-brand-700">勝率 {(winProb * 100).toFixed(1)}%</span>}
           {h.odds?.win && <span className="text-[11px] text-slate-500 font-mono">{h.odds.win}倍 {h.odds.popularity}人気</span>}
         </div>
       </button>
@@ -420,7 +422,7 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
           </div>
           {c.summary && <p className="text-sm text-white/85 mt-4 leading-relaxed">{c.summary}</p>}
           {c.scenario && <p className="text-xs text-white/55 mt-2 leading-relaxed">想定展開: {c.scenario}</p>}
-          {!!c.bets?.length && (
+          {!!c.bets?.length && !c.bet_plan && (
             <div className="flex flex-wrap gap-2 mt-3">
               {c.bets.map((b, i) => (
                 <span key={i} className="bg-white/[0.07] border border-white/10 rounded-lg px-3 py-1.5 text-xs font-mono"><b className="text-gold-300 font-sans mr-1">{b.type}</b> {b.selection}{b.note ? <span className="text-white/50"> ({b.note})</span> : null}</span>
@@ -429,6 +431,9 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
           )}
         </div>
       )}
+
+      {/* 資金配分プラン */}
+      <BetPlan raceId={raceId} />
 
       {/* レース条件 */}
       <div className="grid sm:grid-cols-3 gap-3">
@@ -474,7 +479,7 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
       {!hasResearch && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2">レース内容・追切の調査データを取り込み中です。</div>}
       <div className="space-y-2">
         {horses.map(h => (
-          <HorseCard key={h.horse_name} h={h} open={openSet.has(h.horse_name)} onToggle={() => toggle(h.horse_name)} conclusionMark={c?.marks?.[h.horse_name]} />
+          <HorseCard key={h.horse_name} h={h} open={openSet.has(h.horse_name)} onToggle={() => toggle(h.horse_name)} conclusionMark={c?.marks?.[h.horse_name]} winProb={c?.win_probs?.[h.horse_name]} />
         ))}
       </div>
       {data.odds_fetched_at && <div className="text-[10px] text-slate-400 text-right">オッズ取得: {data.odds_fetched_at}</div>}

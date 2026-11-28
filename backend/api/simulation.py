@@ -27,6 +27,14 @@ def run_simulation(req: SimulationRequest):
         data = get_features(req.race_id)
         features = data.get("features", [])
         if features:
+            # 総合レビューの勝率見立て・脚質（あれば）を使う
+            import math
+            from backend.core.research import load_research
+            research = load_research(os.path.join(RACES_DIR, req.race_id))
+            win_probs = (research.get("conclusion") or {}).get("win_probs") or {}
+            no_to_name = {str(f.get("gate_number")): f["horse_name"] for f in features}
+            win_probs = {no_to_name.get(str(k), k): v for k, v in win_probs.items()}
+            style_jp = {"逃げ": "nige", "先行": "senko", "差し": "sashi", "追込": "oikomi"}
             # スコアと脚質情報をシミュレーターに渡す
             horses = []
             for f in features:
@@ -39,6 +47,11 @@ def run_simulation(req: SimulationRequest):
                 # 脚質ラベル→コードの逆変換
                 style_map = {"逃げ": "nige", "先行": "senko", "差し": "sashi", "追込": "oikomi"}
                 horse["running_style"] = style_map.get(horse["running_style"], "senko")
+                rs = ((research["horses"].get(f["horse_name"]) or {}).get("profile") or {}).get("running_style")
+                if rs in style_jp:
+                    horse["running_style"] = style_jp[rs]
+                if win_probs:
+                    horse["strength"] = math.log(max(float(win_probs.get(f["horse_name"], 0.003)), 0.003))
                 horses.append(horse)
         else:
             return {"error": "No entries found"}

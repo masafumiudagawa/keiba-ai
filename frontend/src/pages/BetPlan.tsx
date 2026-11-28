@@ -1,0 +1,173 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Bar } from '../ui'
+
+interface Line { type: string; sel: number[]; amount: number; odds: number; odds_is_real: boolean; hit_prob: number; payout: number; ev: number; group: string; note: string }
+interface Scenario { order: number[]; prob: number; return: number; profit: number }
+interface Plan {
+  available: boolean; budget: number; total: number; lines: Line[]; hit_prob: number; expected_return: number
+  anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
+  odds_fetched_at?: string; combo_odds_fetched_at?: string; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
+}
+
+const PRESETS = [10000, 30000, 50000, 100000]
+const TYPE_ORDER = ['単勝', '複勝', '馬連', 'ワイド', '馬単', '3連複', '3連単']
+const GROUP_STYLE: Record<string, string> = {
+  A: 'ring-brand-200 bg-brand-50 text-brand-900', B: 'ring-emerald-200 bg-emerald-50 text-emerald-900', C: 'ring-amber-200 bg-amber-50 text-amber-900',
+}
+const GROUP_TAG: Record<string, string> = { A: 'bg-brand-600 text-white', B: 'bg-emerald-600 text-white', C: 'bg-amber-500 text-white' }
+const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
+
+export default function BetPlan({ raceId }: { raceId: string }) {
+  const [budget, setBudget] = useState<number>(100000)
+  const [input, setInput] = useState('100000')
+  const [plan, setPlan] = useState<Plan | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setLoading(true)
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}`).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+    }, 200)
+    return () => clearTimeout(t)
+  }, [raceId, budget])
+
+  const grouped = useMemo(() => {
+    if (!plan?.lines) return []
+    const m: Record<string, Line[]> = {}
+    plan.lines.forEach(l => { (m[l.type] ||= []).push(l) })
+    return TYPE_ORDER.filter(t => m[t]).map(t => ({ type: t, lines: m[t], sum: m[t].reduce((s, l) => s + l.amount, 0) }))
+  }, [plan])
+
+  if (!plan && !loading) return null
+  if (plan && !plan.available) return null
+
+  const nm = (n: number) => plan?.names?.[String(n)] || String(n)
+  const roi = plan ? plan.expected_return / Math.max(plan.total, 1) : 0
+
+  return (
+    <div className="card overflow-hidden">
+      {/* ヘッダー */}
+      <div className="px-4 sm:px-5 pt-4 sm:pt-5 pb-3 flex flex-wrap items-end justify-between gap-3 border-b border-slate-100">
+        <div>
+          <div className="eyebrow">BETTING PLAN</div>
+          <h3 className="text-lg font-extrabold tracking-tight text-slate-900">資金配分プラン</h3>
+          <p className="text-[11px] text-slate-500 mt-0.5">総合レビューの勝率見立て × 最新オッズで、券種ごとに金額を配分（予算を変えると比例して再計算）</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="seg">
+            {PRESETS.map(v => (
+              <button key={v} onClick={() => { setBudget(v); setInput(String(v)) }} className={`seg-item ${budget === v ? 'seg-active' : ''}`}>{v >= 10000 ? `${v / 10000}万` : v.toLocaleString()}</button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="text-xs text-slate-400">¥</span>
+            <input value={input} inputMode="numeric" onChange={e => setInput(e.target.value.replace(/[^0-9]/g, ''))}
+              onBlur={() => { const v = Math.max(1000, Number(input) || 100000); setBudget(v); setInput(String(v)) }}
+              onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
+              className="input !w-28 !py-1.5 text-right" />
+          </div>
+        </div>
+      </div>
+
+      {!plan ? <div className="p-6 text-sm text-slate-400">計算中…</div> : (
+        <div className={`transition-opacity ${loading ? 'opacity-50' : ''}`}>
+          {/* サマリー */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 sm:p-5">
+            <div className="stat"><div className="stat-label">投資額</div><div className="stat-value">{yen(plan.total)}</div><div className="text-[10px] text-slate-400">{plan.lines.length}点</div></div>
+            <div className="stat"><div className="stat-label">何かしら的中する確率</div><div className="stat-value text-emerald-700">{(plan.hit_prob * 100).toFixed(0)}%</div><Bar value={plan.hit_prob} className="h-1 mt-1" color="from-emerald-400 to-emerald-600" /></div>
+            <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${roi >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{yen(plan.expected_return)}</div><div className="text-[10px] text-slate-400">回収率 {(roi * 100).toFixed(0)}%</div></div>
+            <div className="stat"><div className="stat-label">本命 {plan.anchor}番が3着外の確率</div><div className="stat-value text-rose-600">{(plan.anchor_out_prob * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">{plan.groups?.B ? "この場合は保険（B）頼み" : "この場合ほぼ全額を失う"}</div></div>
+          </div>
+
+          {plan.policy && <p className="px-4 sm:px-5 -mt-1 mb-3 text-xs text-slate-600 leading-relaxed">{plan.policy}</p>}
+
+          {/* 戦略別の配分 */}
+          {plan.groups && Object.keys(plan.groups).length > 0 && (
+            <div className="px-4 sm:px-5 pb-4 grid sm:grid-cols-3 gap-2">
+              {Object.entries(plan.groups).map(([k, label]) => {
+                const sum = plan.lines.filter(l => l.group === k).reduce((a, l) => a + l.amount, 0)
+                return (
+                  <div key={k} className={`rounded-xl p-3 ring-1 ring-inset ${GROUP_STYLE[k] || 'ring-slate-200 bg-slate-50'}`}>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-black">{k}</span>
+                      <span className="text-sm font-black font-mono">{yen(sum)}<span className="text-[10px] font-normal opacity-60 ml-1">{((sum / plan.total) * 100).toFixed(0)}%</span></span>
+                    </div>
+                    <div className="text-[11px] mt-1 leading-snug opacity-80">{label}</div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {/* 買い目 */}
+          <div className="px-4 sm:px-5 pb-4 space-y-3">
+            <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_6rem_5rem_5rem_6.5rem] gap-x-3 px-3 text-[10px] text-slate-400 text-right">
+              <span /><span>金額</span><span>オッズ</span><span>的中率</span><span>的中時払戻 / 期待値</span>
+            </div>
+            {grouped.map(g => (
+              <div key={g.type} className="rounded-xl ring-1 ring-inset ring-slate-200 overflow-hidden">
+                <div className="flex items-center justify-between bg-slate-50 px-3 py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-extrabold text-slate-900">{g.type}</span>
+                    <span className="text-[10px] text-slate-400">{g.lines.length}点</span>
+                    
+                  </div>
+                  <span className="text-xs font-bold font-mono text-slate-700">{yen(g.sum)}<span className="text-slate-400 font-normal ml-1">({((g.sum / plan.total) * 100).toFixed(0)}%)</span></span>
+                </div>
+                <div className="divide-y divide-slate-100">
+                  {g.lines.map((l, i) => (
+                    <div key={i} className="grid grid-cols-[1fr_auto] sm:grid-cols-[minmax(0,1fr)_6rem_5rem_5rem_6.5rem] items-center gap-x-3 gap-y-0.5 px-3 py-2 text-xs">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1 font-mono font-bold text-slate-900">
+                          {l.group && <span className={`text-[9px] font-black rounded px-1 py-px mr-1 font-sans ${GROUP_TAG[l.group] || 'bg-slate-200'}`}>{l.group}</span>}
+                          {l.sel.map((n, j) => <span key={j} className="inline-flex items-center">{j > 0 && <span className="text-slate-300 mx-0.5">{l.type === '馬単' || l.type === '3連単' ? '→' : '-'}</span>}<span className="bg-slate-100 rounded px-1.5 py-px">{n}</span></span>)}
+                        </div>
+                        <div className="text-[10px] text-slate-500 truncate mt-0.5">{l.sel.map(nm).join(' / ')}{l.note ? ` · ${l.note}` : ''}</div>
+                      </div>
+                      <div className="text-right font-mono font-extrabold text-slate-900 text-sm sm:order-none">{yen(l.amount)}</div>
+                      <div className="col-span-2 sm:col-span-1 flex sm:block gap-3 sm:text-right text-[11px] text-slate-500 font-mono">
+                        <span>{l.odds.toFixed(1)}倍{!l.odds_is_real && <span className="text-[9px] text-amber-600 ml-0.5">推定</span>}</span>
+                        <span className="sm:hidden">的中 {(l.hit_prob * 100).toFixed(1)}%</span>
+                        <span className="sm:hidden">払戻 {yen(l.payout)}</span>
+                        <span className={`sm:hidden ${l.ev >= 1 ? 'text-emerald-600 font-bold' : ''}`}>期待値 {l.ev.toFixed(2)}</span>
+                      </div>
+                      <div className="hidden sm:block text-right text-[11px] font-mono text-slate-500">{(l.hit_prob * 100).toFixed(1)}%</div>
+                      <div className="hidden sm:block text-right text-[11px] font-mono">
+                        <div className="text-slate-700 font-bold">{yen(l.payout)}</div>
+                        <div className={l.ev >= 1 ? 'text-emerald-600 font-bold' : 'text-slate-400'}>EV {l.ev.toFixed(2)}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 着順パターン別の収支 */}
+          <div className="px-4 sm:px-5 pb-5">
+            <div className="eyebrow mb-2">着順パターン別の収支（起こりやすい順）</div>
+            <div className="overflow-x-auto scroll-thin rounded-xl ring-1 ring-inset ring-slate-200">
+              <table className="tbl">
+                <thead><tr><th>1着 → 2着 → 3着</th><th className="!text-right">確率</th><th className="!text-right">払戻</th><th className="!text-right">収支</th></tr></thead>
+                <tbody>
+                  {plan.scenarios.map((s, i) => (
+                    <tr key={i}>
+                      <td className="whitespace-nowrap"><span className="font-mono font-bold">{s.order.join(' → ')}</span><span className="text-[10px] text-slate-400 ml-2 hidden sm:inline">{s.order.map(nm).join(' / ')}</span></td>
+                      <td className="text-right font-mono text-slate-500">{(s.prob * 100).toFixed(1)}%</td>
+                      <td className="text-right font-mono">{yen(s.return)}</td>
+                      <td className={`text-right font-mono font-bold ${s.profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>{s.profit >= 0 ? '+' : ''}{s.profit.toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[10px] text-slate-400 mt-2 leading-relaxed">
+              的中率・期待値は総合レビューの勝率見立てにもとづく推定で、結果を保証するものではありません。ワイドは最低オッズで計算（実際はこれ以上）。「推定」付きのオッズは単勝オッズから算出した目安です。
+              {plan.odds_fetched_at && ` 単勝オッズ: ${plan.odds_fetched_at}`}{plan.combo_odds_fetched_at && ` / 組み合わせオッズ: ${plan.combo_odds_fetched_at}`}（約5分ごとに自動更新。発走直前に金額と配当をもう一度確認してください）
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

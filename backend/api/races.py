@@ -545,6 +545,51 @@ def get_research(race_id: str):
     }
 
 
+# ── 資金配分プラン（総合レビューの見立てから）──
+
+@router.get("/races/{race_id}/betplan")
+def get_betplan(race_id: str, budget: int | None = None):
+    from backend.core.betplan import evaluate
+    research = load_research(_race_dir(race_id))
+    concl = research["conclusion"] or {}
+    plan = concl.get("bet_plan")
+    win_probs = concl.get("win_probs")
+    if not plan or not win_probs:
+        return {"available": False}
+
+    entries = _load_csv(race_id, "entries.csv")
+    no_by_name = {r["horse_name"]: int(r["gate_number"]) for _, r in entries.iterrows()} if not entries.empty else {}
+    name_by_no = {v: k for k, v in no_by_name.items()}
+
+    # 単勝オッズ: odds.csv（自動更新）を優先
+    odds_df = _load_csv(race_id, "odds.csv")
+    win_odds, fetched = {}, None
+    if not odds_df.empty:
+        for _, r in odds_df.iterrows():
+            no = no_by_name.get(str(r["horse_name"]).strip())
+            if no and pd.notna(r.get("win_odds")):
+                win_odds[no] = float(r["win_odds"])
+        fetched = str(odds_df.iloc[0].get("fetched_at", ""))
+
+    probs = {no_by_name.get(k, k): v for k, v in win_probs.items()}
+    combo_odds, combo_fetched = {}, None
+    co = os.path.join(_race_dir(race_id), "research", "combo_odds.json")
+    if os.path.exists(co):
+        with open(co, encoding="utf-8") as f:
+            _co = json.load(f)
+            combo_odds, combo_fetched = _co.get("odds", {}), _co.get("fetched_at")
+
+    budget = max(1000, min(int(budget or plan.get("budget", 100000)), 10_000_000))
+    res = evaluate(plan, probs, win_odds, budget, combo_odds)
+    res.update({
+        "available": True, "names": name_by_no, "odds_fetched_at": fetched,
+        "win_probs": {str(k): v for k, v in probs.items()},
+        "policy": plan.get("policy", ""), "groups": plan.get("groups", {}),
+        "combo_odds_fetched_at": combo_fetched,
+    })
+    return res
+
+
 # ── 馬画像 API ──
 
 _photo_cache: dict[str, list[str]] = {}

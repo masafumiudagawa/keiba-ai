@@ -16,6 +16,7 @@ STYLES = {
     "oikomi": {"early": 0.975, "mid": 0.990, "late": 1.025, "label": "追込"},
 }
 
+STRENGTH_SPREAD = 0.0045  # レビュー勝率→速度の換算係数（実測で勝率分布が見立てに近くなる値）
 CHECKPOINTS = list(range(0, 2400, 200))  # 0,200,...,2200
 
 # 各馬のパラメータ（実際のG1は1-2%差で決まる）
@@ -86,8 +87,11 @@ def simulate_race(horses: list[dict], n_simulations: int = 1000,
     for i, h in enumerate(horses):
         name = h.get("horse_name", "")
 
+        # 総合レビューの勝率見立てがあれば最優先（レビューとシミュレーションの整合を取る）
+        if h.get("strength") is not None:
+            params = {"style": str(h.get("running_style", "senko")), "strength": float(h["strength"])}
         # ハードコード値があればそれを使う（宝塚記念等の手動チューニング済み馬）
-        if name in DEFAULT_HORSE_PARAMS:
+        elif name in DEFAULT_HORSE_PARAMS:
             params = DEFAULT_HORSE_PARAMS[name]
         elif "scores" in h:
             # AI予測スコアからシミュレーションパラメータを算出
@@ -112,16 +116,29 @@ def simulate_race(horses: list[dict], n_simulations: int = 1000,
         horse_params.append({
             "name": name,
             "gate": _safe_int(h.get("gate_number"), i + 1),
-            "base_speed": params["base_speed"],
+            "base_speed": params.get("base_speed", 1.0),
             "stamina": params.get("stamina", 0.998),
+            "strength": params.get("strength"),
             "style": style_name,
             "early_mult": style["early"],
             "mid_mult": style["mid"],
             "late_mult": style["late"],
         })
 
-    # スコアベースの馬がいる場合、base_speed/staminaを正規化
-    score_based = [hp for hp in horse_params if hp["base_speed"] > 10]  # スコア値は100+
+    # レビューの勝率見立て（log確率）から base_speed を決める
+    strength_based = [hp for hp in horse_params if hp.get("strength") is not None]
+    score_based = [hp for hp in horse_params if hp.get("strength") is None and hp["base_speed"] > 10]  # スコア値は100+
+    if strength_based:
+        ss = [hp["strength"] for hp in strength_based]
+        mx = max(ss)
+        for hp in strength_based:
+            # 最上位を 1.000、log確率 1 段ごとに STRENGTH_SPREAD ずつ遅くする
+            hp["base_speed"] = (1.0 + (hp["strength"] - mx) * STRENGTH_SPREAD) * condition_factor
+            hp["stamina"] = 0.999
+            # レビュー側で展開・脚質は織り込み済みなので、脚質による平均速度差を打ち消す
+            # （脚質は道中の位置取りの見た目にだけ効かせる）
+            time_factor = 0.35 / hp["early_mult"] + 0.35 / hp["mid_mult"] + 0.30 / hp["late_mult"]
+            hp["base_speed"] *= time_factor
     if score_based:
         totals = [hp["base_speed"] for hp in score_based]
         mn, mx = min(totals), max(totals)
