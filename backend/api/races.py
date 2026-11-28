@@ -10,7 +10,7 @@ import numpy as np
 import requests as http_requests
 
 from backend.core.research import (
-    load_research, race_content_score, training_score, expert_points, expert_score, review_score,
+    load_research, race_content_score, training_score, expert_points, expert_score, review_score, final_probs,
 )
 
 router = APIRouter()
@@ -457,6 +457,15 @@ def get_features(race_id: str):
 
     weather_info = weather.iloc[-1].to_dict() if not weather.empty else {}
 
+    # 最終見立て（総合レビュー）を全馬に付与
+    fp = final_probs(research.get("conclusion"), [h["horse_name"] for h in horses])
+    if fp:
+        for h in horses:
+            f = fp.get(h["horse_name"], {})
+            h["raw"]["final_win_prob"] = f.get("win")
+            h["raw"]["final_place_prob"] = f.get("place")
+            h["raw"]["final_mark"] = f.get("mark", "")
+
     def _sanitize(o, in_scores=False):
         """NaN/inf を JSON 化できる値へ（スコアは0、その他は None / 空文字）"""
         if isinstance(o, dict):
@@ -474,7 +483,7 @@ def get_features(race_id: str):
             return ""
         return o
 
-    return _sanitize({"features": horses, "config": config, "weather": weather_info})
+    return _sanitize({"features": horses, "config": config, "weather": weather_info, "has_final": bool(fp)})
 
 
 # ── 出走馬レビュー（定性リサーチ）──

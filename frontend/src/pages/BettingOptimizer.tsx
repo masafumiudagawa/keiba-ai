@@ -226,8 +226,8 @@ export default function BettingOptimizer({ raceId }: { raceId: string }) {
       {mode === 'value' && (
         <div>
           <div className="card-dark p-5 mb-4">
-            <h2 className="font-bold text-lg mb-1">AI vs 市場 バリュー分析</h2>
-            <p className="text-white/60 text-xs mt-1">AIの順位と人気順位を比較。AIが市場より高く評価している馬（順位差がプラス・バリュー比が高い）が狙い目です。</p>
+            <h2 className="font-bold text-lg mb-1">見立て vs 市場 バリュー分析</h2>
+            <p className="text-white/60 text-xs mt-1">最終見立て（出走馬レビューの勝率。ない場合はデータモデル）と人気順位を比較。見立てが市場より高い馬（順位差がプラス・バリュー比が高い）が狙い目です。</p>
           </div>
           {loading ? <div className="text-center py-20 text-slate-400">分析中...</div>
            : result?.value_analysis ? <ValueTable items={result.value_analysis} hasRealOdds={result.has_real_odds} />

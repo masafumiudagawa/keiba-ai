@@ -9,7 +9,7 @@ const TABS = [
   { id: 'profile', label: 'プロフィール' },
   { id: 'results', label: '競走成績' },
   { id: 'pedigree', label: '血統' },
-  { id: 'analysis', label: 'AI分析' },
+  { id: 'analysis', label: 'スコア内訳' },
 ]
 
 const v = (x: any) => x && x !== 'nan' && x !== '' && x !== 'undefined' ? x : null
@@ -69,7 +69,7 @@ export default function HorseDetail({ horse: h, weights, onBack, weightCategorie
             </div>
             <div className="text-right shrink-0">
               <div className="text-3xl sm:text-4xl font-black font-mono text-gold-400">{(h.prob * 100).toFixed(1)}<span className="text-lg">%</span></div>
-              <div className="eyebrow !text-white/40 mt-1">AI勝率</div>
+              <div className="eyebrow !text-white/40 mt-1">{h.raw.final_win_prob != null ? '勝率（最終見立て）' : '勝率（データ）'}</div>
             </div>
           </div>
         </div>
@@ -274,7 +274,7 @@ export default function HorseDetail({ horse: h, weights, onBack, weightCategorie
         {/* ── AI Analysis ── */}
         {tab === 'analysis' && (
           <div className="p-5">
-            <div className="text-xs text-slate-400 mb-3">AIスコア内訳（ウェイト適用後 / 大きい順）</div>
+            <div className="text-xs text-slate-400 mb-3">データモデルのスコア内訳（ウェイト適用後 / 大きい順）。最終見立てはこれにレース内容・追切・予想家・馬場の判断を加えたもの</div>
             <div className="space-y-2">
               {scoreItems.map(s => (
                 <div key={s.key} className="flex items-center gap-2">

@@ -20,6 +20,12 @@ const TABS = [
   { id: 'betting', label: '買い目最適化', icon: 'M3 7h18v10H3zM7 7v10M3 12h4m10-5v10' },
 ] as const
 type TabId = typeof TABS[number]['id']
+const TAB_DESC: Record<TabId, string> = {
+  prediction: '全馬の勝率ランキング。「最終見立て」（総合判断）と「データモデル」（数値だけ）を切り替えて比較できます',
+  reviews: '1頭ずつのレース内容・追切・予想家の評価と総合レビュー、最終結論と資金配分プラン',
+  simulation: '最終見立ての勝率をもとにレースを500回走らせ、展開と着順の出方を確認',
+  betting: '最終見立ての勝率とオッズを比べて、妙味のある馬・買い目を探す',
+}
 
 const GRADE_STYLE: Record<string, string> = {
   G1: 'bg-gradient-to-br from-gold-400 to-gold-600 text-ink-950',
@@ -28,9 +34,14 @@ const GRADE_STYLE: Record<string, string> = {
 }
 const gradeCls = (g: string) => GRADE_STYLE[g] || 'bg-white/15 text-white'
 
+// 端末のローカル日付（UTCだと日本の朝9時までは前日扱いになるため）
+function localToday() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
 function daysUntil(date: string) {
   if (!date) return null
-  const t = new Date(date + 'T00:00:00').getTime() - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00').getTime()
+  const t = new Date(date + 'T00:00:00').getTime() - new Date(localToday() + 'T00:00:00').getTime()
   return Math.round(t / 86400000)
 }
 
@@ -46,7 +57,7 @@ export default function App() {
       const list: RaceInfo[] = d.races || []
       setRaces(list)
       // 直近の開催予定レースを初期表示（なければ最新）
-      const today = new Date().toISOString().slice(0, 10)
+      const today = localToday()
       const upcoming = list.filter(r => r.date && r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
       const latest = [...list].sort((a, b) => b.date.localeCompare(a.date))[0]
       setActiveRace((upcoming || latest)?.id || '')
@@ -168,6 +179,7 @@ export default function App() {
             ))}
           </div>
         </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-2 -mt-0.5 text-[11px] text-slate-500 truncate">{TAB_DESC[activeTab]}</div>
       </nav>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7">

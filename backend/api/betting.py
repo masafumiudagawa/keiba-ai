@@ -66,10 +66,15 @@ def _load_horses_and_odds(race_id: str):
     horses = []
     for h, t in zip(features, totals):
         prob = ((t - min_t) / rng) / prob_sum
+        place = min(prob * 2.5, 0.9)
+        # 総合レビューの最終見立てがあればそれを使う（全機能で同じ勝率を基準にする）
+        if data.get("has_final") and h["raw"].get("final_win_prob") is not None:
+            prob = float(h["raw"]["final_win_prob"])
+            place = float(h["raw"].get("final_place_prob") or min(prob * 2.5, 0.9))
         horses.append({
             "horse_name": h["horse_name"],
             "ai_win_prob": prob,
-            "ai_place_prob": min(prob * 2.5, 0.9),
+            "ai_place_prob": place,
         })
 
     # 実オッズをodds.csvから読み込み

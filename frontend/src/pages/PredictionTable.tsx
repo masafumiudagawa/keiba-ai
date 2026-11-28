@@ -59,8 +59,11 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
   const [showWeights, setShowWeights] = useState(false)
   const [expanded, setExpanded] = useState<string|null>(null)
   const [selectedHorse, setSelectedHorse] = useState<string|null>(null)
+  const [hasFinal, setHasFinal] = useState(false)
+  // final: 総合レビューの最終見立て（全機能で共通） / data: 数値データだけのモデル（ウェイト調整可）
+  const [view, setView] = useState<'final' | 'data'>('final')
 
-  useEffect(() => { setLoading(true); fetch(`/api/races/${raceId}/features`).then(r=>r.json()).then(d=>{setFeatures(d.features||[]);setConfig(d.config||{});setWeather(d.weather||null)}).catch(()=>{}).finally(()=>setLoading(false)) }, [raceId])
+  useEffect(() => { setLoading(true); fetch(`/api/races/${raceId}/features`).then(r=>r.json()).then(d=>{setFeatures(d.features||[]);setConfig(d.config||{});setWeather(d.weather||null);setHasFinal(!!d.has_final);setView(d.has_final?'final':'data')}).catch(()=>{}).finally(()=>setLoading(false)) }, [raceId])
 
   const ranked = useMemo(() => {
     if(!features.length) return []
@@ -68,10 +71,14 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
     const mn=Math.min(...scored.map(s=>s.total)),mx=Math.max(...scored.map(s=>s.total)),rng=mx-mn
     const wp=rng>0?scored.map(s=>({...s,prob:(s.total-mn)/rng})):scored.map(s=>({...s,prob:1/scored.length}))
     const ps=wp.reduce((s,h)=>s+h.prob,0)||1
-    const f=wp.map(s=>({...s,prob:s.prob/ps})).sort((a,b)=>b.prob-a.prob)
+    const withData=wp.map(s=>({...s,dataProb:s.prob/ps}))
+    // データモデルの順位
+    const dataRank=new Map([...withData].sort((a,b)=>b.dataProb-a.dataProb).map((h,i)=>[h.horse_name,i+1]))
+    const useFinal = view==='final' && hasFinal
+    const f=withData.map(h=>({...h,prob:useFinal?Number(h.raw.final_win_prob||0):h.dataProb,dataRank:dataRank.get(h.horse_name)||0})).sort((a,b)=>b.prob-a.prob)
     const marks=['◎','○','▲','△','△']
-    return f.map((h,i)=>({...h,rank:i+1,mark:marks[i]||''}))
-  }, [features,weights])
+    return f.map((h,i)=>({...h,rank:i+1,mark:useFinal?(h.raw.final_mark||''):(marks[i]||'')}))
+  }, [features,weights,view,hasFinal])
 
   if (loading) return <Loading />
   if (!features.length) return <Empty>出走馬データがありません</Empty>
@@ -96,7 +103,7 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
           <button key={h.horse_name} onClick={() => setSelectedHorse(h.horse_name)}
             className={`text-left p-4 card-hover shrink-0 w-[78%] sm:w-auto snap-start ${i === 0 ? 'card-dark' : 'card'}`}>
             <div className="flex items-center justify-between">
-              <span className={`eyebrow ${i === 0 ? '!text-gold-300' : ''}`}>AI RANK {i + 1}</span>
+              <span className={`eyebrow ${i === 0 ? '!text-gold-300' : ''}`}>{view === 'final' && hasFinal ? '最終見立て' : 'データモデル'} {i + 1}位</span>
               <Mark m={h.mark} className="text-2xl" />
             </div>
             <div className="mt-2 flex items-center gap-2.5">
@@ -108,7 +115,7 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
             </div>
             <div className="mt-3 flex items-end justify-between">
               <div>
-                <div className={`text-[10px] ${i === 0 ? 'text-white/50' : 'text-slate-400'}`}>AI勝率</div>
+                <div className={`text-[10px] ${i === 0 ? 'text-white/50' : 'text-slate-400'}`}>{view === 'final' && hasFinal ? '勝率（最終見立て）' : '勝率（データ）'}</div>
                 <div className={`text-2xl font-black font-mono leading-none ${i === 0 ? 'text-gold-400' : 'text-brand-700'}`}>{(h.prob * 100).toFixed(1)}<span className="text-sm">%</span></div>
               </div>
               {h.raw.win_odds > 0 && (
@@ -128,6 +135,13 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
           {ok(weather?.temperature_low) && <span className="text-[11px] text-slate-500 font-mono">{weather.temperature_low}〜{weather.temperature_high}℃</span>}
           {ok(weather?.forecast) && <span className="text-[11px] text-slate-500 truncate max-w-[16rem]" title={weather.forecast}>{String(weather.forecast).slice(0, 24)}</span>}
           <span className="flex-1" />
+          {hasFinal && (
+            <div className="seg">
+              <button onClick={() => setView('final')} className={`seg-item ${view === 'final' ? 'seg-active' : ''}`}>最終見立て</button>
+              <button onClick={() => setView('data')} className={`seg-item ${view === 'data' ? 'seg-active' : ''}`}>データモデル</button>
+            </div>
+          )}
+          {view === 'data' && <>
           <span className="eyebrow mr-1 hidden sm:inline">重み付け</span>
           <div className="seg overflow-x-auto no-scrollbar max-w-full">
             {[['standard', '標準'], ['insight', '内容重視'], ['data', 'データ'], ['pedigree', '血統'], ['jockey', '騎手'], ['course', 'コース'], ['upset', '穴馬']].map(([k, l]) => (
@@ -138,8 +152,14 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2}><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
             詳細
           </button>
+          </>}
         </div>
-        {showWeights && (
+        <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
+          {view === 'final' && hasFinal
+            ? '最終見立て = 数値データに加えて、レース内容・追切・予想家・当日の馬場まで踏まえた総合レビューの勝率。印・シミュレーション・買い目はすべてこの値が基準です。右の小さい数字は数値データだけのモデルの順位。'
+            : 'データモデル = 着順・上がり・血統・騎手などの数値だけで計算した参考値。下の「詳細」で項目ごとの重みを変えられます。'}
+        </p>
+        {view === 'data' && showWeights && (
           <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-2 animate-fade-up">
             {WEIGHT_CATEGORIES.map(c => {
               const w = weights[c.key] ?? 1
@@ -194,6 +214,7 @@ export default function PredictionTable({ raceId }: { raceId: string }) {
                   {h.raw.win_odds > 0 && (
                     <div className="text-[10px] text-slate-400 font-mono mt-1">{h.raw.win_odds}倍 · <span className={h.raw.popularity <= 3 ? 'text-rose-500 font-bold' : ''}>{h.raw.popularity}人気</span></div>
                   )}
+                  {view === 'final' && hasFinal && <div className="text-[10px] text-slate-400 font-mono">データ{h.dataRank}位</div>}
                 </div>
               </div>
 

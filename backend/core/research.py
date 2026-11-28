@@ -134,3 +134,22 @@ def expert_score(name: str, pts: dict) -> float:
 def review_score(review: dict) -> float:
     grade = str((review or {}).get("grade") or "").strip().upper()
     return REVIEW_POINTS.get(grade, 0.0)
+
+
+# ── 最終見立て（全機能で共通に使う勝率） ──
+
+def final_probs(conclusion: dict | None, names: list[str]) -> dict | None:
+    """総合レビューの勝率見立てを、出走馬名 → {win, place, mark} に正規化して返す。
+
+    予測一覧・シミュレーション・買い目最適化・資金配分プランはすべてこの値を基準にする。
+    見立てがないレースでは None（各機能はデータモデルの値を使う）。
+    """
+    wp = (conclusion or {}).get("win_probs")
+    if not wp:
+        return None
+    from backend.core.betplan import _top_k_set
+    raw = {n: max(float(wp.get(n, 0.0)), 0.001) for n in names}
+    s = sum(raw.values()) or 1.0
+    p = {n: v / s for n, v in raw.items()}
+    marks = (conclusion or {}).get("marks") or {}
+    return {n: {"win": round(p[n], 4), "place": round(_top_k_set(p, (n,), 3), 4), "mark": marks.get(n, "")} for n in names}
