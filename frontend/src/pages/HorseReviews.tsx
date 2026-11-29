@@ -22,7 +22,7 @@ interface Expert { name: string; type?: string; published?: string; marks: Recor
 interface Conclusion { marks?: Record<string, string>; summary?: string; scenario?: string; bets?: { type: string; selection: string; note?: string }[]; win_probs?: Record<string, number>; bet_plan?: unknown }
 interface ResearchResp {
   config: any; horses: HorseR[]; experts: Expert[]; odds_fetched_at?: string
-  weather?: { forecast?: string; track_condition?: string; note?: string; source?: string }
+  weather?: { forecast?: string; track_condition?: string; note?: string; source?: string; confirmed_at?: string }
   pace_forecast?: { leaders?: string[]; expected_pace?: string; comment?: string }
   trends?: string[]; track_bias?: string; conclusion?: Conclusion
 }
@@ -441,7 +441,7 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
           <div className="eyebrow">天気・馬場</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-black text-emerald-600">{data.weather?.track_condition || '—'}</span>
-            <span className="text-xs text-slate-500">想定馬場</span>
+            <span className="text-xs text-slate-500">{data.weather?.confirmed_at ? `当日確定（${data.weather.confirmed_at.slice(11, 16)}）` : '想定馬場'}</span>
           </div>
           {data.weather?.forecast && <Clamp text={data.weather.forecast} lines={2} />}
           {data.weather?.note && <Clamp text={data.weather.note} lines={2} />}

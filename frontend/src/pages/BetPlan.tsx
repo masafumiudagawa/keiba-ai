@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Bar } from '../ui'
 
-interface Line { type: string; sel: number[]; amount: number; odds: number; odds_is_real: boolean; hit_prob: number; payout: number; ev: number; group: string; note: string }
+interface Line { type: string; sel: number[]; amount: number; base_amount?: number; ref_odds?: number | null; odds: number; odds_is_real: boolean; hit_prob: number; payout: number; ev: number; group: string; note: string }
 interface Scenario { order: number[]; prob: number; return: number; profit: number }
 interface Plan {
   available: boolean; budget: number; total: number; lines: Line[]; hit_prob: number; expected_return: number
   anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
-  odds_fetched_at?: string; combo_odds_fetched_at?: string; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
+  odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
 }
 
 const PRESETS = [10000, 30000, 50000, 100000]
@@ -23,13 +23,20 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   const [plan, setPlan] = useState<Plan | null>(null)
   const [loading, setLoading] = useState(true)
 
+  const [tick, setTick] = useState(0)
+  // 最新オッズで配分を組み直すため 5分ごとに取り直す
+  useEffect(() => {
+    const iv = setInterval(() => setTick(x => x + 1), 5 * 60 * 1000)
+    return () => clearInterval(iv)
+  }, [])
+
   useEffect(() => {
     const t = setTimeout(() => {
       setLoading(true)
-      fetch(`/api/races/${raceId}/betplan?budget=${budget}`).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
-    }, 200)
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+    }, tick ? 0 : 200)
     return () => clearTimeout(t)
-  }, [raceId, budget])
+  }, [raceId, budget, tick])
 
   const grouped = useMemo(() => {
     if (!plan?.lines) return []
@@ -52,6 +59,12 @@ export default function BetPlan({ raceId }: { raceId: string }) {
           <div className="eyebrow">BETTING PLAN</div>
           <h3 className="text-lg font-extrabold tracking-tight text-slate-900">資金配分プラン</h3>
           <p className="text-[11px] text-slate-500 mt-0.5">総合レビューの勝率見立て × 最新オッズで、券種ごとに金額を配分（予算を変えると比例して再計算）</p>
+          {plan?.adaptive && (
+            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 ring-1 ring-inset ring-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+              <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" /></span>
+              最新オッズで自動調整中{plan.odds_fetched_at ? `（${plan.odds_fetched_at.slice(11, 16)} 時点）` : ''}
+            </div>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="seg">
@@ -124,9 +137,16 @@ export default function BetPlan({ raceId }: { raceId: string }) {
                         </div>
                         <div className="text-[10px] text-slate-500 truncate mt-0.5">{l.sel.map(nm).join(' / ')}{l.note ? ` · ${l.note}` : ''}</div>
                       </div>
-                      <div className="text-right font-mono font-extrabold text-slate-900 text-sm sm:order-none">{yen(l.amount)}</div>
+                      <div className="text-right sm:order-none">
+                        <div className="font-mono font-extrabold text-slate-900 text-sm">{yen(l.amount)}</div>
+                        {plan.adaptive && l.base_amount != null && Math.abs(l.amount - l.base_amount) >= 100 && (
+                          <div className={`text-[9px] font-mono font-bold ${l.amount > l.base_amount ? 'text-emerald-600' : 'text-rose-500'}`}>
+                            {l.amount > l.base_amount ? '▲' : '▼'}{Math.abs(l.amount - l.base_amount).toLocaleString()}<span className="font-normal text-slate-400 ml-0.5">基本{(l.base_amount / 1000).toFixed(1)}k</span>
+                          </div>
+                        )}
+                      </div>
                       <div className="col-span-2 sm:col-span-1 flex sm:block gap-3 sm:text-right text-[11px] text-slate-500 font-mono">
-                        <span>{l.odds.toFixed(1)}倍{!l.odds_is_real && <span className="text-[9px] text-amber-600 ml-0.5">推定</span>}</span>
+                        <span>{l.odds.toFixed(1)}倍{!l.odds_is_real && <span className="text-[9px] text-amber-600 ml-0.5">推定</span>}{l.ref_odds && Math.abs(l.odds / l.ref_odds - 1) >= 0.05 && <span className={`text-[9px] ml-0.5 ${l.odds > l.ref_odds ? 'text-emerald-600' : 'text-rose-500'}`}>{l.odds > l.ref_odds ? '↑' : '↓'}{l.ref_odds.toFixed(1)}</span>}</span>
                         <span className="sm:hidden">的中 {(l.hit_prob * 100).toFixed(1)}%</span>
                         <span className="sm:hidden">払戻 {yen(l.payout)}</span>
                         <span className={`sm:hidden ${l.ev >= 1 ? 'text-emerald-600 font-bold' : ''}`}>期待値 {l.ev.toFixed(2)}</span>
@@ -163,7 +183,7 @@ export default function BetPlan({ raceId }: { raceId: string }) {
             </div>
             <p className="text-[10px] text-slate-400 mt-2 leading-relaxed">
               的中率・期待値は総合レビューの勝率見立てにもとづく推定で、結果を保証するものではありません。ワイドは最低オッズで計算（実際はこれ以上）。「推定」付きのオッズは単勝オッズから算出した目安です。
-              {plan.odds_fetched_at && ` 単勝オッズ: ${plan.odds_fetched_at}`}{plan.combo_odds_fetched_at && ` / 組み合わせオッズ: ${plan.combo_odds_fetched_at}`}（約5分ごとに自動更新。発走直前に金額と配当をもう一度確認してください）
+              {plan.odds_fetched_at && ` 単勝オッズ: ${plan.odds_fetched_at}`}{plan.combo_odds_fetched_at && ` / 組み合わせオッズ: ${plan.combo_odds_fetched_at}`}（約5分ごとに自動更新）。{plan.adaptive && `金額は基本配分（${plan.ref_odds_at || '作成時'}のオッズ）から、配当が上がった買い目を増やし下がった買い目を減らすよう自動で調整しています（戦略A/B/Cの比率の変化は±20%まで）。`}発走直前に金額と配当をもう一度確認してください。
             </p>
           </div>
         </div>

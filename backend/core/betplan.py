@@ -4,6 +4,7 @@
 - 推定オッズ: 単勝オッズ（市場）から Harville 式で各組み合わせの確率を出し、控除率で割り戻す
   実オッズ（odds_combos）が入っていればそちらを優先
 - 予算を変えたら各行の金額を比例配分し 100円単位に丸める
+- adaptive=True（既定）: 最新オッズと作成時オッズ(ref_odds)の差に応じて行ごとの金額を自動で増減
 """
 from itertools import permutations
 
@@ -78,6 +79,13 @@ def est_odds(mp: dict, bet_type: str, sel: list) -> float:
     return round(max(o, 1.0), 1)
 
 
+def _num(v):
+    try:
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _combo_key(bet_type: str, sel) -> str:
     s = list(sel)
     if bet_type in ("馬連", "ワイド", "3連複", "複勝"):
@@ -86,7 +94,7 @@ def _combo_key(bet_type: str, sel) -> str:
 
 
 def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: int | None = None,
-             combo_odds: dict | None = None) -> dict:
+             combo_odds: dict | None = None, adaptive: bool = True) -> dict:
     """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}"""
     base = plan.get("budget") or sum(l.get("amount", 0) for l in plan.get("lines", [])) or 1
     budget = int(budget or base)
@@ -95,20 +103,61 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
     mp = market_probs({int(k): float(v) for k, v in win_odds_by_no.items() if v})
     combo_odds = combo_odds or {}
 
-    lines = []
+    # 1) 各行の最新オッズ・的中率
+    rows = []
     for l in plan.get("lines", []):
         bt, sel = l["type"], [int(x) for x in l["sel"]]
-        amount = int(round(l.get("amount", 0) * scale / 100.0)) * 100
-        if amount <= 0:
+        base_amt = l.get("amount", 0) * scale
+        if base_amt <= 0:
             continue
         key = _combo_key(bt, sel)
         real = combo_odds.get(key)
         odds = float(real) if real else (float(win_odds_by_no.get(sel[0], 0)) if bt == "単勝" else est_odds(mp, bt, sel))
         hp = hit_prob(p, bt, sel)
+        ref = _num(l.get("ref_odds"))
+        rows.append({"l": l, "bt": bt, "sel": sel, "base": base_amt, "odds": odds, "real": bool(real) or bt == "単勝",
+                     "hp": hp, "ev": hp * odds, "ref": ref})
+
+    # 2) 最新オッズに合わせて配分を自動調整
+    #    プラン作成時のオッズ(ref_odds)より配当が上がった行は増額、下がった行は減額。
+    #    配当が下がり期待値が大きく割れた行(EV<0.75)は最小限に。戦略グループ(A/B/C)ごとの比率は大きく崩さない。
+    adaptive = adaptive and any(r["ref"] for r in rows)
+    if adaptive:
+        for r in rows:
+            f = 1.0
+            if r["ref"] and r["odds"] > 0:
+                f = min(max((r["odds"] / r["ref"]) ** 1.5, 0.4), 1.6)
+            # 配当が下がって期待値が大きく割れた行は最小限に
+            if r["ref"] and r["odds"] < r["ref"] * 0.93 and r["ev"] < 0.75:
+                f = min(f, 0.4)
+            r["w"] = r["base"] * f
+        groups = {}
+        for r in rows:
+            groups.setdefault(r["l"].get("group", ""), []).append(r)
+        gw = {}
+        for g, rs in groups.items():
+            b = sum(r["base"] for r in rs)
+            ratio = sum(r["w"] for r in rs) / b if b else 1.0
+            gw[g] = b * min(max(ratio, 0.8), 1.2)  # グループ間の移動は ±20% まで
+        gsum = sum(gw.values()) or 1.0
+        for g, rs in groups.items():
+            target = budget * gw[g] / gsum
+            ws = sum(r["w"] for r in rs) or 1.0
+            for r in rs:
+                r["amt"] = r["w"] / ws * target
+    else:
+        for r in rows:
+            r["amt"] = r["base"]
+
+    lines = []
+    for r in rows:
+        amount = max(int(round(r["amt"] / 100.0)) * 100, 100)
+        base_round = int(round(r["base"] / 100.0)) * 100
         lines.append({
-            "type": bt, "sel": sel, "amount": amount, "odds": odds, "odds_is_real": bool(real) or bt == "単勝",
-            "hit_prob": round(hp, 4), "payout": int(amount * odds), "ev": round(hp * odds, 2),
-            "group": l.get("group", ""), "note": l.get("note", ""),
+            "type": r["bt"], "sel": r["sel"], "amount": amount, "base_amount": base_round,
+            "odds": r["odds"], "odds_is_real": r["real"], "ref_odds": r["ref"],
+            "hit_prob": round(r["hp"], 4), "payout": int(amount * r["odds"]), "ev": round(r["ev"], 2),
+            "group": r["l"].get("group", ""), "note": r["l"].get("note", ""),
         })
 
     total = sum(x["amount"] for x in lines)
@@ -153,7 +202,8 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
     miss_anchor = sum(s["prob"] for s in scen if anchor not in s["order"])
 
     return {
-        "budget": budget, "total": total, "lines": lines,
+        "budget": budget, "total": total, "lines": lines, "adaptive": adaptive,
+        "ref_odds_at": plan.get("ref_odds_at"),
         "hit_prob": round(hit_p, 3), "expected_return": int(exp_ret),
         "anchor": anchor, "anchor_out_prob": round(miss_anchor, 3),
         "scenarios": [{**s, "prob": round(s["prob"], 4), "profit": s["return"] - total} for s in scen[:12]],
