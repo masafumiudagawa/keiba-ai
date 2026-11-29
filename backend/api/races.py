@@ -558,7 +558,7 @@ def get_research(race_id: str):
 # ── 資金配分プラン（総合レビューの見立てから）──
 
 @router.get("/races/{race_id}/betplan")
-def get_betplan(race_id: str, budget: int | None = None):
+def get_betplan(race_id: str, budget: int | None = None, exclude: str = ""):
     from backend.core.betplan import evaluate
     research = load_research(_race_dir(race_id))
     concl = research["conclusion"] or {}
@@ -590,7 +590,8 @@ def get_betplan(race_id: str, budget: int | None = None):
             combo_odds, combo_fetched = _co.get("odds", {}), _co.get("fetched_at")
 
     budget = max(1000, min(int(budget or plan.get("budget", 100000)), 10_000_000))
-    res = evaluate(plan, probs, win_odds, budget, combo_odds)
+    ex = {t.strip() for t in exclude.split(",") if t.strip()}
+    res = evaluate(plan, probs, win_odds, budget, combo_odds, exclude=ex)
     res.update({
         "available": True, "names": name_by_no, "odds_fetched_at": fetched,
         "win_probs": {str(k): v for k, v in probs.items()},

@@ -94,10 +94,15 @@ def _combo_key(bet_type: str, sel) -> str:
 
 
 def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: int | None = None,
-             combo_odds: dict | None = None, adaptive: bool = True) -> dict:
-    """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}"""
-    base = plan.get("budget") or sum(l.get("amount", 0) for l in plan.get("lines", [])) or 1
-    budget = int(budget or base)
+             combo_odds: dict | None = None, adaptive: bool = True, exclude: set | None = None) -> dict:
+    """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}
+
+    exclude: 買わない券種（例 {"ワイド"}）。外した券種の金額は同じ戦略グループの残りの買い目に振り分ける。"""
+    exclude = set(exclude or ())
+    all_types = list(dict.fromkeys(l["type"] for l in plan.get("lines", [])))
+    src_lines = [l for l in plan.get("lines", []) if l["type"] not in exclude]
+    base = sum(l.get("amount", 0) for l in src_lines) or 1
+    budget = int(budget or plan.get("budget") or base)
     scale = budget / base
     p = _norm({int(k): float(v) for k, v in win_probs_by_no.items()})
     mp = market_probs({int(k): float(v) for k, v in win_odds_by_no.items() if v})
@@ -105,7 +110,7 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
 
     # 1) 各行の最新オッズ・的中率
     rows = []
-    for l in plan.get("lines", []):
+    for l in src_lines:
         bt, sel = l["type"], [int(x) for x in l["sel"]]
         base_amt = l.get("amount", 0) * scale
         if base_amt <= 0:
@@ -121,6 +126,20 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
     # 2) 最新オッズに合わせて配分を自動調整
     #    プラン作成時のオッズ(ref_odds)より配当が上がった行は増額、下がった行は減額。
     #    配当が下がり期待値が大きく割れた行(EV<0.75)は最小限に。戦略グループ(A/B/C)ごとの比率は大きく崩さない。
+    # 券種を外したときは、外した金額を同じ戦略グループ(A本線/B保険/C穴)の残りの買い目に回す
+    # （グループの役割と比率を保つ。グループごと全部なくなった場合だけ他グループへ）
+    if exclude and rows:
+        g0 = {}
+        for l in plan.get("lines", []):
+            g0[l.get("group", "")] = g0.get(l.get("group", ""), 0) + l.get("amount", 0)
+        cur = {}
+        for r in rows:
+            cur[r["l"].get("group", "")] = cur.get(r["l"].get("group", ""), 0) + r["base"]
+        g_total = sum(g0[g] for g in cur) or 1
+        for r in rows:
+            g = r["l"].get("group", "")
+            r["base"] = r["base"] / cur[g] * (budget * g0[g] / g_total)
+
     adaptive = adaptive and any(r["ref"] for r in rows)
     if adaptive:
         for r in rows:
@@ -203,6 +222,7 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
 
     return {
         "budget": budget, "total": total, "lines": lines, "adaptive": adaptive,
+        "all_types": all_types, "excluded": [t for t in all_types if t in exclude],
         "ref_odds_at": plan.get("ref_odds_at"),
         "hit_prob": round(hit_p, 3), "expected_return": int(exp_ret),
         "anchor": anchor, "anchor_out_prob": round(miss_anchor, 3),

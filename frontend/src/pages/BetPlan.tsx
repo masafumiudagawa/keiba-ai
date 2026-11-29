@@ -6,7 +6,7 @@ interface Scenario { order: number[]; prob: number; return: number; profit: numb
 interface Plan {
   available: boolean; budget: number; total: number; lines: Line[]; hit_prob: number; expected_return: number
   anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
-  odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
+  odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[]; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
 }
 
 const PRESETS = [10000, 30000, 50000, 100000]
@@ -24,6 +24,17 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   const [loading, setLoading] = useState(true)
 
   const [tick, setTick] = useState(0)
+  const [excluded, setExcluded] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(`betplan-exclude-${raceId}`) || '[]') } catch { return [] }
+  })
+  const [allTypes, setAllTypes] = useState<string[]>([])
+  useEffect(() => { if (plan?.all_types?.length) setAllTypes(plan.all_types) }, [plan])
+  const toggleType = (t: string) => setExcluded(ex => {
+    const next = ex.includes(t) ? ex.filter(x => x !== t) : [...ex, t]
+    if (allTypes.length && next.length >= allTypes.length) return ex  // 全部は外せない
+    try { localStorage.setItem(`betplan-exclude-${raceId}`, JSON.stringify(next)) } catch { /* noop */ }
+    return next
+  })
   // 最新オッズで配分を組み直すため 5分ごとに取り直す
   useEffect(() => {
     const iv = setInterval(() => setTick(x => x + 1), 5 * 60 * 1000)
@@ -33,10 +44,10 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   useEffect(() => {
     const t = setTimeout(() => {
       setLoading(true)
-      fetch(`/api/races/${raceId}/betplan?budget=${budget}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
     }, tick ? 0 : 200)
     return () => clearTimeout(t)
-  }, [raceId, budget, tick])
+  }, [raceId, budget, tick, excluded])
 
   const grouped = useMemo(() => {
     if (!plan?.lines) return []
@@ -91,6 +102,28 @@ export default function BetPlan({ raceId }: { raceId: string }) {
             <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${roi >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{yen(plan.expected_return)}</div><div className="text-[10px] text-slate-400">回収率 {(roi * 100).toFixed(0)}%</div></div>
             <div className="stat"><div className="stat-label">本命 {plan.anchor}番が3着外の確率</div><div className="stat-value text-rose-600">{(plan.anchor_out_prob * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">{plan.groups?.B ? "この場合は保険（B）頼み" : "この場合ほぼ全額を失う"}</div></div>
           </div>
+
+          {/* 券種の選択 */}
+          {allTypes.length > 1 && (
+            <div className="px-4 sm:px-5 pb-3 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500 mr-1">買う券種</span>
+              {TYPE_ORDER.filter(t => allTypes.includes(t)).map(t => {
+                const on = !excluded.includes(t)
+                return (
+                  <button key={t} onClick={() => toggleType(t)} aria-pressed={on}
+                    className={`text-xs font-bold rounded-full px-3 py-1 ring-1 ring-inset transition ${on ? 'bg-brand-600 text-white ring-brand-600 hover:bg-brand-700' : 'bg-white text-slate-400 ring-slate-200 line-through hover:text-slate-600'}`}>
+                    {on ? '✓ ' : ''}{t}
+                  </button>
+                )
+              })}
+              {excluded.length > 0 && (
+                <>
+                  <button onClick={() => { setExcluded([]); try { localStorage.removeItem(`betplan-exclude-${raceId}`) } catch { /* noop */ } }} className="text-[11px] text-brand-600 font-bold ml-1 hover:underline">すべて戻す</button>
+                  <span className="basis-full text-[10px] text-slate-500 mt-0.5">外した券種の金額は、同じ戦略（A本線・B保険・C穴）の残りの買い目に振り分けています。</span>
+                </>
+              )}
+            </div>
+          )}
 
           {plan.policy && <p className="px-4 sm:px-5 -mt-1 mb-3 text-xs text-slate-600 leading-relaxed">{plan.policy}</p>}
 
