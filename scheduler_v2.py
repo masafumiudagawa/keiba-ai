@@ -257,7 +257,7 @@ def update_odds_jra(race: dict):
         time.sleep(1.0)
         odds_url = "https://race.netkeiba.com/api/api_get_jra_odds.html"
         resp = requests.get(odds_url, params={
-            "race_id": netkeiba_race_id, "type": "1", "compress": "0",
+            "race_id": netkeiba_race_id, "type": "1", "compress": "0", "action": "update",
         }, headers=headers, timeout=15)
         data = resp.json()
 
