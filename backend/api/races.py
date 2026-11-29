@@ -558,7 +558,7 @@ def get_research(race_id: str):
 # ── 資金配分プラン（総合レビューの見立てから）──
 
 @router.get("/races/{race_id}/betplan")
-def get_betplan(race_id: str, budget: int | None = None, exclude: str = ""):
+def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", paddock: str = ""):
     from backend.core.betplan import evaluate
     research = load_research(_race_dir(race_id))
     concl = research["conclusion"] or {}
@@ -582,6 +582,20 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = ""):
         fetched = str(odds_df.iloc[0].get("fetched_at", ""))
 
     probs = {no_by_name.get(k, k): v for k, v in win_probs.items()}
+    # パドック評価（画面で入力）: 16:A,8:C → 良く見えた馬は勝率×1.2、悪く見えた馬は×0.8
+    PADDOCK_MULT = {"A": 1.2, "C": 0.8}
+    pad = {}
+    for part in paddock.split(","):
+        if ":" in part:
+            k, v = part.split(":", 1)
+            if k.strip().isdigit() and v.strip().upper() in PADDOCK_MULT:
+                pad[int(k)] = v.strip().upper()
+    probs0 = dict(probs)
+    if pad:
+        s0 = sum(probs.values())
+        probs = {k: v * PADDOCK_MULT.get(pad.get(k, ""), 1.0) for k, v in probs.items()}
+        s1 = sum(probs.values()) or 1
+        probs = {k: v * s0 / s1 for k, v in probs.items()}
     combo_odds, combo_fetched = {}, None
     co = os.path.join(_race_dir(race_id), "research", "combo_odds.json")
     if os.path.exists(co):
@@ -591,12 +605,12 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = ""):
 
     budget = max(1000, min(int(budget or plan.get("budget", 100000)), 10_000_000))
     ex = {t.strip() for t in exclude.split(",") if t.strip()}
-    res = evaluate(plan, probs, win_odds, budget, combo_odds, exclude=ex)
+    res = evaluate(plan, probs, win_odds, budget, combo_odds, exclude=ex, base_probs=probs0 if pad else None)
     res.update({
         "available": True, "names": name_by_no, "odds_fetched_at": fetched,
         "win_probs": {str(k): v for k, v in probs.items()},
         "policy": plan.get("policy", ""), "groups": plan.get("groups", {}),
-        "combo_odds_fetched_at": combo_fetched,
+        "combo_odds_fetched_at": combo_fetched, "paddock": {str(k): v for k, v in pad.items()},
     })
     return res
 

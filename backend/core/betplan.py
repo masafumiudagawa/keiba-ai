@@ -94,7 +94,7 @@ def _combo_key(bet_type: str, sel) -> str:
 
 
 def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: int | None = None,
-             combo_odds: dict | None = None, adaptive: bool = True, exclude: set | None = None) -> dict:
+             combo_odds: dict | None = None, adaptive: bool = True, exclude: set | None = None, base_probs: dict | None = None) -> dict:
     """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}
 
     exclude: 買わない券種（例 {"ワイド"}）。外した券種の金額は同じ戦略グループの残りの買い目に振り分ける。"""
@@ -107,6 +107,7 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
     p = _norm({int(k): float(v) for k, v in win_probs_by_no.items()})
     mp = market_probs({int(k): float(v) for k, v in win_odds_by_no.items() if v})
     combo_odds = combo_odds or {}
+    p0 = _norm({int(k): float(v) for k, v in base_probs.items()}) if base_probs else None
 
     # 1) 各行の最新オッズ・的中率
     rows = []
@@ -120,6 +121,10 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
         odds = float(real) if real else (float(win_odds_by_no.get(sel[0], 0)) if bt == "単勝" else est_odds(mp, bt, sel))
         hp = hit_prob(p, bt, sel)
         ref = _num(l.get("ref_odds"))
+        if p0:  # パドック評価などで勝率が変わった分だけ金額も増減
+            hp0 = hit_prob(p0, bt, sel)
+            if hp0 > 0:
+                base_amt *= min(max(hp / hp0, 0.4), 2.0)
         rows.append({"l": l, "bt": bt, "sel": sel, "base": base_amt, "odds": odds, "real": bool(real) or bt == "単勝",
                      "hp": hp, "ev": hp * odds, "ref": ref})
 

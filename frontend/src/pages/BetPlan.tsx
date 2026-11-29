@@ -28,6 +28,17 @@ export default function BetPlan({ raceId }: { raceId: string }) {
     try { return JSON.parse(localStorage.getItem(`betplan-exclude-${raceId}`) || '[]') } catch { return [] }
   })
   const [allTypes, setAllTypes] = useState<string[]>([])
+  const [paddock, setPaddock] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(localStorage.getItem(`betplan-paddock-${raceId}`) || '{}') } catch { return {} }
+  })
+  const cyclePaddock = (no: string) => setPaddock(pd => {
+    const cur = pd[no] || ''
+    const nextV = cur === '' ? 'A' : cur === 'A' ? 'C' : ''
+    const next = { ...pd }; if (nextV) next[no] = nextV; else delete next[no]
+    try { localStorage.setItem(`betplan-paddock-${raceId}`, JSON.stringify(next)) } catch { /* noop */ }
+    return next
+  })
+  const paddockParam = Object.entries(paddock).map(([k, v]) => `${k}:${v}`).join(',')
   useEffect(() => { if (plan?.all_types?.length) setAllTypes(plan.all_types) }, [plan])
   const toggleType = (t: string) => setExcluded(ex => {
     const next = ex.includes(t) ? ex.filter(x => x !== t) : [...ex, t]
@@ -44,10 +55,10 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   useEffect(() => {
     const t = setTimeout(() => {
       setLoading(true)
-      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}&paddock=${encodeURIComponent(paddockParam)}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
     }, tick ? 0 : 200)
     return () => clearTimeout(t)
-  }, [raceId, budget, tick, excluded])
+  }, [raceId, budget, tick, excluded, paddockParam])
 
   const grouped = useMemo(() => {
     if (!plan?.lines) return []
@@ -101,6 +112,26 @@ export default function BetPlan({ raceId }: { raceId: string }) {
             <div className="stat"><div className="stat-label">何かしら的中する確率</div><div className="stat-value text-emerald-700">{(plan.hit_prob * 100).toFixed(0)}%</div><Bar value={plan.hit_prob} className="h-1 mt-1" color="from-emerald-400 to-emerald-600" /></div>
             <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${roi >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{yen(plan.expected_return)}</div><div className="text-[10px] text-slate-400">回収率 {(roi * 100).toFixed(0)}%</div></div>
             <div className="stat"><div className="stat-label">本命 {plan.anchor}番が3着外の確率</div><div className="stat-value text-rose-600">{(plan.anchor_out_prob * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">{plan.groups?.B ? "この場合は保険（B）頼み" : "この場合ほぼ全額を失う"}</div></div>
+          </div>
+
+          {/* パドック評価 */}
+          <div className="mx-4 sm:mx-5 mb-3 rounded-xl ring-1 ring-inset ring-violet-200 bg-violet-50/60 p-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-1">
+              <span className="text-[11px] font-black text-violet-900">パドック評価 <span className="font-normal text-violet-700">（タップで 普通 → <b>◎良い</b> → <b>×悪い</b>）</span></span>
+              {paddockParam && <button onClick={() => { setPaddock({}); try { localStorage.removeItem(`betplan-paddock-${raceId}`) } catch { /* noop */ } }} className="text-[11px] text-violet-700 font-bold hover:underline">リセット</button>}
+            </div>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {Object.entries(plan.win_probs).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([no]) => {
+                const v = paddock[no]
+                return (
+                  <button key={no} onClick={() => cyclePaddock(no)}
+                    className={`text-[11px] font-bold rounded-lg px-2 py-1 ring-1 ring-inset transition ${v === 'A' ? 'bg-emerald-600 text-white ring-emerald-600' : v === 'C' ? 'bg-rose-500 text-white ring-rose-500' : 'bg-white text-slate-700 ring-slate-200 hover:ring-violet-300'}`}>
+                    {v === 'A' ? '◎' : v === 'C' ? '×' : ''}{no} {nm(Number(no))}
+                  </button>
+                )
+              })}
+            </div>
+            <p className="text-[10px] text-violet-800/70 mt-1.5">◎は勝率×1.2、×は勝率×0.8 にして、的中率・期待値・金額をすぐ再計算します（この画面の買い目にだけ反映）。</p>
           </div>
 
           {/* 券種の選択 */}
