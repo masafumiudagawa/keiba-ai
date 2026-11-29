@@ -14,7 +14,13 @@
 """
 
 import os, sys, json, time, logging
-from datetime import datetime
+from datetime import datetime, timedelta
+from datetime import timezone as _tz
+
+
+def _now_jst():
+    """Render(UTC)でも日本時間で記録する"""
+    return datetime.now(_tz(timedelta(hours=9))).replace(tzinfo=None)
 
 import requests
 import pandas as pd
@@ -100,7 +106,7 @@ def update_weather(race: dict):
         else: condition = "良"
 
         weather = {
-            "location": venue, "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "location": venue, "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
             "race_date": race_date,
             "forecast": weather_map.get(code, f"code:{code}"),
             "temperature_high": d.get("temperature_2m_max", [None])[0],
@@ -177,7 +183,7 @@ def _generate_estimated_odds(race: dict):
     odds_list.sort(key=lambda x: x["win_odds"])
     for i, o in enumerate(odds_list):
         o["popularity"] = i + 1
-        o["fetched_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+        o["fetched_at"] = _now_jst().strftime("%Y-%m-%d %H:%M")
         o["estimated"] = True  # 推定オッズであることを記録
 
     df = pd.DataFrame(odds_list)
@@ -288,7 +294,7 @@ def update_odds_jra(race: dict):
                 "horse_name": horse_name,
                 "win_odds": win_odds,
                 "popularity": popularity,
-                "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
             })
 
         if odds_list:
@@ -335,7 +341,7 @@ def _update_combo_odds_jra(race_id: str, netkeiba_race_id: str, win_data: dict, 
     if out:
         path = os.path.join(RACES_DIR, race_id, "research", "combo_odds.json")
         with open(path, "w", encoding="utf-8") as f:
-            json.dump({"fetched_at": win_data.get("official_datetime") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            json.dump({"fetched_at": win_data.get("official_datetime") or _now_jst().strftime("%Y-%m-%d %H:%M:%S"),
                        "source": "netkeiba api_get_jra_odds", "odds": out}, f, ensure_ascii=False)
         log.info(f"  組み合わせオッズ更新: {len(out)}件")
 
@@ -449,7 +455,7 @@ def update_odds_nar(race: dict):
                 "horse_name": horse_name,
                 "win_odds": odds_val,
                 "popularity": 0,  # 人気順位は後でソートして付与
-                "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
             })
 
         # 人気順位をオッズ昇順で付与
@@ -549,7 +555,7 @@ def update_all():
         if race_date_str:
             try:
                 race_date = datetime.strptime(race_date_str, "%Y-%m-%d")
-                if race_date.date() < datetime.now().date():
+                if race_date.date() < _now_jst().date():
                     log.info(f"[{race['name']}] 過去のレースのためスキップ")
                     continue
             except ValueError:
