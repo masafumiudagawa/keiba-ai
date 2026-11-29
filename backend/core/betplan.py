@@ -136,9 +136,16 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
         for r in rows:
             cur[r["l"].get("group", "")] = cur.get(r["l"].get("group", ""), 0) + r["base"]
         g_total = sum(g0[g] for g in cur) or 1
+        # 外した金額は残りの買い目に「均等に」上乗せ（金額の小さい3連単・3連複も増えるように）
+        n = {}
+        for r in rows:
+            n[r["l"].get("group", "")] = n.get(r["l"].get("group", ""), 0) + 1
         for r in rows:
             g = r["l"].get("group", "")
-            r["base"] = r["base"] / cur[g] * (budget * g0[g] / g_total)
+            target = budget * g0[g] / g_total
+            orig = r["l"].get("amount", 0) / (sum(g0.values()) or 1) * budget
+            freed = target - cur[g] / scale * (budget / (sum(g0.values()) or 1)) if scale else 0
+            r["base"] = orig + max(freed, 0) / n[g]
 
     adaptive = adaptive and any(r["ref"] for r in rows)
     if adaptive:
