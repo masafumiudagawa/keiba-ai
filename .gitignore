@@ -9,3 +9,4 @@ data/processed/
 scheduler.log
 *.egg-info/
 .vite/
+data/races/*/research/weights.json

@@ -47,12 +47,43 @@ def load_research(race_dir: str) -> dict:
             h["races"].sort(key=lambda r: _date_key(r.get("date")), reverse=True)
     experts = _read_json(os.path.join(rdir, "experts.json")) or {}
     reviews = _read_json(os.path.join(rdir, "reviews.json")) or {}
+    weights = _read_json(os.path.join(rdir, "weights.json")) or {}
+    conclusion = apply_weight_adjust(reviews.get("conclusion"), weights)
     return {
         "horses": horses,
         "experts": experts,
         "reviews": reviews.get("horses", {}),
-        "conclusion": reviews.get("conclusion"),
+        "conclusion": conclusion,
+        "weights": weights,
     }
+
+
+# 当日の馬体重による自動補正（PCが止まっていてもサーバー側で反映される）
+#   増減 ±10kg以上 → 勝率 ×0.92 / ±14kg以上 → ×0.85
+WEIGHT_RULES = [(14, 0.85, "大幅な増減"), (10, 0.92, "大きめの増減")]
+
+
+def apply_weight_adjust(conclusion: dict | None, weights: dict) -> dict | None:
+    if not conclusion or not conclusion.get("win_probs") or not (weights or {}).get("by_name"):
+        return conclusion
+    c = dict(conclusion)
+    wp = dict(c["win_probs"])
+    notes = []
+    for name, w in weights["by_name"].items():
+        d = w.get("diff")
+        if d is None or name not in wp:
+            continue
+        for th, mult, label in WEIGHT_RULES:
+            if abs(d) >= th:
+                wp[name] = wp[name] * mult
+                notes.append({"name": name, "weight": w.get("weight"), "diff": d, "mult": mult, "label": label})
+                break
+    if notes:
+        s0 = sum(c["win_probs"].values()) or 1.0
+        s1 = sum(wp.values()) or 1.0
+        c["win_probs"] = {k: v * s0 / s1 for k, v in wp.items()}
+    c["weight_adjust"] = {"fetched_at": weights.get("fetched_at"), "complete": weights.get("complete"), "adjusted": notes}
+    return c
 
 
 def _num(v, default=None):

@@ -37,9 +37,10 @@ def _odds_update_worker():
     time.sleep(30)
     while True:
         try:
-            from scheduler_v2 import get_all_races, update_odds, update_weather
+            from scheduler_v2 import get_all_races, update_odds, update_weather, update_horse_weights, _now_jst
             from datetime import datetime
-            today = datetime.now().date()
+            now = _now_jst()
+            today = now.date()
             for race in get_all_races():
                 race_date_str = race.get("date", "")
                 try:
@@ -48,6 +49,12 @@ def _odds_update_worker():
                 except ValueError:
                     pass
                 update_odds(race)
+                # 当日は馬体重も取得（発表は発走の約70分前。11時以降に確認）
+                if race_date_str == today.isoformat() and now.hour >= 11:
+                    try:
+                        update_horse_weights(race)
+                    except Exception:
+                        pass
         except Exception:
             pass
         time.sleep(300)  # 5分

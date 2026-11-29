@@ -396,6 +396,62 @@ def _save_netkeiba_race_id(race_id: str, netkeiba_race_id: str):
         log.info(f"  netkeiba_race_id保存: {netkeiba_race_id}")
 
 
+def update_horse_weights(race: dict) -> bool:
+    """当日の馬体重（発走約70分前に発表）を出馬表から取得し、
+    research/weights.json と entries.csv の horse_weight に書き込む。全頭そろったら True。"""
+    import re
+    race_id = race.get("id", "")
+    nk = race.get("netkeiba_race_id", "")
+    if not nk or race.get("course_type") == "nar":
+        return False
+    rdir = os.path.join(RACES_DIR, race_id)
+    out = os.path.join(rdir, "research", "weights.json")
+    try:
+        if os.path.exists(out):
+            with open(out, encoding="utf-8") as f:
+                if json.load(f).get("complete"):
+                    return True
+        html = requests.get(f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}",
+                            headers={"User-Agent": "Mozilla/5.0"}, timeout=20).content.decode("utf-8", "replace")
+        rows = re.findall(r'<tr class="[^"]*HorseList.*?</tr>', html, re.S)
+        res = {}
+        for r in rows:
+            um = re.search(r'<td class="Umaban\d*[^"]*"[^>]*>\s*(\d+)', r)
+            nm = re.search(r'title="([^"]+)"', r)
+            w = re.search(r'<td class="Weight">\s*(\d{3})\s*(?:<small>\(([^)]*)\)</small>)?', r)
+            if um and w:
+                diff_s = (w.group(2) or "").strip()
+                try:
+                    diff = int(diff_s.replace("+", ""))
+                except ValueError:
+                    diff = None
+                res[um.group(1)] = {"name": nm.group(1) if nm else "", "weight": int(w.group(1)), "diff": diff, "diff_text": diff_s}
+        if not res:
+            return False
+        complete = len(res) >= max(len(rows) - 2, 1)  # 取消があっても全頭扱い
+        # 馬番 → 出馬表の馬名（entries.csv の馬名で正規化）
+        ent = os.path.join(rdir, "entries.csv")
+        by_name = {}
+        if os.path.exists(ent):
+            import pandas as pd
+            df = pd.read_csv(ent, encoding="utf-8-sig")
+            for i, row in df.iterrows():
+                v = res.get(str(int(row["gate_number"])))
+                if v:
+                    df.at[i, "horse_weight"] = v["weight"]
+                    by_name[str(row["horse_name"])] = v
+            df.to_csv(ent, index=False, encoding="utf-8-sig")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump({"fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"), "complete": complete,
+                       "by_number": res, "by_name": by_name}, f, ensure_ascii=False, indent=2)
+        log.info(f"  馬体重更新: {len(res)}頭 (complete={complete})")
+        return complete
+    except Exception as e:
+        log.error(f"  馬体重取得エラー: {e}")
+        return False
+
+
 def update_odds_nar(race: dict):
     """地方競馬のオッズをnetkeibaから取得"""
     race_id = race.get("id", "")

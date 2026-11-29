@@ -551,6 +551,7 @@ def get_research(race_id: str):
         "trends": experts.get("trends", []),
         "track_bias": experts.get("track_bias"),
         "conclusion": research["conclusion"],
+        "weights": research.get("weights") or {},
     }
 
 

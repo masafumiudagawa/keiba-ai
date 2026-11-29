@@ -19,13 +19,16 @@ interface HorseR {
   odds: { win?: number; popularity?: number }; scores: Record<string, number>
 }
 interface Expert { name: string; type?: string; published?: string; marks: Record<string, string>; honmei?: string; reason?: string; bets?: string; source?: string }
-interface Conclusion { marks?: Record<string, string>; summary?: string; scenario?: string; bets?: { type: string; selection: string; note?: string }[]; win_probs?: Record<string, number>; bet_plan?: unknown }
+interface Conclusion { marks?: Record<string, string>; summary?: string; scenario?: string; bets?: { type: string; selection: string; note?: string }[]; win_probs?: Record<string, number>; bet_plan?: unknown
+  weight_adjust?: { fetched_at?: string; complete?: boolean; adjusted: { name: string; weight: number; diff: number; mult: number; label: string }[] } }
 interface ResearchResp {
   config: any; horses: HorseR[]; experts: Expert[]; odds_fetched_at?: string
   weather?: { forecast?: string; track_condition?: string; note?: string; source?: string; confirmed_at?: string }
   pace_forecast?: { leaders?: string[]; expected_pace?: string; comment?: string }
   trends?: string[]; track_bias?: string; conclusion?: Conclusion
+  weights?: { fetched_at?: string; complete?: boolean; by_name?: Record<string, BodyW> }
 }
+interface BodyW { weight: number; diff: number | null; diff_text?: string }
 
 // ── 表示用定数 ──
 const GRADE_STYLE: Record<string, string> = {
@@ -167,7 +170,7 @@ function TrainingBlock({ t }: { t: Training }) {
 }
 
 // ── 1頭分のカード ──
-function HorseCard({ h, open, onToggle, conclusionMark, winProb }: { h: HorseR; open: boolean; onToggle: () => void; conclusionMark?: string; winProb?: number }) {
+function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: HorseR; open: boolean; onToggle: () => void; conclusionMark?: string; winProb?: number; bw?: BodyW }) {
   const rv = h.review || {}
   const e = h.entry || {}
   const counts = h.expert_points?.counts || {}
@@ -181,6 +184,7 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb }: { h: HorseR; 
             <span className="font-extrabold text-slate-900 text-[17px] tracking-tight">{h.horse_name}</span>
             <span className="text-xs text-slate-500">{e.sex}{e.age} {e.weight_carried}kg {e.jockey_name}</span>
             {h.profile?.running_style && <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded">{h.profile.running_style}</span>}
+            {bw && <span className={`text-[10px] font-mono font-bold px-1.5 rounded ${bw.diff != null && Math.abs(bw.diff) >= 10 ? 'bg-rose-100 text-rose-700' : 'bg-sky-50 text-sky-700'}`}>{bw.weight}kg({bw.diff_text || '-'})</span>}
           </div>
           {rv.headline && <div className="text-sm text-slate-700 mt-1 font-medium">{rv.headline}</div>}
           <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
@@ -422,6 +426,12 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
           </div>
           {c.summary && <p className="text-sm text-white/85 mt-4 leading-relaxed">{c.summary}</p>}
           {c.scenario && <p className="text-xs text-white/55 mt-2 leading-relaxed">想定展開: {c.scenario}</p>}
+          <div className="mt-3 rounded-lg bg-white/[0.06] border border-white/10 px-3 py-2 text-xs text-white/80 leading-relaxed">
+            <b className="text-gold-300 mr-1.5">馬体重</b>
+            {!data.weights?.fetched_at ? '発表（発走の約70分前）されるとサーバーが自動で取り込み、増減±10kg以上の馬は勝率を下げて買い目まで自動で反映します。'
+              : !c.weight_adjust?.adjusted?.length ? `${data.weights.fetched_at.slice(11, 16)} 発表分を反映済み。±10kg以上の大きな増減はなく、見立ての変更はありません。`
+              : <>{data.weights.fetched_at.slice(11, 16)} 発表分を反映済み。{c.weight_adjust.adjusted.map(a => `${a.name} ${a.weight}kg(${a.diff > 0 ? '+' : ''}${a.diff}) → 勝率×${a.mult}`).join(' / ')}（買い目にも反映）</>}
+          </div>
           {!!c.bets?.length && !c.bet_plan && (
             <div className="flex flex-wrap gap-2 mt-3">
               {c.bets.map((b, i) => (
@@ -479,7 +489,7 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
       {!hasResearch && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2">レース内容・追切の調査データを取り込み中です。</div>}
       <div className="space-y-2">
         {horses.map(h => (
-          <HorseCard key={h.horse_name} h={h} open={openSet.has(h.horse_name)} onToggle={() => toggle(h.horse_name)} conclusionMark={c?.marks?.[h.horse_name]} winProb={c?.win_probs?.[h.horse_name]} />
+          <HorseCard key={h.horse_name} h={h} open={openSet.has(h.horse_name)} onToggle={() => toggle(h.horse_name)} conclusionMark={c?.marks?.[h.horse_name]} winProb={c?.win_probs?.[h.horse_name]} bw={data.weights?.by_name?.[h.horse_name]} />
         ))}
       </div>
       {data.odds_fetched_at && <div className="text-[10px] text-slate-400 text-right">オッズ取得: {data.odds_fetched_at}</div>}
