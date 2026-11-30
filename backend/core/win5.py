@@ -198,8 +198,7 @@ def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: i
             mins.append(1)
             continue
         v = shares[i]
-        key = (lambda h, p=p, v=v: (-p[h] / max(v.get(h, 1e-6), 1e-6), -p[h])) if objective == "er" else None
-        o, m = _candidates(p, mk, key)
+        o, m = _candidates(p, mk)
         orders.append(o)
         mins.append(min(m, len(o)) if o else 1)
     cum = [np.cumsum([p[h] for h in o]) for o, p in zip(orders, probs)]

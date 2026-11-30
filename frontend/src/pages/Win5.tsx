@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Bar, Loading, PageHeader } from '../ui'
 
-interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string }
+interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[] }
 interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
-interface Res { available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
+interface Res { basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
 
 const PRESETS = [10000, 30000, 50000, 100000]
 const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
@@ -21,6 +21,7 @@ export default function Win5() {
   const [budget, setBudget] = useState<number>(() => ls.get('budget', 30000))
   const [input, setInput] = useState(String(budget))
   const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
+  const [basis, setBasis] = useState<string>(() => ls.get('basis', 'blend'))
   const [marks, setMarks] = useState<Record<string, string>>(() => ls.get('marks', {}))
   const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
   const [res, setRes] = useState<Res | null>(null)
@@ -33,12 +34,12 @@ export default function Win5() {
   useEffect(() => {
     let alive = true
     setErr('')
-    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
+    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
       .then(d => { if (alive) setRes(d) })
       .catch(e => { if (alive) setErr(String(e)) })
     return () => { alive = false }
-  }, [budget, objective, marksParam, tick])
+  }, [budget, objective, basis, marksParam, tick])
 
   const cycle = (leg: number, no: number) => setMarks(m => {
     const k = `${leg}-${no}`
@@ -81,6 +82,15 @@ export default function Win5() {
             onKeyDown={e => { if (e.key === 'Enter') applyBudget(Number(input) || 100) }}
             className="w-28 rounded-lg ring-1 ring-slate-200 px-2 py-1 text-sm font-mono text-right" inputMode="numeric" />
           <span className="text-xs text-slate-400">円まで</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold text-slate-500">勝率の土台</span>
+          <div className="seg">
+            {[['blend', 'データ＋オッズ'], ['market', 'オッズのみ']].map(([v, l]) => (
+              <button key={v} onClick={() => { setBasis(v); ls.set('basis', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
+            ))}
+          </div>
+          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（勝ち馬とのタイム差・距離/馬場の近さ・クラス）、騎手、休み明け、馬体重から出した勝率。オッズ6:データ4で合成</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
@@ -158,10 +168,14 @@ export default function Win5() {
                       <span className={`w-5 text-center font-black ${on ? 'text-brand-700' : 'text-slate-300'}`}>{on ? '✓' : ''}</span>
                       <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
                       <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
-                      <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}</span>
+                      <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}
+                        <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent || '過去走なし'}{h.notes?.length ? ` ・${h.notes.join('・')}` : ''}</span></span>
                       <span className={`w-9 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
                       <span className="w-12 text-right font-mono text-slate-600">{h.odds.toFixed(1)}<span className="text-[9px] text-slate-400 ml-0.5">{h.pop}人</span></span>
-                      <span className="w-20 flex items-center gap-1"><Bar value={h.prob / Math.max(l.horses[0]?.prob || 1, 1e-6)} className="h-1" /><span className="font-mono text-[10px] text-slate-500 w-8 text-right">{(h.prob * 100).toFixed(0)}%</span></span>
+                      <span className="w-24 text-right font-mono text-[10px] leading-tight">
+                        <span className="block text-slate-800 font-bold">{(h.prob * 100).toFixed(0)}%</span>
+                        <span className="block text-slate-400">オ{(h.market_prob * 100).toFixed(0)} / <span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>デ{h.data_prob != null ? (h.data_prob * 100).toFixed(0) : '-'}</span></span>
+                      </span>
                     </button>
                   )
                 })}
@@ -171,7 +185,7 @@ export default function Win5() {
         })}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed px-1">
-        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と「オ＝オッズ勝率／デ＝データ勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
       </p>
 
       {/* 予算ごとの比較 */}

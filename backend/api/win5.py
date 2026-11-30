@@ -1,9 +1,11 @@
 """WIN5 の点数配分 API"""
+import re
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException
 
 from backend.core import win5 as w5
+from backend.core import win5_data as wd
 
 router = APIRouter()
 
@@ -26,7 +28,7 @@ def _parse_marks(s: str) -> list[dict]:
 
 
 @router.get("/win5")
-def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0):
+def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "blend"):
     try:
         card = w5.fetch_card()
     except Exception as e:
@@ -49,7 +51,27 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
                     winner = w5.fetch_winner(rid)
         except Exception:
             winner = None
-        p, v = w5.race_probs(odds, mk[i])
+        mp0, v = w5.race_probs(odds)                     # オッズだけの勝率（印なし）
+        info = {}
+        try:
+            pa = wd.fetch_past(rid)
+            for h in odds:
+                wt = sh["horses"].get(h, {}).get("weight", "")
+                m = re.search(r"\(([+-]?\d+)\)", wt)
+                info[h] = wd.score_horse(pa["horses"].get(h, {"past": []}), pa["cond"],
+                                         sh["horses"].get(h, {}).get("jockey", ""), int(m.group(1)) if m else None,
+                                         card.get("date") or now.strftime("%Y-%m-%d"))
+            dp = wd.data_probs({h: info[h]["score"] for h in odds}, mp0)
+            cond = pa["cond"]
+        except Exception:
+            dp, cond = {}, {}
+        base = wd.blend(mp0, dp) if (basis == "blend" and dp) else mp0
+        p = dict(base)
+        for h, m_ in mk[i].items():
+            if h in p and m_ in ("A", "B"):
+                p[h] *= w5.MARK_MULT[m_]
+        tot = sum(p.values()) or 1.0
+        p = {h: x / tot for h, x in p.items()}
         if winner and winner in odds:   # 確定したレースは勝ち馬だけ（以降は「残りの的中率」）
             p = {h: (1.0 if h == winner else 0.0) for h in p}
         else:
@@ -60,13 +82,15 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
         pop = {h: r + 1 for r, h in enumerate(sorted(odds, key=lambda h: odds[h]))}
         legs.append({
             "leg": i + 1, "race_id": rid, "label": (card.get("labels") or [""] * 5)[i],
-            "post_time": sh.get("post_time", ""), "odds_at": od.get("at", ""), "winner": winner,
+            "post_time": sh.get("post_time", ""), "cond": cond, "odds_at": od.get("at", ""), "winner": winner,
             "fav_odds": min(odds.values()) if odds else None,
             "horses": [{
                 "no": int(h), "name": sh["horses"].get(h, {}).get("name", ""),
                 "jockey": sh["horses"].get(h, {}).get("jockey", ""),
                 "weight": sh["horses"].get(h, {}).get("weight", ""),
-                "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9), "mark": mk[i].get(h, ""),
+                "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
+                "market_prob": mp0[h], "data_prob": dp.get(h), "recent": info.get(h, {}).get("recent", ""),
+                "notes": info.get(h, {}).get("notes", []), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)
@@ -85,5 +109,5 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
     return {
         "available": bool(plan.get("available")), "date": card.get("date"), "carryover": carry,
         "objective": objective, "plan": plan, "legs": legs, "curve": curve,
-        "assumed_sales": w5.DEFAULT_SALES, "fetched_at": now.strftime("%Y-%m-%d %H:%M"),
+        "assumed_sales": w5.DEFAULT_SALES, "basis": basis, "w_market": wd.W_MARKET, "fetched_at": now.strftime("%Y-%m-%d %H:%M"),
     }
