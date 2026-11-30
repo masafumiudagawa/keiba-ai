@@ -1,0 +1,189 @@
+import { useEffect, useState } from 'react'
+import { Bar, Loading, PageHeader } from '../ui'
+
+interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; mark: string }
+interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
+interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number }
+interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number }
+interface Res { available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
+
+const PRESETS = [10000, 30000, 50000, 100000]
+const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
+const man = (n: number) => n >= 1e8 ? `${(n / 1e8).toFixed(1)}億円` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString()}万円` : `${Math.round(n).toLocaleString()}円`
+const MARK_NEXT: Record<string, string> = { '': 'A', A: 'B', B: 'X', X: '' }
+const MARK_LABEL: Record<string, string> = { A: '◎', B: '○', X: '×' }
+const ls = {
+  get<T>(k: string, d: T): T { try { const v = localStorage.getItem(`win5-${k}`); return v ? JSON.parse(v) : d } catch { return d } },
+  set(k: string, v: unknown) { try { localStorage.setItem(`win5-${k}`, JSON.stringify(v)) } catch { /* noop */ } },
+}
+
+export default function Win5() {
+  const [budget, setBudget] = useState<number>(() => ls.get('budget', 30000))
+  const [input, setInput] = useState(String(budget))
+  const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
+  const [marks, setMarks] = useState<Record<string, string>>(() => ls.get('marks', {}))
+  const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
+  const [res, setRes] = useState<Res | null>(null)
+  const [err, setErr] = useState('')
+  const [tick, setTick] = useState(0)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => { const iv = setInterval(() => setTick(x => x + 1), 3 * 60 * 1000); return () => clearInterval(iv) }, [])
+  const marksParam = Object.entries(marks).map(([k, v]) => `${k}:${v}`).join(',')
+  useEffect(() => {
+    let alive = true
+    setErr('')
+    fetch(`/api/win5?budget=${budget}&objective=${objective}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
+      .then(d => { if (alive) setRes(d) })
+      .catch(e => { if (alive) setErr(String(e)) })
+    return () => { alive = false }
+  }, [budget, objective, marksParam, tick])
+
+  const cycle = (leg: number, no: number) => setMarks(m => {
+    const k = `${leg}-${no}`
+    const nv = MARK_NEXT[m[k] || '']
+    const next = { ...m }; if (nv) next[k] = nv; else delete next[k]
+    ls.set('marks', next); return next
+  })
+  const applyBudget = (b: number) => { const v = Math.max(100, Math.round(b / 100) * 100); setBudget(v); setInput(String(v)); ls.set('budget', v) }
+
+  if (err) return <div className="card p-6 text-sm text-rose-700">WIN5のデータを取得できませんでした：{err}</div>
+  if (!res) return <Loading />
+  if (!res.available) return <div className="card p-6 text-sm text-slate-600">{res.reason || 'WIN5のデータがありません'}</div>
+  const pl = res.plan
+  const legs = res.legs
+  const boughtToday = bought && bought.date === res.date ? bought : null
+  const ticketText = legs.map((l, i) => `${l.label.split(' ')[0]}: ${(boughtToday?.picks[i] || l.picked || []).join(',')}`).join('\n')
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(`WIN5 ${res.date}\n${ticketText}\n${(boughtToday?.stake ?? pl.stake) / 100}点 ${yen(boughtToday?.stake ?? pl.stake)}`); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* noop */ }
+  }
+  const markBought = () => { const b = { date: res.date, picks: legs.map(l => l.picked || []), stake: pl.stake }; setBought(b); ls.set('bought', b) }
+  const unBuy = () => { setBought(null); ls.set('bought', null) }
+  // 購入済みなら、確定したレースで生き残っているか
+  const status = boughtToday ? legs.map((l, i) => l.winner == null ? 'wait' : boughtToday.picks[i]?.includes(Number(l.winner)) ? 'hit' : 'miss') : []
+  const dead = status.includes('miss')
+
+  return (
+    <div className="space-y-4">
+      <PageHeader title={`WIN5（${res.date.replaceAll('-', '.')}）`}
+        sub="5レースの1着をすべて当てる馬券。予算内（1点100円）で「当たる確率」が一番高くなる頭数の組み合わせを探します"
+        right={<div className="text-[10px] text-slate-400 text-right">オッズ {legs[0]?.odds_at?.slice(11, 16) || res.fetched_at.slice(11)} 時点・3分ごとに更新<br />キャリーオーバー {res.carryover ? man(res.carryover) : 'なし'}</div>} />
+
+      {/* 予算と目的 */}
+      <div className="card p-4 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold text-slate-500">予算</span>
+          <div className="seg">
+            {PRESETS.map(b => <button key={b} onClick={() => applyBudget(b)} className={`seg-item ${budget === b ? 'seg-active' : ''}`}>{b / 10000}万</button>)}
+          </div>
+          <input value={input} onChange={e => setInput(e.target.value.replace(/[^0-9]/g, ''))} onBlur={() => applyBudget(Number(input) || 100)}
+            onKeyDown={e => { if (e.key === 'Enter') applyBudget(Number(input) || 100) }}
+            className="w-28 rounded-lg ring-1 ring-slate-200 px-2 py-1 text-sm font-mono text-right" inputMode="numeric" />
+          <span className="text-xs text-slate-400">円まで</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold text-slate-500">選び方</span>
+          <div className="seg">
+            {[['profit', '黒字で当たる確率を最大'], ['hit', '的中率を最大']].map(([v, l]) => (
+              <button key={v} onClick={() => { setObjective(v); ls.set('objective', v) }} className={`seg-item ${objective === v ? 'seg-active' : ''}`}>{l}</button>
+            ))}
+          </div>
+          <span className="text-[10px] text-slate-400">黒字＝当たっても配当が投資額を下回る組み合わせ（人気馬ばかり）を数えない</span>
+        </div>
+      </div>
+
+      {/* サマリー */}
+      <div className="card overflow-hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4">
+          <div className="stat"><div className="stat-label">点数・投資額</div><div className="stat-value">{pl.tickets.toLocaleString()}点</div><div className="text-[10px] text-slate-400">{yen(pl.stake)}（{pl.counts.join('×')}）</div></div>
+          <div className="stat"><div className="stat-label">的中率（見立て）</div><div className="stat-value text-emerald-700">{(pl.hit_prob * 100).toFixed(1)}%</div><Bar value={pl.hit_prob} className="h-1 mt-1" color="from-emerald-400 to-emerald-600" /><div className="text-[10px] text-slate-400">約{Math.max(1, Math.round(1 / Math.max(pl.hit_prob, 1e-6)))}回に1回</div></div>
+          <div className="stat"><div className="stat-label">当たったときの配当（目安）</div><div className="stat-value">{man(pl.payout_median)}</div><div className="text-[10px] text-slate-400">最低 {man(pl.payout_min)}〜</div></div>
+          <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${pl.expected_return >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{(pl.expected_return * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">黒字で当たる確率 {(pl.profit_prob * 100).toFixed(1)}%</div></div>
+        </div>
+        {pl.expected_return < 1 && (
+          <p className="px-4 pb-3 text-[11px] text-slate-600 leading-relaxed">
+            WIN5は控除が30%と大きく、キャリーオーバーがない日は期待回収が100%を超えにくい馬券です。ここでの期待回収は単勝オッズ（人気薄が買われすぎる傾向は補正済み）がそのまま正しいとした場合の値で、あなたの印（◎○×）がオッズより正確なほど上がります。
+          </p>
+        )}
+        <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-3 flex flex-wrap items-center gap-2">
+          <pre className="text-xs font-mono text-slate-800 whitespace-pre-wrap flex-1 min-w-[12rem]">{ticketText}</pre>
+          <div className="flex flex-col gap-1.5">
+            <button onClick={copy} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 hover:ring-brand-300">{copied ? 'コピーしました' : '買い目をコピー'}</button>
+            {boughtToday
+              ? <button onClick={unBuy} className="text-[11px] text-slate-500 hover:underline">購入済みの記録を消す</button>
+              : <button onClick={markBought} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-brand-600 text-white hover:bg-brand-700">この買い目で購入した</button>}
+          </div>
+        </div>
+        {boughtToday && (
+          <div className={`px-4 py-2.5 text-xs font-bold border-t ${dead ? 'bg-rose-50 text-rose-800 border-rose-100' : 'bg-emerald-50 text-emerald-800 border-emerald-100'}`}>
+            購入済み {yen(boughtToday.stake)}：{status.map((s, i) => `${i + 1}${s === 'hit' ? '○' : s === 'miss' ? '×' : '…'}`).join(' ')}
+            {dead ? '　残念、ここで不的中です' : status.every(s => s === 'hit') ? '　的中！' : status.some(s => s === 'hit') ? '　生き残り中' : ''}
+          </div>
+        )}
+      </div>
+
+      {/* 各レース */}
+      <div className="grid gap-3 lg:grid-cols-2">
+        {legs.map((l, i) => {
+          const picked = new Set(boughtToday?.picks[i] || l.picked || [])
+          return (
+            <div key={l.race_id} className="card overflow-hidden">
+              <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-ink-950 text-white">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black text-gold-400 mr-2">{i + 1}レース目</span>
+                  <span className="text-sm font-bold">{l.label}</span>
+                  <span className="text-[10px] text-white/50 ml-2 font-mono">{l.post_time}発走</span>
+                </div>
+                <div className="text-right shrink-0">
+                  {l.winner ? <span className="text-xs font-black text-gold-300">1着 {l.winner}番</span>
+                    : <span className="text-xs font-bold">{picked.size}頭 <span className="text-white/60 font-normal">（{((l.picked_prob || 0) * 100).toFixed(0)}%）</span></span>}
+                </div>
+              </div>
+              <div className="divide-y divide-slate-100">
+                {l.horses.map(h => {
+                  const mk = marks[`${i + 1}-${h.no}`] || ''
+                  const on = picked.has(h.no)
+                  const win = l.winner === String(h.no)
+                  return (
+                    <button key={h.no} onClick={() => cycle(i + 1, h.no)}
+                      className={`w-full text-left px-3 py-1.5 flex items-center gap-2 text-xs transition ${win ? 'bg-gold-100' : on ? 'bg-brand-50' : 'hover:bg-slate-50'} ${mk === 'X' ? 'opacity-50' : ''}`}>
+                      <span className={`w-5 text-center font-black ${on ? 'text-brand-700' : 'text-slate-300'}`}>{on ? '✓' : ''}</span>
+                      <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
+                      <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
+                      <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}</span>
+                      <span className="w-12 text-right font-mono text-slate-600">{h.odds.toFixed(1)}<span className="text-[9px] text-slate-400 ml-0.5">{h.pop}人</span></span>
+                      <span className="w-20 flex items-center gap-1"><Bar value={h.prob / Math.max(l.horses[0]?.prob || 1, 1e-6)} className="h-1" /><span className="font-mono text-[10px] text-slate-500 w-8 text-right">{(h.prob * 100).toFixed(0)}%</span></span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <p className="text-[10px] text-slate-500 leading-relaxed px-1">
+        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+      </p>
+
+      {/* 予算ごとの比較 */}
+      <div className="card overflow-hidden">
+        <div className="px-4 py-2.5 text-[11px] font-black text-slate-700 border-b border-slate-100">予算ごとの比較（今の印・選び方で）</div>
+        <table className="w-full text-xs">
+          <thead className="text-[10px] text-slate-400"><tr><th className="text-left px-4 py-1.5">予算</th><th className="text-right">点数</th><th className="text-right">頭数</th><th className="text-right">的中率</th><th className="text-right pr-4">配当の目安</th></tr></thead>
+          <tbody className="divide-y divide-slate-100">
+            {res.curve.map(c => (
+              <tr key={c.budget} onClick={() => applyBudget(c.budget)} className={`cursor-pointer hover:bg-slate-50 ${c.budget === budget ? 'bg-brand-50 font-bold' : ''}`}>
+                <td className="px-4 py-1.5">{c.budget / 10000}万</td>
+                <td className="text-right font-mono">{c.tickets}点</td>
+                <td className="text-right font-mono">{c.counts.join('-')}</td>
+                <td className="text-right font-mono text-emerald-700">{(c.hit_prob * 100).toFixed(1)}%</td>
+                <td className="text-right font-mono pr-4">{man(c.payout_median)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
