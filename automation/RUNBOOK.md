@@ -14,7 +14,7 @@ master に push すると Render が数分で再デプロイする。ルーテ�
 
 ## 0. 準備（毎回）
 ```bash
-pip install -q -r requirements.txt
+python -m pip install -q -r requirements.txt   # pip 単体は別の Python を指すことがある
 python scripts/auto_week.py      # 今日〜7日先の JRA G1 を検出して data/races/<id>/ を作成・出馬表更新、WIN5 の雛形を作成
 cat automation/this_week.json    # 今週の G1・WIN5 と、調査ファイルが揃っているか
 ```
