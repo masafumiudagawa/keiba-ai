@@ -35,9 +35,11 @@ def _odds_update_worker():
     """5分ごとにオッズ・天気を自動更新（Render上で直接実行）"""
     # 起動直後は少し待つ
     time.sleep(30)
+    n = 0
     while True:
         try:
-            from scheduler_v2 import get_all_races, update_odds, update_weather, update_horse_weights, _now_jst
+            from scheduler_v2 import (get_all_races, update_odds, update_weather, update_horse_weights,
+                                      update_track_official, _now_jst)
             from datetime import datetime
             now = _now_jst()
             today = now.date()
@@ -49,6 +51,17 @@ def _odds_update_worker():
                 except ValueError:
                     pass
                 update_odds(race)
+                # 天気予報は30分ごと（6日前から）。当日は発表された馬場状態（良/稍重/重/不良）を優先
+                if n % 6 == 0:
+                    try:
+                        update_weather(race)
+                    except Exception:
+                        pass
+                if race_date_str == today.isoformat() and now.hour >= 8:
+                    try:
+                        update_track_official(race)
+                    except Exception:
+                        pass
                 # 当日は馬体重も取得（発表は発走の約70分前。11時以降に確認）
                 if race_date_str == today.isoformat() and now.hour >= 11:
                     try:
@@ -57,6 +70,7 @@ def _odds_update_worker():
                         pass
         except Exception:
             pass
+        n += 1
         time.sleep(300)  # 5分
 
 

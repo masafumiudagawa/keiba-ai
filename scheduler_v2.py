@@ -104,6 +104,13 @@ def update_weather(race: dict):
         elif precip >= 3: condition = "稍重"
         elif precip >= 1 and prob >= 60: condition = "稍重"
         else: condition = "良"
+        try:
+            with open(os.path.join(RACES_DIR, race_id, "research", "track.json"), encoding="utf-8") as f:
+                off = json.load(f)
+            if off.get("race_date") == race_date and off.get("track"):
+                condition = off["track"]   # 発表馬場を優先
+        except (OSError, ValueError):
+            pass
 
         weather = {
             "location": venue, "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
@@ -123,6 +130,42 @@ def update_weather(race: dict):
         log.info(f"  天気更新: {venue} → {weather['forecast']} 馬場:{condition}")
     except Exception as e:
         log.error(f"  天気更新エラー: {e}")
+
+
+def update_track_official(race: dict) -> str | None:
+    """当日の発表馬場（出馬表の「馬場:良」など）を取り、weather.csv の predicted_track_condition と
+    research/track.json に書く。天気予報からの推定より優先される。"""
+    import re
+    nk = race.get("netkeiba_race_id", "")
+    rid = race.get("id", "")
+    if not nk or race.get("course_type") == "nar":
+        return None
+    html = requests.get(f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}",
+                        headers={"User-Agent": "Mozilla/5.0"}, timeout=20).content.decode("utf-8", "replace")
+    d1 = re.search(r'<div class="RaceData01">(.*?)</div>', html, re.S)
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d1.group(1))) if d1 else ""
+    tr = re.search(r"馬場:(\S+)", t)
+    wt = re.search(r"天候:(\S+)", t)
+    if not tr:
+        return None
+    rdir = os.path.join(RACES_DIR, rid)
+    os.makedirs(os.path.join(rdir, "research"), exist_ok=True)
+    rec = {"track": tr.group(1), "weather": wt.group(1) if wt else "", "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
+           "race_date": race.get("date", ""), "source": f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}"}
+    with open(os.path.join(rdir, "research", "track.json"), "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=2)
+    wpath = os.path.join(rdir, "weather.csv")
+    try:
+        df = pd.read_csv(wpath, encoding="utf-8-sig") if os.path.exists(wpath) else pd.DataFrame([{"location": race.get("venue", "")}])
+        df.loc[df.index[-1], "predicted_track_condition"] = rec["track"]
+        df.loc[df.index[-1], "official_track"] = rec["track"]
+        df.loc[df.index[-1], "official_weather"] = rec["weather"]
+        df.loc[df.index[-1], "fetched_at"] = rec["fetched_at"]
+        df.to_csv(wpath, index=False, encoding="utf-8-sig")
+    except Exception as e:
+        log.error(f"  馬場書き込みエラー: {e}")
+    log.info(f"  発表馬場: {rec['track']} / 天候 {rec['weather']}")
+    return rec["track"]
 
 
 def _generate_estimated_odds(race: dict):

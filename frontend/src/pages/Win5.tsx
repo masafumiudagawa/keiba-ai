@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bar, Loading, PageHeader } from '../ui'
 
 interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[]; expert?: { expert?: string; training?: string; note?: string } | null }
-interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; pace?: string; sources?: string[]; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
+interface Leg { leg: number; race_id: string; label: string; post_time: string; track?: string; weather?: string; odds_at: string; pace?: string; sources?: string[]; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
 interface Fade { leg: number; fav: number; fav_odds: number; fav_prob: number; covered: boolean; others: number; if_win: { hit_prob: number; payout_median: number } | null; if_lose: { hit_prob: number; payout_median: number } | null }
@@ -217,6 +217,7 @@ export default function Win5() {
                   <span className="text-[10px] font-black text-gold-400 mr-2">{i + 1}レース目</span>
                   <span className="text-sm font-bold">{l.label}</span>
                   <span className="text-[10px] text-white/50 ml-2 font-mono">{l.post_time}発走</span>
+                  {l.track && <span className="text-[10px] text-white/70 ml-2">{l.weather ? `${l.weather}・` : ''}馬場 {l.track}</span>}
                 </div>
                 <div className="text-right shrink-0">
                   {l.winner ? <span className="text-xs font-black text-gold-300">1着 {l.winner}番</span>

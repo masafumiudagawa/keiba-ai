@@ -93,7 +93,7 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
         pop = {h: r + 1 for r, h in enumerate(sorted(odds, key=lambda h: odds[h]))}
         legs.append({
             "leg": i + 1, "race_id": rid, "label": (card.get("labels") or [""] * 5)[i],
-            "post_time": sh.get("post_time", ""), "cond": cond,
+            "post_time": sh.get("post_time", ""), "cond": cond, "track": sh.get("track", ""), "weather": sh.get("weather", ""),
             "pace": research.get(rid, {}).get("pace", ""), "sources": research.get(rid, {}).get("sources", []), "odds_at": od.get("at", ""), "winner": winner,
             "fav_odds": min(odds.values()) if odds else None,
             "horses": [{
