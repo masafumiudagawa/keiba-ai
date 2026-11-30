@@ -30,7 +30,7 @@ def _parse_marks(s: str) -> list[dict]:
 
 
 @router.get("/win5")
-def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market"):
+def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0):
     try:
         card = w5.fetch_card()
     except Exception as e:
@@ -107,20 +107,60 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)
-    plan = w5.optimize(probs, shares, mk, budget, objective, carry=carry, fixed=fixed, min_er=min_er)
+    # hedge=1: 2倍未満の本命がいる未確定レースは最低2頭（本命＋もう1頭の保険）
+    heavy0 = [i for i, l in enumerate(legs) if not fixed[i] and l["fav_odds"] and l["fav_odds"] < 2.0]
+    mink = [2 if (hedge and i in heavy0) else 0 for i in range(len(legs))]
+    plan = w5.optimize(probs, shares, mk, budget, objective, carry=carry, fixed=fixed, min_er=min_er, min_k=mink)
     if plan.get("available"):
         for leg, s in zip(legs, plan["sets"]):
             leg["picked"] = [int(h) for h in s]
             leg["picked_prob"] = sum(probs[leg["leg"] - 1][h] for h in s)
+    # 本命が飛ぶパターン: 2倍未満の本命がいる未確定レースごとに、今の買い目を「本命が勝つ / 飛ぶ」に分ける
+    fade = []
+    heavy = [i for i, l in enumerate(legs) if not fixed[i] and l["fav_odds"] and l["fav_odds"] < 2.0]
+    if plan.get("available") and heavy:
+        st = plan["stake"]
+        for i in heavy:
+            fv = str(min(legs[i]["horses"], key=lambda x: x["odds"])["no"])
+            s = plan["sets"]
+            win_s = [x if j != i else [fv] for j, x in enumerate(s)]
+            lose_s = [x if j != i else [h for h in x if h != fv] for j, x in enumerate(s)]
+            a = w5._evaluate(win_s, probs, shares, st, w5.DEFAULT_SALES, carry) if fv in s[i] else None
+            b = w5._evaluate(lose_s, probs, shares, st, w5.DEFAULT_SALES, carry) if lose_s[i] else None
+            fade.append({"leg": i + 1, "fav": int(fv), "fav_odds": legs[i]["fav_odds"], "fav_prob": probs[i][fv],
+                         "covered": fv in s[i], "others": len(lose_s[i]),
+                         "if_win": {"hit_prob": a["hit_prob"], "payout_median": a["payout_median"]} if a else None,
+                         "if_lose": {"hit_prob": b["hit_prob"], "payout_median": b["payout_median"]} if b else None})
+        # 比較案: 2倍未満の本命を全部消した買い方（同じ予算・同じ目的）
+        mk2 = [dict(m) for m in mk]
+        for i in heavy:
+            fv = str(fade[heavy.index(i)]["fav"])
+            if mk2[i].get(fv) != "A":
+                mk2[i][fv] = "X"
+        alt = w5.optimize(probs, shares, mk2, budget, objective, carry=carry, fixed=fixed, min_er=min_er)
+        h2 = w5.optimize(probs, shares, mk, budget, objective, carry=carry, fixed=fixed, min_er=min_er,
+                         min_k=[2 if i in heavy else 0 for i in range(len(legs))])
+        fade_hedge = {k: h2[k] for k in ("counts", "tickets", "stake", "hit_prob", "expected_return", "payout_median")} if h2.get("available") else None
+        if alt.get("available"):
+            fade_alt = {k: alt[k] for k in ("counts", "tickets", "stake", "hit_prob", "profit_prob", "expected_return", "payout_median", "payout_min")}
+            fade_alt["sets"] = [[int(h) for h in s] for s in alt["sets"]]
+        else:
+            fade_alt = None
+    else:
+        fade_alt = fade_hedge = None
     # 予算ごとの比較（同じ印・同じ目的で）
     curve = []
     for b in PRESETS:
-        r = w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed, min_er=min_er)
+        r = w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed, min_er=min_er, min_k=mink)
         if r.get("available"):
             curve.append({k: r[k] for k in ("budget", "stake", "tickets", "counts", "hit_prob", "profit_prob",
                                              "expected_return", "payout_median", "er_target")})
     return {
         "available": bool(plan.get("available")), "date": card.get("date"), "carryover": carry,
         "objective": objective, "plan": plan, "legs": legs, "curve": curve,
+        "fade": fade, "fade_alt": fade_alt, "fade_hedge": fade_hedge, "hedge": bool(hedge),
+        "result": {"remaining": card.get("remaining") or [], "votes": card.get("votes"),
+                   "payout": card.get("payout"), "hit_votes": card.get("hit_votes"),
+                   "decided": sum(1 for x in fixed if x)},
         "assumed_sales": w5.DEFAULT_SALES, "basis": basis, "w_market": wd.W_MARKET, "fetched_at": now.strftime("%Y-%m-%d %H:%M"),
     }

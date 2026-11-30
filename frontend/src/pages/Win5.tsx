@@ -5,7 +5,8 @@ interface Horse { no: number; name: string; jockey: string; weight: string; odds
 interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; pace?: string; sources?: string[]; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
-interface Res { basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
+interface Fade { leg: number; fav: number; fav_odds: number; fav_prob: number; covered: boolean; others: number; if_win: { hit_prob: number; payout_median: number } | null; if_lose: { hit_prob: number; payout_median: number } | null }
+interface Res { basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
 
 const PRESETS = [10000, 30000, 50000, 100000]
 const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
@@ -23,6 +24,7 @@ export default function Win5() {
   const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
   const [basis, setBasis] = useState<string>(() => ls.get('basis2', 'market'))
   const [marks, setMarks] = useState<Record<string, string>>(() => ls.get('marks', {}))
+  const [hedge, setHedge] = useState<boolean>(() => ls.get('hedge', false))
   const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
   const [res, setRes] = useState<Res | null>(null)
   const [err, setErr] = useState('')
@@ -34,12 +36,12 @@ export default function Win5() {
   useEffect(() => {
     let alive = true
     setErr('')
-    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
+    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
       .then(d => { if (alive) setRes(d) })
       .catch(e => { if (alive) setErr(String(e)) })
     return () => { alive = false }
-  }, [budget, objective, basis, marksParam, tick])
+  }, [budget, objective, basis, marksParam, tick, hedge])
 
   const cycle = (leg: number, no: number) => setMarks(m => {
     const k = `${leg}-${no}`
@@ -64,6 +66,9 @@ export default function Win5() {
   // 購入済みなら、確定したレースで生き残っているか
   const status = boughtToday ? legs.map((l, i) => l.winner == null ? 'wait' : boughtToday.picks[i]?.includes(Number(l.winner)) ? 'hit' : 'miss') : []
   const dead = status.includes('miss')
+  const decided = legs.filter(l => l.winner != null).length
+  const allDone = decided === legs.length && legs.length > 0
+  const rs = res.result
 
   return (
     <div className="space-y-4">
@@ -103,8 +108,29 @@ export default function Win5() {
         </div>
       </div>
 
+      {/* 結果（確定後） */}
+      {allDone && (
+        <div className="card p-4 space-y-2">
+          <div className="text-sm font-black text-slate-800">結果確定</div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {legs.map((l, i) => {
+              const w = l.horses.find(h => String(h.no) === l.winner)
+              return <span key={i} className="rounded-lg bg-slate-100 px-2 py-1"><b>{l.label.split(' ')[0]}</b> {l.winner}番{w ? `（${w.pop}人気 ${w.odds}倍）` : ''}</span>
+            })}
+          </div>
+          <div className="text-xs text-slate-700">
+            払戻金 <b className="text-base">{rs?.payout ? yen(rs.payout) : '発表待ち'}</b>
+            {rs?.hit_votes != null && <>（的中 {rs.hit_votes.toLocaleString()}票）</>}
+            {rs?.votes ? <>　発売 {rs.votes.toLocaleString()}票</> : null}
+          </div>
+          {rs?.remaining?.length ? <div className="text-[11px] text-slate-500">各レース後の残り票数：{rs.remaining.map(x => x.toLocaleString()).join(' → ')}</div> : null}
+          {boughtToday && <div className={`text-xs font-bold ${dead ? 'text-rose-700' : 'text-emerald-700'}`}>あなたの買い目：{status.filter(s => s === 'hit').length}/5レース的中{dead ? '（不的中）' : '（的中！）'}</div>}
+        </div>
+      )}
+
       {/* サマリー */}
-      <div className="card overflow-hidden">
+      {!allDone && <div className="card overflow-hidden">
+        {decided > 0 && <div className="px-4 pt-3 text-[11px] text-amber-700">{decided}レース確定済み。確定したレースは勝ち馬1頭に固定し、残り{legs.length - decided}レースで計算しています（的中率は「確定分が当たっている前提」の値）</div>}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4">
           <div className="stat"><div className="stat-label">点数・投資額</div><div className="stat-value">{pl.tickets.toLocaleString()}点</div><div className="text-[10px] text-slate-400">{yen(pl.stake)}（{pl.counts.join('×')}）</div></div>
           <div className="stat"><div className="stat-label">的中率（見立て）</div><div className="stat-value text-emerald-700">{(pl.hit_prob * 100).toFixed(1)}%</div><Bar value={pl.hit_prob} className="h-1 mt-1" color="from-emerald-400 to-emerald-600" /><div className="text-[10px] text-slate-400">約{Math.max(1, Math.round(1 / Math.max(pl.hit_prob, 1e-6)))}回に1回</div></div>
@@ -120,7 +146,7 @@ export default function Win5() {
         )}
         {pl.expected_return < 1 && objective !== 'er' && (
           <p className="px-4 pb-3 text-[11px] text-slate-600 leading-relaxed">
-            WIN5は控除が30%と大きく、キャリーオーバーがない日は期待回収が100%を超えにくい馬券です。ここでの期待回収は単勝オッズ（人気薄が買われすぎる傾向は補正済み）がそのまま正しいとした場合の値で、あなたの印（◎○×）がオッズより正確なほど上がります。
+            WIN5は控除が30%と大きく、キャリーオーバーがない日は期待回収が100%を超えにくい馬券です。ここでの期待回収は単勝オッズがそのまま正しいとした場合の値（WIN5の票が本命に集まる傾向・実際の払戻の出方は過去264回で補正済み）で、あなたの印（◎○×）がオッズより正確なほど上がります。
           </p>
         )}
         <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-3 flex flex-wrap items-center gap-2">
@@ -138,7 +164,47 @@ export default function Win5() {
             {dead ? '　残念、ここで不的中です' : status.every(s => s === 'hit') ? '　的中！' : status.some(s => s === 'hit') ? '　生き残り中' : ''}
           </div>
         )}
-      </div>
+      </div>}
+
+      {/* 本命が飛ぶパターン */}
+      {!allDone && res.fade && res.fade.length > 0 && (
+        <div className="card p-4 space-y-3">
+          <div className="text-sm font-black text-slate-800">1倍台の本命が飛ぶパターン</div>
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            過去のWIN5 264回（2023〜2026）の検証：WIN5の票は単勝より本命に集まり（1倍台の本命は単勝支持の約1.05倍）、本命の実際の勝率は単勝支持の0.97倍。
+            そのため<b>1倍台の本命は、WIN5では10倍前後の馬より1割強「割高」</b>です。ただし本命を消すと的中率は約半分になり、過去の実際の回収は本命込みとほぼ同じでした（当たる回数が少なく、数回の高配当で結果が決まるため）。
+          </p>
+          <div className="space-y-1.5">
+            {res.fade.map(f => (
+              <div key={f.leg} className="rounded-lg bg-slate-50 px-3 py-2 text-xs">
+                <b>{legs[f.leg - 1].label.split(' ')[0]}</b>：{f.fav}番 {f.fav_odds}倍（勝率 {(f.fav_prob * 100).toFixed(0)}%）
+                {f.covered ? <>
+                  <div className="mt-1 grid grid-cols-2 gap-2">
+                    <div>本命が勝つ：的中 <b>{f.if_win ? (f.if_win.hit_prob * 100).toFixed(1) : '0'}%</b>・配当 {f.if_win ? man(f.if_win.payout_median) : '-'}</div>
+                    <div className={f.if_lose ? '' : 'text-rose-600'}>本命が飛ぶ：{f.if_lose ? <>的中 <b>{(f.if_lose.hit_prob * 100).toFixed(1)}%</b>・配当 {man(f.if_lose.payout_median)}（他{f.others}頭）</> : <b>この時点で不的中（1頭だけ）</b>}</div>
+                  </div>
+                </> : <span className="ml-1 text-amber-700">今の買い目では消しています（飛ぶ方に賭けた形）</span>}
+              </div>
+            ))}
+          </div>
+          {res.fade_alt && res.fade.some(f => f.covered) && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead><tr className="text-slate-400 text-[10px]"><th className="text-left font-normal">買い方</th><th className="text-right font-normal">形</th><th className="text-right font-normal">的中率</th><th className="text-right font-normal">配当の目安</th><th className="text-right font-normal">期待回収</th><th /></tr></thead>
+                <tbody>
+                  <tr><td>今の買い目</td><td className="text-right font-mono">{pl.counts.join('×')}</td><td className="text-right font-mono text-emerald-700">{(pl.hit_prob * 100).toFixed(1)}%</td><td className="text-right">{man(pl.payout_median)}</td><td className="text-right font-mono">{(pl.expected_return * 100).toFixed(0)}%</td><td /></tr>
+                  {res.fade_hedge && !hedge && <tr><td>本命＋もう1頭（保険）</td><td className="text-right font-mono">{res.fade_hedge.counts.join('×')}</td><td className="text-right font-mono text-emerald-700">{(res.fade_hedge.hit_prob * 100).toFixed(1)}%</td><td className="text-right">{man(res.fade_hedge.payout_median)}</td><td className="text-right font-mono">{(res.fade_hedge.expected_return * 100).toFixed(0)}%</td>
+                    <td className="text-right"><button className="text-[11px] font-bold text-brand-700 hover:underline" onClick={() => { setHedge(true); ls.set('hedge', true) }}>この案にする</button></td></tr>}
+                  {hedge && <tr><td colSpan={6} className="text-[11px] text-amber-700">今は「本命＋もう1頭（保険）」で組んでいます。<button className="font-bold underline" onClick={() => { setHedge(false); ls.set('hedge', false) }}>保険をやめる</button></td></tr>}
+                  <tr><td>1倍台の本命を消す</td><td className="text-right font-mono">{res.fade_alt.counts.join('×')}</td><td className="text-right font-mono text-emerald-700">{(res.fade_alt.hit_prob * 100).toFixed(1)}%</td><td className="text-right">{man(res.fade_alt.payout_median)}</td><td className="text-right font-mono">{(res.fade_alt.expected_return * 100).toFixed(0)}%</td>
+                    <td className="text-right"><button className="text-[11px] font-bold text-brand-700 hover:underline" onClick={() => setMarks(m => { const n = { ...m }; res.fade!.forEach(f => { if (n[`${f.leg}-${f.fav}`] !== 'A') n[`${f.leg}-${f.fav}`] = 'X' }); ls.set('marks', n); return n })}>この案にする</button></td></tr>
+                </tbody>
+              </table>
+              <p className="mt-1 text-[10px] text-slate-400">「この案にする」で本命に×が付きます。馬をタップして印を外せば元に戻ります。</p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 各レース */}
       <div className="grid gap-3 lg:grid-cols-2">

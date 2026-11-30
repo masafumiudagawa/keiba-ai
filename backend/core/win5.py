@@ -1,11 +1,12 @@
 """WIN5（5レースの1着をすべて当てる）の点数配分。
 
 考え方
-  - 勝率: 単勝オッズから出す。ただし単勝は人気薄ほど買われすぎる（本命-大穴バイアス）ので、
-    JRAの単勝回収率の傾向（低オッズ約80% → 100倍超で約40%）で補正した「実際の勝ちやすさ」を使う。
+  - 勝率: 単勝オッズの支持率 (1/オッズ)^BETA を正規化。過去のWIN5対象1,340レース（2023〜2026）で
+    較正すると BETA≈1.0（WIN5対象の上級条件では本命-大穴バイアスはほぼ無い）。
     そこに、ユーザーの印（◎×1.5 / ○×1.2 / ×=買わない）を掛ける。
-  - 推定配当: WIN5の票は単勝の人気に近い割合で入ると仮定。
-    100円あたり ≒ (売上×0.7 + キャリーオーバー) ÷ 的中票数（= 売上/100 × 各勝ち馬の支持率の積）。上限6億円。
+  - WIN5の票の割合: (1/オッズ)^ALPHA を正規化。過去268回の「各レース後の残り票数」から推定すると
+    ALPHA≈1.07 で、WIN5 は単勝より本命に票が集まる（=本命が飛ぶと配当が単勝人気から見るより跳ねる）。
+  - 推定配当: 100円あたり ≒ (売上×0.7 + キャリーオーバー) ÷ 的中票数（= 売上/100 × 各勝ち馬の票の割合の積）。上限6億円。
   - 点数: 予算 ÷ 100円 以内で、各レースの頭数（上位から k 頭）の組み合わせを全部調べ、
       objective="profit": 「当たって、しかも配当が投資額以上」になる確率が最大（既定）
       objective="hit"   : 的中率が最大
@@ -29,7 +30,11 @@ MAX_PAYOUT = 6e8      # 払戻上限 6億円
 DEFAULT_SALES = 5e8   # 売上の想定（平日・1場開催は少なめ）
 MARK_MULT = {"A": 1.5, "B": 1.2, "X": 0.0}
 
-# 単勝オッズ帯ごとのおおよその回収率（JRA長期の傾向）
+BETA = 1.0    # 勝率 ∝ (1/オッズ)^BETA（scripts/win5_history_calib.py で推定）
+ALPHA = 1.07  # WIN5の票 ∝ (1/オッズ)^ALPHA（scripts/win5_history_fit.py で推定）
+PAYOUT_ADJ = 1.17  # 過去264回で 実際の払戻 / 式の推定 の中央値（的中票は独立仮定より少なめに出る）
+
+# 単勝オッズ帯ごとのおおよその回収率（JRA長期の傾向）。旧モデル。比較用に残す
 _R_TABLE = [(1.0, 0.82), (2.0, 0.80), (3.0, 0.79), (5.0, 0.78), (10.0, 0.76),
             (20.0, 0.72), (50.0, 0.64), (100.0, 0.55), (300.0, 0.40)]
 
@@ -59,7 +64,11 @@ def fetch_card() -> dict:
     """今週（当日）の WIN5 対象5レース"""
     def f():
         html = _get("https://race.netkeiba.com/top/win5.html").content.decode("utf-8", "replace")
-        ids = sorted(set(re.findall(r"race_id=(\d{12})", html)))[:5]
+        ids = []   # ページの並び＝発売順（複数場の日は race_id の並びと一致しない）
+        for x in re.findall(r"race_id=(\d{12})", html):
+            if x not in ids:
+                ids.append(x)
+        ids = ids[:5]
         text = re.sub(r"<script.*?</script>", " ", html, flags=re.S)
         text = re.sub(r"<[^>]+>", " ", text)
         text = re.sub(r"\s+", " ", text)
@@ -67,13 +76,21 @@ def fetch_card() -> dict:
         labels = re.findall(r"(\S+?\d{1,2}R) (\S+)", m.group(1)) if m else []
         co = re.search(r"キャリーオーバー ([\d,]+)円", text)
         date = re.search(r"WIN5対象レース \| (\d{4})年(\d{1,2})月(\d{1,2})日", text)
+        rem = re.search(r"残り票数 ((?:[\d,]+票 ?){1,5})", text)
+        votes = re.search(r"発売票数 ([\d,]+)票", text)
+        pay = re.search(r"払戻金 (?:(\d+)億)?(?:(\d+)万)?(\d*)円", text)
+        hv = re.search(r"的中票数 ([\d,]+)票", text)
         return {
+            "remaining": [int(x.replace(",", "")) for x in re.findall(r"([\d,]+)票", rem.group(1))] if rem else [],
+            "votes": int(votes.group(1).replace(",", "")) if votes else None,
+            "payout": (int(pay.group(1) or 0) * 10**8 + int(pay.group(2) or 0) * 10**4 + int(pay.group(3) or 0)) if pay else None,
+            "hit_votes": int(hv.group(1).replace(",", "")) if hv else None,
             "race_ids": ids,
             "labels": [f"{a} {b}" for a, b in labels][:5],
             "carryover": int(co.group(1).replace(",", "")) if co else 0,
             "date": f"{date.group(1)}-{int(date.group(2)):02d}-{int(date.group(3)):02d}" if date else "",
         }
-    return _cached("card", 1800, f)
+    return _cached("card", 300, f)
 
 
 def fetch_shutuba(rid: str) -> dict:
@@ -142,10 +159,10 @@ def _ret_rate(o: float) -> float:
 
 def race_probs(odds: dict, marks: dict | None = None) -> tuple[dict, dict]:
     """(勝率, WIN5の票の割合)。どちらも馬番 → 値"""
-    q = {h: 1.0 / o for h, o in odds.items()}
+    q = {h: o ** -ALPHA for h, o in odds.items()}
     qs = sum(q.values()) or 1.0
     share = {h: v / qs for h, v in q.items()}
-    p = {h: _ret_rate(o) / o for h, o in odds.items()}
+    p = {h: o ** -BETA for h, o in odds.items()}
     for h, m in (marks or {}).items():
         if h in p and m in MARK_MULT and m != "X":
             p[h] *= MARK_MULT[m]
@@ -172,7 +189,7 @@ def _evaluate(sets: list[list[str]], probs: list[dict], shares: list[dict], stak
         ls = np.add.outer(ls, np.log([max(v.get(h, 1e-6), 1e-6) for h in s])).ravel()
     prob = np.exp(lp)
     votes = sales / 100.0 * np.exp(ls)                    # 的中票数
-    payout = np.minimum((sales * TAKE + carry) / np.maximum(votes, 1e-9), MAX_PAYOUT)
+    payout = np.minimum(PAYOUT_ADJ * (sales * TAKE + carry) / np.maximum(votes, 1e-9), MAX_PAYOUT)
     hit = float(prob.sum())
     profit = float(prob[payout >= stake].sum())
     er = float((prob * payout).sum() / stake) if stake else 0.0
@@ -188,7 +205,8 @@ def _evaluate(sets: list[list[str]], probs: list[dict], shares: list[dict], stak
 
 def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: int,
              objective: str = "profit", sales: float = DEFAULT_SALES, carry: float = 0.0,
-             fixed: list[str | None] | None = None, min_er: float = 1.0) -> dict:
+             fixed: list[str | None] | None = None, min_er: float = 1.0,
+             min_k: list[int] | None = None) -> dict:
     """objective: profit / hit / er（期待回収 min_er 以上の中で的中率最大）"""
     n_max = max(int(budget // 100), 1)
     orders, mins = [], []
@@ -200,11 +218,11 @@ def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: i
         v = shares[i]
         o, m = _candidates(p, mk)
         orders.append(o)
-        mins.append(min(m, len(o)) if o else 1)
+        mins.append(min(max(m, (min_k or [0] * 5)[i]), len(o)) if o else 1)
     cum = [np.cumsum([p[h] for h in o]) for o, p in zip(orders, probs)]
     # 期待回収 = (払戻率 + キャリー/売上) × Π（各レースで選んだ馬の 勝率/票の割合 の平均）
     rat = [np.cumsum([p[h] / max(v.get(h, 1e-6), 1e-6) for h in o]) for o, p, v in zip(orders, probs, shares)]
-    base_er = TAKE + carry / sales
+    base_er = PAYOUT_ADJ * (TAKE + carry / sales)
     ranges = [range(mn, min(len(o), 18) + 1) for o, mn in zip(orders, mins)]
 
     # まず的中率（積）だけで候補を絞る: 点数が予算の 1/4〜1 に収まる組み合わせ
