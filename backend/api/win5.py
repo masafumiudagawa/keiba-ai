@@ -26,7 +26,7 @@ def _parse_marks(s: str) -> list[dict]:
 
 
 @router.get("/win5")
-def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit"):
+def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0):
     try:
         card = w5.fetch_card()
     except Exception as e:
@@ -66,11 +66,11 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit"):
                 "no": int(h), "name": sh["horses"].get(h, {}).get("name", ""),
                 "jockey": sh["horses"].get(h, {}).get("jockey", ""),
                 "weight": sh["horses"].get(h, {}).get("weight", ""),
-                "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "mark": mk[i].get(h, ""),
+                "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)
-    plan = w5.optimize(probs, shares, mk, budget, objective, carry=carry, fixed=fixed)
+    plan = w5.optimize(probs, shares, mk, budget, objective, carry=carry, fixed=fixed, min_er=min_er)
     if plan.get("available"):
         for leg, s in zip(legs, plan["sets"]):
             leg["picked"] = [int(h) for h in s]
@@ -78,10 +78,10 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit"):
     # 予算ごとの比較（同じ印・同じ目的で）
     curve = []
     for b in PRESETS:
-        r = w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed)
+        r = w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed, min_er=min_er)
         if r.get("available"):
             curve.append({k: r[k] for k in ("budget", "stake", "tickets", "counts", "hit_prob", "profit_prob",
-                                             "expected_return", "payout_median")})
+                                             "expected_return", "payout_median", "er_target")})
     return {
         "available": bool(plan.get("available")), "date": card.get("date"), "carryover": carry,
         "objective": objective, "plan": plan, "legs": legs, "curve": curve,

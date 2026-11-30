@@ -154,10 +154,11 @@ def race_probs(odds: dict, marks: dict | None = None) -> tuple[dict, dict]:
 
 
 # ---------------------------------------------------------------- 最適化
-def _candidates(p: dict, marks: dict) -> tuple[list[str], int]:
-    """選ぶ順（◎は必ず先頭、×は除外）と、最低頭数（◎の数）"""
-    forced = sorted([h for h in p if marks.get(h) == "A"], key=lambda h: -p[h])
-    rest = sorted([h for h in p if h not in forced and marks.get(h) != "X"], key=lambda h: -p[h])
+def _candidates(p: dict, marks: dict, key=None) -> tuple[list[str], int]:
+    """選ぶ順（◎は必ず先頭、×は除外）と、最低頭数（◎の数）。key 省略時は勝率順"""
+    key = key or (lambda h: -p[h])
+    forced = sorted([h for h in p if marks.get(h) == "A"], key=key)
+    rest = sorted([h for h in p if h not in forced and marks.get(h) != "X"], key=key)
     return forced + rest, max(len(forced), 1)
 
 
@@ -187,7 +188,8 @@ def _evaluate(sets: list[list[str]], probs: list[dict], shares: list[dict], stak
 
 def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: int,
              objective: str = "profit", sales: float = DEFAULT_SALES, carry: float = 0.0,
-             fixed: list[str | None] | None = None) -> dict:
+             fixed: list[str | None] | None = None, min_er: float = 1.0) -> dict:
+    """objective: profit / hit / er（期待回収 min_er 以上の中で的中率最大）"""
     n_max = max(int(budget // 100), 1)
     orders, mins = [], []
     for i, (p, mk) in enumerate(zip(probs, marks)):
@@ -195,34 +197,49 @@ def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: i
             orders.append([fixed[i]])
             mins.append(1)
             continue
-        o, m = _candidates(p, mk)
+        v = shares[i]
+        key = (lambda h, p=p, v=v: (-p[h] / max(v.get(h, 1e-6), 1e-6), -p[h])) if objective == "er" else None
+        o, m = _candidates(p, mk, key)
         orders.append(o)
         mins.append(min(m, len(o)) if o else 1)
     cum = [np.cumsum([p[h] for h in o]) for o, p in zip(orders, probs)]
+    # 期待回収 = (払戻率 + キャリー/売上) × Π（各レースで選んだ馬の 勝率/票の割合 の平均）
+    rat = [np.cumsum([p[h] / max(v.get(h, 1e-6), 1e-6) for h in o]) for o, p, v in zip(orders, probs, shares)]
+    base_er = TAKE + carry / sales
     ranges = [range(mn, min(len(o), 18) + 1) for o, mn in zip(orders, mins)]
 
     # まず的中率（積）だけで候補を絞る: 点数が予算の 1/4〜1 に収まる組み合わせ
     cands = []
     rest_min = [math.prod(r.start for r in ranges[i:]) for i in range(len(ranges))] + [1]
 
-    def dfs(i: int, t: int, h: float, ks: tuple):
+    def dfs(i: int, t: int, h: float, e: float, ks: tuple):
         if i == len(ranges):
-            cands.append((h, t, ks))
+            cands.append((h, t, ks, e))
             return
         for k in ranges[i]:
             if t * k * rest_min[i + 1] > n_max:
                 break
-            dfs(i + 1, t * k, h * float(cum[i][k - 1]), ks + (k,))
-    dfs(0, 1, 1.0, ())
+            dfs(i + 1, t * k, h * float(cum[i][k - 1]), e * float(rat[i][k - 1]) / k, ks + (k,))
+    dfs(0, 1, 1.0, base_er, ())
     if not cands:
         return {"available": False}
     cands.sort(key=lambda x: (-x[0], x[1]))
-    if objective == "hit":
+    er_info = None
+    if objective == "er":
+        ok = [c for c in cands if c[3] >= min_er]
+        if ok:
+            best = ok[0][2]
+            er_info = {"target": min_er, "feasible": True}
+        else:
+            top = max(cands, key=lambda c: (c[3], c[0]))
+            best = top[2]
+            er_info = {"target": min_er, "feasible": False, "max_er": top[3]}
+    elif objective == "hit":
         best = cands[0][2]
     else:
         pool = [c for c in cands if c[1] * 4 >= n_max][:400] or cands[:400]
         bestv, best = -1.0, pool[0][2]
-        for h, t, ks in pool:
+        for h, t, ks, _e in pool:
             sets = [o[:k] for o, k in zip(orders, ks)]
             ev = _evaluate(sets, probs, shares, t * 100, sales, carry)
             if ev["profit_prob"] > bestv + 1e-12:
@@ -231,5 +248,5 @@ def optimize(probs: list[dict], shares: list[dict], marks: list[dict], budget: i
     tickets = math.prod(best)
     res = _evaluate(sets, probs, shares, tickets * 100, sales, carry)
     res.update({"available": True, "counts": list(best), "sets": sets, "tickets": tickets,
-                "stake": tickets * 100, "budget": budget})
+                "stake": tickets * 100, "budget": budget, "er_target": er_info})
     return res

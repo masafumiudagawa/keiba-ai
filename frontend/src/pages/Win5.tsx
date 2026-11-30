@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Bar, Loading, PageHeader } from '../ui'
 
-interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; mark: string }
+interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string }
 interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
-interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number }
-interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number }
+interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
+interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
 interface Res { available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
 
 const PRESETS = [10000, 30000, 50000, 100000]
@@ -33,7 +33,7 @@ export default function Win5() {
   useEffect(() => {
     let alive = true
     setErr('')
-    fetch(`/api/win5?budget=${budget}&objective=${objective}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
+    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
       .then(d => { if (alive) setRes(d) })
       .catch(e => { if (alive) setErr(String(e)) })
@@ -85,11 +85,11 @@ export default function Win5() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
           <div className="seg">
-            {[['profit', '黒字で当たる確率を最大'], ['hit', '的中率を最大']].map(([v, l]) => (
+            {[['profit', '黒字で当たる確率を最大'], ['hit', '的中率を最大'], ['er', '期待回収100%以上']].map(([v, l]) => (
               <button key={v} onClick={() => { setObjective(v); ls.set('objective', v) }} className={`seg-item ${objective === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
-          <span className="text-[10px] text-slate-400">黒字＝当たっても配当が投資額を下回る組み合わせ（人気馬ばかり）を数えない</span>
+          <span className="text-[10px] text-slate-400">{objective === 'er' ? '期待回収が100%を超える組み合わせの中で、的中率が一番高いものを選ぶ（勝率÷票の割合＝妙味の高い馬から入れる）' : '黒字＝当たっても配当が投資額を下回る組み合わせ（人気馬ばかり）を数えない'}</span>
         </div>
       </div>
 
@@ -101,7 +101,14 @@ export default function Win5() {
           <div className="stat"><div className="stat-label">当たったときの配当（目安）</div><div className="stat-value">{man(pl.payout_median)}</div><div className="text-[10px] text-slate-400">最低 {man(pl.payout_min)}〜</div></div>
           <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${pl.expected_return >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{(pl.expected_return * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">黒字で当たる確率 {(pl.profit_prob * 100).toFixed(1)}%</div></div>
         </div>
-        {pl.expected_return < 1 && (
+        {objective === 'er' && pl.er_target && (
+          <div className={`mx-4 mb-3 rounded-lg px-3 py-2 text-[11px] leading-relaxed ${pl.er_target.feasible ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}>
+            {pl.er_target.feasible
+              ? <>期待回収 <b>{(pl.expected_return * 100).toFixed(0)}%</b> を満たす中で的中率が最大の組み合わせです。100%を超えている理由は、あなたの<b>◎○の印</b>（オッズより勝ちやすいという見立て）です。印が外れていれば期待回収は下がります。</>
+              : <><b>見送り推奨。</b>今の印では、どう組んでも期待回収は最大 {((pl.er_target.max_er ?? 0) * 100).toFixed(0)}% で、100%に届きません（WIN5は控除30%）。オッズより勝ちやすいと思う馬に<b>◎</b>を付けると、その見立てで100%を超える組み合わせを探します。</>}
+          </div>
+        )}
+        {pl.expected_return < 1 && objective !== 'er' && (
           <p className="px-4 pb-3 text-[11px] text-slate-600 leading-relaxed">
             WIN5は控除が30%と大きく、キャリーオーバーがない日は期待回収が100%を超えにくい馬券です。ここでの期待回収は単勝オッズ（人気薄が買われすぎる傾向は補正済み）がそのまま正しいとした場合の値で、あなたの印（◎○×）がオッズより正確なほど上がります。
           </p>
@@ -152,6 +159,7 @@ export default function Win5() {
                       <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
                       <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
                       <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}</span>
+                      <span className={`w-9 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
                       <span className="w-12 text-right font-mono text-slate-600">{h.odds.toFixed(1)}<span className="text-[9px] text-slate-400 ml-0.5">{h.pop}人</span></span>
                       <span className="w-20 flex items-center gap-1"><Bar value={h.prob / Math.max(l.horses[0]?.prob || 1, 1e-6)} className="h-1" /><span className="font-mono text-[10px] text-slate-500 w-8 text-right">{(h.prob * 100).toFixed(0)}%</span></span>
                     </button>
@@ -163,14 +171,14 @@ export default function Win5() {
         })}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed px-1">
-        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
       </p>
 
       {/* 予算ごとの比較 */}
       <div className="card overflow-hidden">
         <div className="px-4 py-2.5 text-[11px] font-black text-slate-700 border-b border-slate-100">予算ごとの比較（今の印・選び方で）</div>
         <table className="w-full text-xs">
-          <thead className="text-[10px] text-slate-400"><tr><th className="text-left px-4 py-1.5">予算</th><th className="text-right">点数</th><th className="text-right">頭数</th><th className="text-right">的中率</th><th className="text-right pr-4">配当の目安</th></tr></thead>
+          <thead className="text-[10px] text-slate-400"><tr><th className="text-left px-4 py-1.5">予算</th><th className="text-right">点数</th><th className="text-right">頭数</th><th className="text-right">的中率</th><th className="text-right">期待回収</th><th className="text-right pr-4">配当の目安</th></tr></thead>
           <tbody className="divide-y divide-slate-100">
             {res.curve.map(c => (
               <tr key={c.budget} onClick={() => applyBudget(c.budget)} className={`cursor-pointer hover:bg-slate-50 ${c.budget === budget ? 'bg-brand-50 font-bold' : ''}`}>
@@ -178,6 +186,7 @@ export default function Win5() {
                 <td className="text-right font-mono">{c.tickets}点</td>
                 <td className="text-right font-mono">{c.counts.join('-')}</td>
                 <td className="text-right font-mono text-emerald-700">{(c.hit_prob * 100).toFixed(1)}%</td>
+                <td className={`text-right font-mono ${c.expected_return >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{c.er_target && !c.er_target.feasible ? '見送り' : `${(c.expected_return * 100).toFixed(0)}%`}</td>
                 <td className="text-right font-mono pr-4">{man(c.payout_median)}</td>
               </tr>
             ))}
