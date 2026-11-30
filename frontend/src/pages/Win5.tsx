@@ -21,7 +21,7 @@ export default function Win5() {
   const [budget, setBudget] = useState<number>(() => ls.get('budget', 30000))
   const [input, setInput] = useState(String(budget))
   const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
-  const [basis, setBasis] = useState<string>(() => ls.get('basis', 'blend'))
+  const [basis, setBasis] = useState<string>(() => ls.get('basis2', 'market'))
   const [marks, setMarks] = useState<Record<string, string>>(() => ls.get('marks', {}))
   const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
   const [res, setRes] = useState<Res | null>(null)
@@ -86,11 +86,11 @@ export default function Win5() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">勝率の土台</span>
           <div className="seg">
-            {[['blend', 'データ＋オッズ'], ['market', 'オッズのみ']].map(([v, l]) => (
-              <button key={v} onClick={() => { setBasis(v); ls.set('basis', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
+            {[['market', 'オッズのみ（推奨）'], ['blend', 'データ＋オッズ']].map(([v, l]) => (
+              <button key={v} onClick={() => { setBasis(v); ls.set('basis2', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
-          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（勝ち馬とのタイム差・距離/馬場の近さ・クラス）、騎手、休み明け、馬体重から出した勝率。オッズ6:データ4で合成</span>
+          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（タイム差・距離/馬場・クラス）・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">直近269レースの検証では、データを混ぜると勝ち馬の予測精度が下がり（1番手の的中 35.7%→33.1%）、データが高い馬の単勝も回収率76〜94%で優位なし</b>。そのため既定はオッズのみ。データは参考表示です</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>

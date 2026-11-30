@@ -28,7 +28,7 @@ def _parse_marks(s: str) -> list[dict]:
 
 
 @router.get("/win5")
-def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "blend"):
+def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market"):
     try:
         card = w5.fetch_card()
     except Exception as e:
