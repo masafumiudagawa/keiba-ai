@@ -1,0 +1,545 @@
+{
+ "date": "2026-11-30",
+ "note": "デイリースポーツ本紙印・SP指数、netkeibaの調教短評・厩舎コメント、競馬ラボの展開図。勝率の計算には入れず参考表示",
+ "races": [
+  {
+   "race_id": "202605050907",
+   "horses": [
+    {
+     "no": 4,
+     "name": "ヘインズポイント",
+     "expert": "デイリー本紙◎(自信度B)",
+     "training": "B 力強い",
+     "note": "去勢後2走で良化。前走は強い勝ち馬を2番手から追って失速も展開を考えれば上々。SP指数1位(451)。552kg(-4)"
+    },
+    {
+     "no": 3,
+     "name": "シンギュラリティ",
+     "expert": "デイリー○",
+     "training": "B 出来は良",
+     "note": "前走の末脚が鋭い。後方待機型。516kg(+10)"
+    },
+    {
+     "no": 8,
+     "name": "コパノエイダン",
+     "expert": "デイリー▲",
+     "training": "B 動き上々",
+     "note": "このコース巧者（競馬ラボ）。500kg(+18)"
+    },
+    {
+     "no": 5,
+     "name": "ピースサイン",
+     "expert": "デイリー△",
+     "training": "B 状態良好",
+     "note": "442kg(-2)"
+    },
+    {
+     "no": 9,
+     "name": "コッレヴェッキオ",
+     "expert": "デイリー△",
+     "training": "C まずまず",
+     "note": "SP指数3位。474kg(+4)"
+    },
+    {
+     "no": 11,
+     "name": "スターエンブレム",
+     "expert": "デイリー△",
+     "training": "B 動き上々",
+     "note": "SP指数2位。逃げ候補。478kg(+6)"
+    },
+    {
+     "no": 14,
+     "name": "ステラデルークス",
+     "expert": "",
+     "training": "B 状態良好",
+     "note": "506kg(±0)"
+    },
+    {
+     "no": 6,
+     "name": "ロスパレドネス",
+     "expert": "",
+     "training": "B 仕上良好",
+     "note": "504kg(+6)"
+    },
+    {
+     "no": 10,
+     "name": "サンデーパーティー",
+     "expert": "",
+     "training": "C 遅れ上々",
+     "note": "474kg(+24)の大幅増"
+    },
+    {
+     "no": 12,
+     "name": "ヴァイオパイシーズ",
+     "expert": "",
+     "training": "D いま一息",
+     "note": ""
+    },
+    {
+     "no": 15,
+     "name": "サトノフェンサー",
+     "expert": "",
+     "training": "B 力強い",
+     "note": "552kg(+12)"
+    },
+    {
+     "no": 1,
+     "name": "コスモシェルベット",
+     "expert": "",
+     "training": "C 目立たず",
+     "note": ""
+    },
+    {
+     "no": 7,
+     "name": "ファイアリービート",
+     "expert": "",
+     "training": "C まずまず",
+     "note": ""
+    }
+   ],
+   "pace": "明確な逃げ馬なし。先行：11・10・8・5・4・2・1、後方：3。このコースは先行有利（競馬ラボ）。デイリーの買い目：4-3、4-8、4→5,9,11",
+   "sources": [
+    "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202605050907",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202605050907",
+    "https://keibalab.jp/db/race/202611300507/"
+   ]
+  },
+  {
+   "race_id": "202605050908",
+   "horses": [
+    {
+     "no": 9,
+     "name": "パータリプトラ",
+     "expert": "デイリー本紙◎(自信度C)",
+     "training": "B 気配上昇",
+     "note": "近2走はハイペースを先行して粘り、着順以上の内容。今回は強力な逃げ馬不在でマイペースなら粘り強化"
+    },
+    {
+     "no": 16,
+     "name": "モノポリオ",
+     "expert": "デイリー○",
+     "training": "B 気配上々",
+     "note": "ダート初戦の前走2着。距離短縮プラス、ルメール。先行"
+    },
+    {
+     "no": 2,
+     "name": "タイセイモノリス",
+     "expert": "デイリー▲",
+     "training": "B 動き上々",
+     "note": "岩田望（このコース得意な騎手）"
+    },
+    {
+     "no": 6,
+     "name": "ペロ",
+     "expert": "デイリー△",
+     "training": "B 状態良好",
+     "note": "このコース巧者（競馬ラボ）"
+    },
+    {
+     "no": 11,
+     "name": "レイズレガシー",
+     "expert": "デイリー△",
+     "training": "B 好気配",
+     "note": "SP指数1位(460)。このコース巧者"
+    },
+    {
+     "no": 14,
+     "name": "スーパーガール",
+     "expert": "デイリー△",
+     "training": "B 元気一杯",
+     "note": "斤量52kg"
+    },
+    {
+     "no": 4,
+     "name": "コーシューパンジャ",
+     "expert": "",
+     "training": "C 多少良化",
+     "note": "SP指数2位"
+    },
+    {
+     "no": 15,
+     "name": "リドルトリガー",
+     "expert": "",
+     "training": "C 余力有り",
+     "note": "SP指数3位。逃げ候補"
+    },
+    {
+     "no": 13,
+     "name": "フルミネブル",
+     "expert": "",
+     "training": "C 乗込入念",
+     "note": "このコース巧者"
+    },
+    {
+     "no": 1,
+     "name": "ノボリフジ",
+     "expert": "",
+     "training": "B 元気一杯",
+     "note": ""
+    },
+    {
+     "no": 8,
+     "name": "コンヴァージョン",
+     "expert": "",
+     "training": "B 好気配",
+     "note": ""
+    },
+    {
+     "no": 12,
+     "name": "キイチムーブメント",
+     "expert": "",
+     "training": "B 動き上々",
+     "note": ""
+    },
+    {
+     "no": 3,
+     "name": "ゲームカレンダー",
+     "expert": "",
+     "training": "C 余力有り",
+     "note": ""
+    },
+    {
+     "no": 5,
+     "name": "ハウリングウィンド",
+     "expert": "",
+     "training": "C 目立たず",
+     "note": ""
+    },
+    {
+     "no": 10,
+     "name": "アームズレジェンド",
+     "expert": "",
+     "training": "C 仕上がる",
+     "note": ""
+    }
+   ],
+   "pace": "逃げ：15、先行：16・14・13・11・10・9・5。デイリーは強力な逃げ馬不在でスロー、9向きとみる。このコースは先行有利。デイリーの買い目：9-16、9-2、9→6,11,14",
+   "sources": [
+    "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202605050908",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202605050908",
+    "https://keibalab.jp/db/race/202611300508/"
+   ]
+  },
+  {
+   "race_id": "202605050909",
+   "horses": [
+    {
+     "no": 2,
+     "name": "ベルウッドディープ",
+     "expert": "デイリー本紙◎(自信度B)",
+     "training": "B キビキビ",
+     "note": "同じ舞台の新馬戦を楽勝。サウジアラビアRCは直線で詰まりながら0.4秒差。厩舎『能力は上位、状態は変わらない』。SP指数2位"
+    },
+    {
+     "no": 13,
+     "name": "ヴァンクライ",
+     "expert": "デイリー○",
+     "training": "B 動き軽快",
+     "note": "新馬戦は楽勝。前走は折り合いを欠いた。武豊。先行"
+    },
+    {
+     "no": 8,
+     "name": "ブレイクソロ",
+     "expert": "デイリー▲",
+     "training": "B 更に上昇",
+     "note": "叩き2戦目の上積み。このコース巧者"
+    },
+    {
+     "no": 3,
+     "name": "イッソス",
+     "expert": "デイリー△",
+     "training": "B 素軽い",
+     "note": "厩舎『調教より実戦タイプ、昇級がどうか』。C.デムーロ"
+    },
+    {
+     "no": 5,
+     "name": "イデアブチャラティ",
+     "expert": "デイリー△",
+     "training": "B 好調持続",
+     "note": "このコース巧者"
+    },
+    {
+     "no": 9,
+     "name": "エクラドリオン",
+     "expert": "デイリー△",
+     "training": "B キビキビ",
+     "note": "ルメール"
+    },
+    {
+     "no": 12,
+     "name": "トルタパスカリーナ",
+     "expert": "",
+     "training": "B 動き軽快",
+     "note": "SP指数1位。モレイラ。逃げ候補"
+    },
+    {
+     "no": 1,
+     "name": "メモリーブック",
+     "expert": "",
+     "training": "B 出来は良",
+     "note": "厩舎『東京マイルの経験を積ませる意味』。SP指数3位"
+    },
+    {
+     "no": 7,
+     "name": "モーモーゼロ",
+     "expert": "",
+     "training": "D いま一息",
+     "note": ""
+    },
+    {
+     "no": 4,
+     "name": "ハンサム",
+     "expert": "",
+     "training": "B 好気配",
+     "note": ""
+    },
+    {
+     "no": 6,
+     "name": "アメリカンソウル",
+     "expert": "",
+     "training": "B 気配上々",
+     "note": ""
+    },
+    {
+     "no": 10,
+     "name": "ステラトップガン",
+     "expert": "",
+     "training": "B 仕上良好",
+     "note": ""
+    },
+    {
+     "no": 11,
+     "name": "アイムオンアロール",
+     "expert": "",
+     "training": "B 仕上良好",
+     "note": ""
+    }
+   ],
+   "pace": "逃げ：12、先行：13・11・9・6・4・3。スローの瞬発力勝負になりやすい。デイリーの買い目：2-13、2-8、2→3,5,9",
+   "sources": [
+    "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202605050909",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202605050909",
+    "https://race.netkeiba.com/race/comment.html?race_id=202605050909",
+    "https://keibalab.jp/db/race/202611300509/"
+   ]
+  },
+  {
+   "race_id": "202605050910",
+   "horses": [
+    {
+     "no": 14,
+     "name": "ハクシンブライアン",
+     "expert": "デイリー本紙◎(自信度B)",
+     "training": "B 益々快調",
+     "note": "前走は前残りの展開を上がり最速級で差し切り。『昇級しても通用、状態は前走以上』"
+    },
+    {
+     "no": 2,
+     "name": "サマーマッドネス",
+     "expert": "デイリー○",
+     "training": "B 好調持続",
+     "note": "昇級初戦の前走は小差2着。厩舎『通用する力は見せた』。SP指数470(4位)"
+    },
+    {
+     "no": 7,
+     "name": "テイエムキハク",
+     "expert": "デイリー▲",
+     "training": "B 動き上々",
+     "note": "骨折明け7か月ぶり。『乗り込み十分で仕上がり良好』"
+    },
+    {
+     "no": 3,
+     "name": "テイクオンミー",
+     "expert": "デイリー△",
+     "training": "B 動き上々",
+     "note": "厩舎『片ブリンカーの効果は十分、上積みあり』"
+    },
+    {
+     "no": 5,
+     "name": "パイシャオピン",
+     "expert": "デイリー△",
+     "training": "B 出来安定",
+     "note": "SP指数472(2位タイ)"
+    },
+    {
+     "no": 12,
+     "name": "ロケットパンチ",
+     "expert": "デイリー△",
+     "training": "B 上積十分",
+     "note": ""
+    },
+    {
+     "no": 1,
+     "name": "ショウナンパトス",
+     "expert": "",
+     "training": "B 仕上良好",
+     "note": "厩舎『ここが目標、前めで流れに乗れれば』"
+    },
+    {
+     "no": 9,
+     "name": "ブルックリンダンス",
+     "expert": "",
+     "training": "B 仕上良好",
+     "note": "SP指数478(1位)"
+    },
+    {
+     "no": 6,
+     "name": "セントラルヴァレー",
+     "expert": "",
+     "training": "B 状態良好",
+     "note": "SP指数472(2位タイ)"
+    },
+    {
+     "no": 13,
+     "name": "ハッコウイチウ",
+     "expert": "",
+     "training": "C 多少良化",
+     "note": "SP指数466"
+    },
+    {
+     "no": 4,
+     "name": "フィーチャリング",
+     "expert": "",
+     "training": "C 変わらず",
+     "note": ""
+    },
+    {
+     "no": 10,
+     "name": "ファンタイムギフト",
+     "expert": "",
+     "training": "B 追毎良化",
+     "note": ""
+    },
+    {
+     "no": 11,
+     "name": "ニシノジェダイ",
+     "expert": "",
+     "training": "B 動き軽快",
+     "note": "SP指数457"
+    },
+    {
+     "no": 8,
+     "name": "エルフェニックス",
+     "expert": "",
+     "training": "B 状態良好",
+     "note": ""
+    },
+    {
+     "no": 15,
+     "name": "タケルハーロック",
+     "expert": "",
+     "training": "B 出来安定",
+     "note": ""
+    }
+   ],
+   "pace": "明確な展開予想なし。ショウナンパトスは前めで運ぶ意向（厩舎コメント）",
+   "sources": [
+    "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202605050910",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202605050910",
+    "https://race.netkeiba.com/race/comment.html?race_id=202605050910"
+   ]
+  },
+  {
+   "race_id": "202605050911",
+   "horses": [
+    {
+     "no": 3,
+     "name": "オンザムービー",
+     "expert": "デイリー本紙◎",
+     "training": "B 出来安定",
+     "note": "1勝クラスを大差勝ち、時計は同開催エルムSと0.1秒差。昇級初戦2着も濃い内容。SP指数520(3位)"
+    },
+    {
+     "no": 1,
+     "name": "ヴァンドーム",
+     "expert": "デイリー○",
+     "training": "B 力強い",
+     "note": "9戦連続掲示板。『先行馬がそろい末脚がハマる可能性大』。厩舎『前走は距離が長かった』。SP指数540(1位)"
+    },
+    {
+     "no": 4,
+     "name": "ザーフィル",
+     "expert": "デイリー▲",
+     "training": "B 出来安定",
+     "note": "ダートで安定"
+    },
+    {
+     "no": 2,
+     "name": "エブリーポッシブル",
+     "expert": "デイリー△",
+     "training": "B 好気配",
+     "note": "厩舎『反応は鈍いが素質は通用』。SP指数495"
+    },
+    {
+     "no": 5,
+     "name": "ジュワネング",
+     "expert": "デイリー△",
+     "training": "B キビキビ",
+     "note": ""
+    },
+    {
+     "no": 7,
+     "name": "ジェイエルマスター",
+     "expert": "デイリー△",
+     "training": "B 出来安定",
+     "note": "SP指数494"
+    },
+    {
+     "no": 14,
+     "name": "リバートゥルー",
+     "expert": "",
+     "training": "B 好調子",
+     "note": "SP指数528(2位)"
+    },
+    {
+     "no": 13,
+     "name": "エイブラムス",
+     "expert": "",
+     "training": "B 気配上々",
+     "note": "SP指数496"
+    },
+    {
+     "no": 6,
+     "name": "シャパリュ",
+     "expert": "",
+     "training": "C やや良化",
+     "note": ""
+    },
+    {
+     "no": 8,
+     "name": "ヘリオトロープ",
+     "expert": "",
+     "training": "B 伸び上々",
+     "note": ""
+    },
+    {
+     "no": 12,
+     "name": "スマートスピア",
+     "expert": "",
+     "training": "B 動き上々",
+     "note": ""
+    },
+    {
+     "no": 15,
+     "name": "タイセイレスポンス",
+     "expert": "",
+     "training": "B 末脚良し",
+     "note": ""
+    },
+    {
+     "no": 16,
+     "name": "ジューンエオス",
+     "expert": "",
+     "training": "B 迫力十分",
+     "note": ""
+    }
+   ],
+   "pace": "デイリーは『先行馬がそろった』とみて、流れて差し馬（ヴァンドーム）向きの展開予想",
+   "sources": [
+    "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202605050911",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202605050911",
+    "https://race.netkeiba.com/race/comment.html?race_id=202605050911"
+   ]
+  }
+ ]
+}
