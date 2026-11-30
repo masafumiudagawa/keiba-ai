@@ -6,7 +6,9 @@ interface Scenario { order: number[]; prob: number; return: number; profit: numb
 interface Plan {
   available: boolean; budget: number; total: number; lines: Line[]; hit_prob: number; expected_return: number
   anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
-  odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[]; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
+  odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[];
+  solidity?: { score: number; label: string; reasons: { points: number; text: string }[]; recommended_mode: string; recommended_ana: number }
+  mode?: string; mode_requested?: string; ana_cap?: number; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
 }
 
 const PRESETS = [10000, 30000, 50000, 100000]
@@ -38,6 +40,10 @@ export default function BetPlan({ raceId }: { raceId: string }) {
     try { localStorage.setItem(`betplan-paddock-${raceId}`, JSON.stringify(next)) } catch { /* noop */ }
     return next
   })
+  const load = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(`betplan-${k}-${raceId}`); return v ? JSON.parse(v) : d } catch { return d } }
+  const save = (k: string, v: unknown) => { try { localStorage.setItem(`betplan-${k}-${raceId}`, JSON.stringify(v)) } catch { /* noop */ } }
+  const [mode, setMode] = useState<string>(() => load('mode', 'auto'))
+  const [ana, setAna] = useState<number | null>(() => load('ana', null))
   const paddockParam = Object.entries(paddock).map(([k, v]) => `${k}:${v}`).join(',')
   useEffect(() => { if (plan?.all_types?.length) setAllTypes(plan.all_types) }, [plan])
   const toggleType = (t: string) => setExcluded(ex => {
@@ -55,10 +61,10 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   useEffect(() => {
     const t = setTimeout(() => {
       setLoading(true)
-      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}&paddock=${encodeURIComponent(paddockParam)}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}&paddock=${encodeURIComponent(paddockParam)}&mode=${mode}${ana !== null ? `&ana=${ana}` : ''}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
     }, tick ? 0 : 200)
     return () => clearTimeout(t)
-  }, [raceId, budget, tick, excluded, paddockParam])
+  }, [raceId, budget, tick, excluded, paddockParam, mode, ana])
 
   const grouped = useMemo(() => {
     if (!plan?.lines) return []
@@ -106,6 +112,56 @@ export default function BetPlan({ raceId }: { raceId: string }) {
 
       {!plan ? <div className="p-6 text-sm text-slate-400">計算中…</div> : (
         <div className={`transition-opacity ${loading ? 'opacity-50' : ''}`}>
+          {/* 堅さ判定と買い方 */}
+          {plan.solidity && (() => {
+            const sd = plan.solidity
+            const tone = sd.label === '堅い' ? 'from-emerald-500 to-emerald-600' : sd.label === '荒れ気味' ? 'from-rose-500 to-orange-500' : 'from-sky-500 to-brand-600'
+            const anaPct = Math.round((plan.ana_cap ?? 0) * 100)
+            return (
+              <div className="mx-4 sm:mx-5 mt-4 rounded-xl ring-1 ring-inset ring-slate-200 overflow-hidden">
+                <div className="grid sm:grid-cols-[13rem_1fr]">
+                  <div className={`bg-gradient-to-br ${tone} text-white p-3.5`}>
+                    <div className="text-[10px] font-bold tracking-widest opacity-80">AIの堅さ判定</div>
+                    <div className="flex items-baseline gap-2 mt-0.5">
+                      <span className="text-3xl font-black">{sd.label}</span>
+                      <span className="font-mono text-sm font-bold opacity-90">{sd.score}<span className="text-[10px] opacity-70">/100</span></span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-white/25 mt-2 overflow-hidden"><div className="h-full bg-white rounded-full" style={{ width: `${sd.score}%` }} /></div>
+                    <div className="text-[10px] mt-2 opacity-90">おすすめ: {sd.recommended_mode === 'solid' ? '堅め（上位3頭軸）' : '標準（期待値重視）'}・穴 {Math.round(sd.recommended_ana * 100)}%</div>
+                  </div>
+                  <div className="p-3.5 bg-white">
+                    <ul className="text-[11px] text-slate-600 space-y-0.5">
+                      {sd.reasons.slice(0, 5).map((r, i) => (
+                        <li key={i} className="flex gap-1.5"><span className={`font-mono font-bold w-8 shrink-0 text-right ${r.points > 0 ? 'text-emerald-600' : 'text-rose-500'}`}>{r.points > 0 ? '+' : ''}{r.points}</span>{r.text}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="border-t border-slate-100 bg-slate-50/70 p-3 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-slate-500">買い方</span>
+                    <div className="seg">
+                      {[['auto', 'AIにおまかせ'], ['solid', '堅め'], ['standard', '標準']].map(([k, l]) => (
+                        <button key={k} onClick={() => { setMode(k); save('mode', k) }} className={`seg-item ${mode === k ? 'seg-active' : ''}`}>{l}</button>
+                      ))}
+                    </div>
+                    {mode === 'auto' && <span className="text-[10px] text-slate-400">→ {plan.mode === 'solid' ? '堅め' : '標準'}</span>}
+                  </div>
+                  <div className="flex items-center gap-2 flex-1 min-w-[14rem]">
+                    <span className="text-[11px] font-bold text-slate-500 whitespace-nowrap">穴の上限</span>
+                    <input type="range" min={0} max={30} step={5} value={anaPct}
+                      onChange={e => { const v = Number(e.target.value) / 100; setAna(v); save('ana', v) }} className="flex-1 accent-amber-500" />
+                    <span className="font-mono text-xs font-bold text-amber-700 w-9 text-right">{anaPct}%</span>
+                    {ana !== null && <button onClick={() => { setAna(null); save('ana', null) }} className="text-[10px] text-brand-600 font-bold hover:underline whitespace-nowrap">AI推奨に戻す</button>}
+                  </div>
+                </div>
+                {plan.mode === 'solid' && (
+                  <p className="px-3 pb-2.5 bg-slate-50/70 text-[10px] text-slate-500 leading-relaxed">堅めは人気上位を中心に買うため配当は低めで、見立てで計算した期待回収は100%を下回りやすくなります。そのぶん「上位が実力どおりに決まる」レースで確実に回収することを優先した買い方です。</p>
+                )}
+              </div>
+            )
+          })()}
+
           {/* サマリー */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 sm:p-5">
             <div className="stat"><div className="stat-label">投資額</div><div className="stat-value">{yen(plan.total)}</div><div className="text-[10px] text-slate-400">{plan.lines.length}点</div></div>

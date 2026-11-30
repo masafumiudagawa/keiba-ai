@@ -558,7 +558,8 @@ def get_research(race_id: str):
 # ── 資金配分プラン（総合レビューの見立てから）──
 
 @router.get("/races/{race_id}/betplan")
-def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", paddock: str = ""):
+def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", paddock: str = "",
+                mode: str = "auto", ana: float | None = None):
     from backend.core.betplan import evaluate
     research = load_research(_race_dir(race_id))
     concl = research["conclusion"] or {}
@@ -605,11 +606,42 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", padd
 
     budget = max(1000, min(int(budget or plan.get("budget", 100000)), 10_000_000))
     ex = {t.strip() for t in exclude.split(",") if t.strip()}
-    res = evaluate(plan, probs, win_odds, budget, combo_odds, exclude=ex, base_probs=probs0 if pad else None)
+
+    # 堅さ判定 → 買い方（堅め/標準）と穴の上限
+    from backend.core.strategy import solidity, blend, solid_lines, apply_ana_cap
+    cfg = _load_config(race_id)
+    exp = research.get("experts") or {}
+    track = (exp.get("weather") or {}).get("track_condition") or ""
+    grades = {no_by_name.get(n): (r or {}).get("grade") for n, r in (research.get("reviews") or {}).items() if no_by_name.get(n)}
+    sol = solidity(cfg, track, probs, win_odds, grades)
+    mode_used = mode if mode in ("solid", "standard") else sol["recommended_mode"]
+    ana_cap = float(ana) if ana is not None else sol["recommended_ana"]
+    ana_cap = max(0.0, min(ana_cap, 0.5))
+    plan_c = [l for l in plan.get("lines", []) if l.get("group") == "C"]
+    if mode_used == "solid":
+        # 堅いレースは市場の評価も半分信頼する（人気上位が実力どおり来やすい）
+        probs_eval = blend(probs, win_odds, 0.5)
+        lines = solid_lines(probs_eval, budget)
+        lines = apply_ana_cap(lines, plan_c, ana_cap)
+        eff = {"budget": budget, "lines": lines}
+        groups = {"A": f"堅め：上位3頭（{'・'.join(str(h) for h in sorted(probs_eval, key=lambda h: -probs_eval[h])[:3])}）を軸にしたフォーメーション",
+                  "C": plan.get("groups", {}).get("C", "穴：妙味のある人気薄")}
+        if ana_cap <= 0:
+            groups.pop("C")
+        policy = "AIが「堅い」と判断したレース向けの買い方。見立てと人気（市場）を半々で信頼し、上位3頭の馬連ボックス・3連単（1・2着は上位3頭、3着は上位7頭）を中心にする。" if mode == "auto" else "堅めの買い方（上位3頭軸のフォーメーション）。"
+        # 的中率・期待回収は他の買い方と同じ物差し（総合レビューの見立て）で出す
+        res = evaluate(eff, probs, win_odds, budget, combo_odds, adaptive=False, exclude=ex, base_probs=probs0 if pad else None)
+        probs_out = probs
+    else:
+        eff = dict(plan, lines=apply_ana_cap([dict(l) for l in plan.get("lines", [])], plan_c, ana_cap)) if ana is not None or mode == "auto" else plan
+        groups, policy = plan.get("groups", {}), plan.get("policy", "")
+        res = evaluate(eff, probs, win_odds, budget, combo_odds, exclude=ex, base_probs=probs0 if pad else None)
+        probs_out = probs
     res.update({
         "available": True, "names": name_by_no, "odds_fetched_at": fetched,
-        "win_probs": {str(k): v for k, v in probs.items()},
-        "policy": plan.get("policy", ""), "groups": plan.get("groups", {}),
+        "win_probs": {str(k): v for k, v in probs_out.items()},
+        "policy": policy, "groups": groups,
+        "solidity": sol, "mode": mode_used, "mode_requested": mode, "ana_cap": ana_cap,
         "combo_odds_fetched_at": combo_fetched, "paddock": {str(k): v for k, v in pad.items()},
     })
     return res
