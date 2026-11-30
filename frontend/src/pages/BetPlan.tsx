@@ -8,7 +8,8 @@ interface Plan {
   anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
   odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[];
   solidity?: { score: number; label: string; reasons: { points: number; text: string }[]; recommended_mode: string; recommended_ana: number }
-  mode?: string; mode_requested?: string; ana_cap?: number; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
+  mode?: string; mode_requested?: string; ana_cap?: number;
+  er_guard?: { target: number; before: number; after: number; adjusted: boolean; feasible: boolean; stake: number; kept: number } | null; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
 }
 
 const PRESETS = [10000, 30000, 50000, 100000]
@@ -44,6 +45,7 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   const save = (k: string, v: unknown) => { try { localStorage.setItem(`betplan-${k}-${raceId}`, JSON.stringify(v)) } catch { /* noop */ } }
   const [mode, setMode] = useState<string>(() => load('mode', 'auto'))
   const [ana, setAna] = useState<number | null>(() => load('ana', null))
+  const [minEr, setMinEr] = useState<number>(() => load('miner', 1.05))
   const paddockParam = Object.entries(paddock).map(([k, v]) => `${k}:${v}`).join(',')
   useEffect(() => { if (plan?.all_types?.length) setAllTypes(plan.all_types) }, [plan])
   const toggleType = (t: string) => setExcluded(ex => {
@@ -61,10 +63,10 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   useEffect(() => {
     const t = setTimeout(() => {
       setLoading(true)
-      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}&paddock=${encodeURIComponent(paddockParam)}&mode=${mode}${ana !== null ? `&ana=${ana}` : ''}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
+      fetch(`/api/races/${raceId}/betplan?budget=${budget}&exclude=${encodeURIComponent(excluded.join(','))}&paddock=${encodeURIComponent(paddockParam)}&mode=${mode}${ana !== null ? `&ana=${ana}` : ''}&min_er=${minEr}`, { cache: 'no-store' }).then(r => r.json()).then(setPlan).catch(() => setPlan(null)).finally(() => setLoading(false))
     }, tick ? 0 : 200)
     return () => clearTimeout(t)
-  }, [raceId, budget, tick, excluded, paddockParam, mode, ana])
+  }, [raceId, budget, tick, excluded, paddockParam, mode, ana, minEr])
 
   const grouped = useMemo(() => {
     if (!plan?.lines) return []
@@ -155,8 +157,21 @@ export default function BetPlan({ raceId }: { raceId: string }) {
                     {ana !== null && <button onClick={() => { setAna(null); save('ana', null) }} className="text-[10px] text-brand-600 font-bold hover:underline whitespace-nowrap">AI推奨に戻す</button>}
                   </div>
                 </div>
-                {plan.mode === 'solid' && (
-                  <p className="px-3 pb-2.5 bg-slate-50/70 text-[10px] text-slate-500 leading-relaxed">堅めは人気上位を中心に買うため配当は低めで、見立てで計算した期待回収は100%を下回りやすくなります。そのぶん「上位が実力どおりに決まる」レースで確実に回収することを優先した買い方です。</p>
+                <div className="border-t border-slate-100 bg-slate-50/70 px-3 py-2.5 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-bold text-slate-500">期待回収の下限</span>
+                  <div className="seg">
+                    {[[1.05, '105%'], [1.0, '100%'], [0, 'なし']].map(([v, l]) => (
+                      <button key={String(v)} onClick={() => { setMinEr(Number(v)); save('miner', Number(v)) }} className={`seg-item ${minEr === v ? 'seg-active' : ''}`}>{l}</button>
+                    ))}
+                  </div>
+                  <span className="text-[10px] text-slate-400">期待値1未満の買い目を減らし、1以上の買い目を増やして下限を守ります</span>
+                </div>
+                {plan.er_guard?.adjusted && (
+                  <div className={`px-3 py-2.5 text-[11px] leading-relaxed border-t ${plan.er_guard.feasible ? 'bg-amber-50 border-amber-100 text-amber-900' : 'bg-rose-50 border-rose-100 text-rose-900'}`}>
+                    {!plan.er_guard.feasible || plan.er_guard.stake === 0
+                      ? <><b>見送り推奨。</b>この買い方では期待値1を超える買い目がほとんどなく、期待回収{Math.round(plan.er_guard.target * 100)}%を満たせません。穴の上限を上げるか、「標準」に切り替えてください。</>
+                      : <>そのままだと期待回収{Math.round(plan.er_guard.before * 100)}%のため、期待値の低い買い目を減らして<b>{Math.round(plan.er_guard.after * 100)}%</b>に調整しました。{plan.er_guard.kept > 0 && <> 下限を守れる金額は<b>{yen(plan.er_guard.stake)}</b>までなので、残り<b>{yen(plan.er_guard.kept)}</b>は買わない（見送り）計算です。</>}</>}
+                  </div>
                 )}
               </div>
             )

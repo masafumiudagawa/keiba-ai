@@ -94,7 +94,8 @@ def _combo_key(bet_type: str, sel) -> str:
 
 
 def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: int | None = None,
-             combo_odds: dict | None = None, adaptive: bool = True, exclude: set | None = None, base_probs: dict | None = None) -> dict:
+             combo_odds: dict | None = None, adaptive: bool = True, exclude: set | None = None, base_probs: dict | None = None,
+             min_er: float | None = None) -> dict:
     """plan = {"budget": 100000, "lines": [{"type": "単勝", "sel": [16], "amount": 20000, "note": "..."}]}
 
     exclude: 買わない券種（例 {"ワイド"}）。外した券種の金額は同じ戦略グループの残りの買い目に振り分ける。"""
@@ -180,6 +181,43 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
         for r in rows:
             r["amt"] = r["base"]
 
+    # 3) 期待回収の下限（例 1.05 = 105%）を守る
+    #    期待回収 = Σ 金額×期待値 は金額について線形。期待値1以上の買い目は最大で元の3倍・予算の20%まで増やし、
+    #    期待値1未満の買い目は下限を満たすところまで縮める。それでも足りなければ残りは「買わない」（減額）。
+    er_info = None
+    if min_er and rows:
+        T = sum(r["amt"] for r in rows) or 1.0
+        er0 = sum(r["amt"] * r["ev"] for r in rows) / T
+        if er0 < min_er:
+            good = [r for r in rows if r["ev"] >= 1.0]
+            bad = [r for r in rows if r["ev"] < 1.0]
+            B = sum(r["amt"] for r in bad)
+            Bev = sum(r["amt"] * r["ev"] for r in bad)
+            # 期待値1以上の買い目を上限まで増やした場合
+            for r in good:
+                r["amt"] = min(r["amt"] * 3.0, 0.20 * T)
+            G = sum(r["amt"] for r in good)
+            Gev = sum(r["amt"] * r["ev"] for r in good)
+            den = min_er * B - Bev
+            lam = (Gev - min_er * G) / den if den > 0 else 1.0
+            lam = min(max(lam, 0.0), 1.0)
+            # 予算を超えないよう全体を調整
+            tot = G + lam * B
+            if tot > T:
+                f = T / tot
+                for r in good:
+                    r["amt"] *= f
+                lam *= f
+            for r in bad:
+                r["amt"] *= lam
+        rows = [r for r in rows if r["amt"] >= 50]
+        T1 = sum(r["amt"] for r in rows) or 1.0
+        er1 = sum(r["amt"] * r["ev"] for r in rows) / T1
+        er_info = {"target": min_er, "before": round(er0, 3), "after": round(er1, 3),
+                   "adjusted": er0 < min_er, "feasible": er1 >= min_er - 0.005,
+                   "stake": int(round(T1 / 100.0)) * 100, "kept": max(int(round((T - T1) / 100.0)) * 100, 0)}
+    target_total = er_info["stake"] if er_info and er_info["kept"] > 0 else budget
+
     lines = []
     for r in rows:
         amount = max(int(round(r["amt"] / 100.0)) * 100, 100)
@@ -193,11 +231,12 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
 
     total = sum(x["amount"] for x in lines)
     # 丸め誤差を最大行で吸収して予算ぴったりに
-    if lines and total != budget:
-        big = max(lines, key=lambda x: x["amount"])
-        big["amount"] += budget - total
+    if lines and total != target_total:
+        pool = [x for x in lines if x["ev"] >= 1.0] or lines  # 端数は期待値1以上の買い目へ
+        big = max(pool, key=lambda x: x["amount"])
+        big["amount"] += target_total - total
         big["payout"] = int(big["amount"] * big["odds"])
-        total = budget
+        total = target_total
 
     # 着順シナリオ別の払戻（上位候補の 1-2-3着 の組み合わせ）
     def payout_for(order):
@@ -234,6 +273,7 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
 
     return {
         "budget": budget, "total": total, "lines": lines, "adaptive": adaptive,
+        "er_guard": er_info,
         "all_types": all_types, "excluded": [t for t in all_types if t in exclude],
         "ref_odds_at": plan.get("ref_odds_at"),
         "hit_prob": round(hit_p, 3), "expected_return": int(exp_ret),

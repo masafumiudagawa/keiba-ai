@@ -559,7 +559,7 @@ def get_research(race_id: str):
 
 @router.get("/races/{race_id}/betplan")
 def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", paddock: str = "",
-                mode: str = "auto", ana: float | None = None):
+                mode: str = "auto", ana: float | None = None, min_er: float = 1.05):
     from backend.core.betplan import evaluate
     research = load_research(_race_dir(race_id))
     concl = research["conclusion"] or {}
@@ -630,12 +630,12 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", padd
             groups.pop("C")
         policy = "AIが「堅い」と判断したレース向けの買い方。見立てと人気（市場）を半々で信頼し、上位3頭の馬連ボックス・3連単（1・2着は上位3頭、3着は上位7頭）を中心にする。" if mode == "auto" else "堅めの買い方（上位3頭軸のフォーメーション）。"
         # 的中率・期待回収は他の買い方と同じ物差し（総合レビューの見立て）で出す
-        res = evaluate(eff, probs, win_odds, budget, combo_odds, adaptive=False, exclude=ex, base_probs=probs0 if pad else None)
+        res = evaluate(eff, probs, win_odds, budget, combo_odds, adaptive=False, exclude=ex, base_probs=probs0 if pad else None, min_er=min_er or None)
         probs_out = probs
     else:
         eff = dict(plan, lines=apply_ana_cap([dict(l) for l in plan.get("lines", [])], plan_c, ana_cap)) if ana is not None or mode == "auto" else plan
         groups, policy = plan.get("groups", {}), plan.get("policy", "")
-        res = evaluate(eff, probs, win_odds, budget, combo_odds, exclude=ex, base_probs=probs0 if pad else None)
+        res = evaluate(eff, probs, win_odds, budget, combo_odds, exclude=ex, base_probs=probs0 if pad else None, min_er=min_er or None)
         probs_out = probs
     res.update({
         "available": True, "names": name_by_no, "odds_fetched_at": fetched,
