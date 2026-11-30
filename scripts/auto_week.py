@@ -37,17 +37,26 @@ def now_jst() -> datetime:
     return datetime.now(JST).replace(tzinfo=None)
 
 
+FAILS: list[str] = []
+OK = [0]
+
+
 def get(url: str, **kw) -> str:
     """netkeiba は短時間に大量に取ると 400 を返すので、間隔を空けて取り、断られたら待って取り直す"""
+    if FAILS and not OK[0]:   # 最初のページから全く取れないならネットワーク自体が使えない。待たずに諦める
+        FAILS.append(url)
+        return ""
     for i in range(4):
         try:
             r = requests.get(url, headers=UA, timeout=20, **kw)
             if r.status_code == 200 and r.content:
                 time.sleep(1.0)
+                OK[0] += 1
                 return r.content.decode("utf-8", "replace")
         except requests.RequestException:
             pass
-        time.sleep(5 * (i + 1))
+        time.sleep(3 * (i + 1))
+    FAILS.append(url)
     return ""
 
 
@@ -259,10 +268,16 @@ def main():
             except Exception as e:  # noqa: BLE001
                 g1s.append({"race_id": g["race_id"], "error": str(e)})
     w5 = ensure_win5()
-    st = {"checked_at": now_jst().strftime("%Y-%m-%d %H:%M"), "g1": g1s, "win5": w5}
+    st = {"checked_at": now_jst().strftime("%Y-%m-%d %H:%M"), "g1": g1s, "win5": w5,
+          "fetched_ok": OK[0], "fetch_failed": len(FAILS)}
+    if FAILS and not OK[0]:
+        st["fetch_error"] = ("netkeiba に1ページも接続できなかった（ネットワーク制限かブロック）。"
+                             "g1/win5 が空なのは取得失敗のためで、『G1 なし』を意味しない")
     os.makedirs(os.path.join(ROOT, "automation"), exist_ok=True)
     json.dump(st, open(os.path.join(ROOT, "automation", "this_week.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(st, ensure_ascii=False, indent=2))
+    if st.get("fetch_error"):
+        sys.exit(2)
 
 
 if __name__ == "__main__":

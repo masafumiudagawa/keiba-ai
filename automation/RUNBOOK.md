@@ -18,6 +18,7 @@ python -m pip install -q -r requirements.txt   # pip 単体は別の Python を�
 python scripts/auto_week.py      # 今日〜7日先の JRA G1 を検出して data/races/<id>/ を作成・出馬表更新、WIN5 の雛形を作成
 cat automation/this_week.json    # 今週の G1・WIN5 と、調査ファイルが揃っているか
 ```
+`auto_week.py` が終了コード 2 で止まり `fetch_error` が出たら、netkeiba に接続できていない（ネットワーク制限かブロック）。その場合は `this_week.json` をコミットせず、`curl -sI https://race.netkeiba.com/` などで原因を確かめて報告して終了する（通知が使えるなら持ち主に通知）。
 `this_week.json` の `g1[].research` が false の項目、`win5.researched_legs` が 5 未満なら、下のフェーズに沿って埋める。
 G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_week.json` の更新だけコミット）。
 
