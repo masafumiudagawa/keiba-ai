@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Bar, Loading, PageHeader } from '../ui'
 
-interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[] }
-interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
+interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[]; expert?: { expert?: string; training?: string; note?: string } | null }
+interface Leg { leg: number; race_id: string; label: string; post_time: string; odds_at: string; pace?: string; sources?: string[]; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
 interface Res { basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string }
@@ -90,7 +90,7 @@ export default function Win5() {
               <button key={v} onClick={() => { setBasis(v); ls.set('basis2', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
-          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（タイム差・距離/馬場・クラス）・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">直近269レースの検証では、データを混ぜると勝ち馬の予測精度が下がり（1番手の的中 35.7%→33.1%）、データが高い馬の単勝も回収率76〜94%で優位なし</b>。そのため既定はオッズのみ。データは参考表示です</span>
+          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（タイム差・距離/馬場・クラス）・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">直近269レースの検証では、データを混ぜると勝ち馬の予測精度が下がり（1番手の的中 35.7%→33.1%）、上がり3F・通過順（ペース）・過去の人気・騎手・休み明けを加えた補正も交差検証でオッズのみを上回らず</b>。そのため既定はオッズのみ。データは参考表示です</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
@@ -157,6 +157,7 @@ export default function Win5() {
                     : <span className="text-xs font-bold">{picked.size}頭 <span className="text-white/60 font-normal">（{((l.picked_prob || 0) * 100).toFixed(0)}%）</span></span>}
                 </div>
               </div>
+              {l.pace && <div className="px-4 py-1.5 text-[10px] text-violet-800 bg-violet-50 border-b border-violet-100">展開: {l.pace}</div>}
               <div className="divide-y divide-slate-100">
                 {l.horses.map(h => {
                   const mk = marks[`${i + 1}-${h.no}`] || ''
@@ -169,7 +170,8 @@ export default function Win5() {
                       <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
                       <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
                       <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}
-                        <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent || '過去走なし'}{h.notes?.length ? ` ・${h.notes.join('・')}` : ''}</span></span>
+                        <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent || '過去走なし'}{h.notes?.length ? ` ・${h.notes.join('・')}` : ''}</span>
+                        {h.expert && <span className="block font-normal text-[10px] text-violet-700 whitespace-normal">{[h.expert.expert && `予想:${h.expert.expert}`, h.expert.training && `調教:${h.expert.training}`, h.expert.note].filter(Boolean).join(' / ')}</span>}</span>
                       <span className={`w-9 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
                       <span className="w-12 text-right font-mono text-slate-600">{h.odds.toFixed(1)}<span className="text-[9px] text-slate-400 ml-0.5">{h.pop}人</span></span>
                       <span className="w-24 text-right font-mono text-[10px] leading-tight">

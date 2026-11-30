@@ -1,4 +1,6 @@
 """WIN5 の点数配分 API"""
+import json
+import os
 import re
 from datetime import datetime
 
@@ -37,6 +39,15 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
     if len(ids) < 5:
         return {"available": False, "reason": "今週のWIN5対象レースがまだ出ていません", "card": card}
     mk = _parse_marks(marks)
+    # 予想家・調教・展開などの収集メモ（data/win5/{日付}.json、参考表示のみ）
+    research = {}
+    rp = os.path.join(os.path.dirname(__file__), "..", "..", "data", "win5", f"{card.get('date', '')}.json")
+    if os.path.exists(rp):
+        try:
+            with open(rp, encoding="utf-8") as f:
+                research = {r["race_id"]: r for r in json.load(f).get("races", [])}
+        except Exception:
+            research = {}
     now = w5.now_jst()
     legs, probs, shares, fixed = [], [], [], []
     for i, rid in enumerate(ids):
@@ -82,7 +93,8 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
         pop = {h: r + 1 for r, h in enumerate(sorted(odds, key=lambda h: odds[h]))}
         legs.append({
             "leg": i + 1, "race_id": rid, "label": (card.get("labels") or [""] * 5)[i],
-            "post_time": sh.get("post_time", ""), "cond": cond, "odds_at": od.get("at", ""), "winner": winner,
+            "post_time": sh.get("post_time", ""), "cond": cond,
+            "pace": research.get(rid, {}).get("pace", ""), "sources": research.get(rid, {}).get("sources", []), "odds_at": od.get("at", ""), "winner": winner,
             "fav_odds": min(odds.values()) if odds else None,
             "horses": [{
                 "no": int(h), "name": sh["horses"].get(h, {}).get("name", ""),
@@ -90,7 +102,8 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
                 "weight": sh["horses"].get(h, {}).get("weight", ""),
                 "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
                 "market_prob": mp0[h], "data_prob": dp.get(h), "recent": info.get(h, {}).get("recent", ""),
-                "notes": info.get(h, {}).get("notes", []), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
+                "notes": info.get(h, {}).get("notes", []),
+                "expert": next((x for x in research.get(rid, {}).get("horses", []) if str(x.get("no")) == h), None), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)

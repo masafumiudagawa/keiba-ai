@@ -78,6 +78,7 @@ def fetch_past(rid: str) -> dict:
                     "field": int(fld.group(1)) if fld else None, "pop": int(fld.group(3)) if fld else None,
                     "jockey": fld.group(4) if fld else "",
                     "margin": float(mg.group(1)) if mg else None, "last3f": float(f3.group(1)) if f3 else None,
+                    "passing": [int(x) for x in re.findall(r"\d+", (re.match(r"\s*([\d-]+)", _txt(d6.group(1))) or [None, ""])[1])] if d6 else [],
                 })
             horses[um.group(1)] = {"name": nm.group(1).strip() if nm else "", "past": past}
         return {"cond": cond, "horses": horses}
