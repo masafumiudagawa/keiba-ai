@@ -1,0 +1,357 @@
+{
+ "ダノンフィーゴ": {
+  "profile": {
+   "sire": "Into Mischief",
+   "dam_sire": "Candy Ride",
+   "trainer": "友道康夫 (栗東)",
+   "owner": "ダノックス",
+   "career": "通算 15戦6勝 [6-3-2-4] (主な勝ち鞍: 2026かきつばた記念(JpnIII), 2025コールドムーンS(OP))",
+   "running_style": "差し",
+   "course_record": "中京ダ1800m 成績 0-0-0-0 (未出走)。中京ダートは2026東海S(1400m)10着の1戦のみ / ダートは1400m中心(1400-1500mで6勝)、1600mは2戦(ヒヤシンスS6着・武蔵野S2着)で1800m以上は未経験"
+  },
+  "races": [
+   {
+    "date": "2026/11/14",
+    "race_name": "武蔵野S",
+    "grade": "G3",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 2,
+    "popularity": 9,
+    "jockey": "T.マーカンド",
+    "time": "1:35.3",
+    "margin": "0.0",
+    "passing": "11-11",
+    "last3f": 35.3,
+    "last3f_rank": 2,
+    "pace": "M",
+    "pace_detail": "前半3F35.0-後半3F36.1、ラップ12.4-11.1-11.5-12.2-12.0-11.9-11.7-12.5。勝ち馬ルヴァレドクールが逃げ切り、2番手ライノが3着と前残り傾向の決着",
+    "trouble": "1枠1番から中団後ろ(11番手)で運び、直線は外へ持ち出して追い込む形(推定)。前残りの流れで後方からは不利",
+    "content_grade": 1,
+    "content_comment": "前の2頭が1・3着に残る流れを4角11番手から上がり2位の35.3で追い込み、逃げ馬にクビ差まで迫った。9番人気の低評価を覆す内容で、初のマイル重賞でも末脚は通用した。展開を考えれば着順以上に評価できる。",
+    "jockey_comment": "マーカンド騎手: 理想的な競馬だったが、もう一列前で運びたかった。最後はよく伸びてあと一歩。1800mまではこなせると思う",
+    "sources": [
+     "https://db.netkeiba.com/race/202605050311/",
+     "https://news.netkeiba.com/?pid=news_view&no=348791"
+    ]
+   },
+   {
+    "date": "2026/09/23",
+    "race_name": "オーバルスプリント",
+    "grade": "JpnIII",
+    "venue": "浦和",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 9,
+    "finish": 4,
+    "popularity": 2,
+    "jockey": "川田将雅",
+    "time": "1:24.8",
+    "margin": "1.2",
+    "passing": "7-6-7-5",
+    "last3f": 35.9,
+    "last3f_rank": 4,
+    "pace": "M",
+    "pace_detail": "前半3F35.9-後半3F35.4、ラップ11.9-11.6-12.4-12.3-11.3-12.6-11.5。勝ち馬タガノミストが1-1-1-1の逃げ切りで2着に2馬身差",
+    "trouble": "小回り浦和で道中7番手前後の後方寄り。逃げ馬が楽に運ぶ展開で差し届かず",
+    "content_grade": 0,
+    "content_comment": "浦和の小回りで中団後方からになり、逃げ切ったタガノミストに1.2秒差の4着。3着とはハナ差で、展開不向きでも大崩れはしなかったが、上位2頭には完敗。着順なりの内容。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202642092310/"
+    ]
+   },
+   {
+    "date": "2026/07/26",
+    "race_name": "東海S",
+    "grade": "G3",
+    "venue": "中京",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 14,
+    "finish": 10,
+    "popularity": 2,
+    "jockey": "川田将雅",
+    "time": "1:24.5",
+    "margin": "1.7",
+    "passing": "9-7",
+    "last3f": 37.5,
+    "last3f_rank": 8,
+    "pace": "H",
+    "pace_detail": "前半3F34.2-後半3F36.9の前傾ラップ(12.3-10.8-11.1-11.7-12.2-12.2-12.5)。ハイペースでも1・2着は2番手と逃げ馬",
+    "trouble": "58kg。中団から伸びを欠いた。具体的な不利は記録なし",
+    "content_grade": -1,
+    "content_comment": "ハイペースを中団で追走したが、直線は上がり37.5と伸びず1.7秒差の10着。前が残る特殊な決着とはいえ、差し馬に向く流れで伸びなかったのは物足りない。斤量58kgと夏場が響いた可能性がある(推定)。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202607020207/"
+    ]
+   },
+   {
+    "date": "2026/03/24",
+    "race_name": "黒船賞",
+    "grade": "JpnIII",
+    "venue": "高知",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 12,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "川田将雅",
+    "time": "1:28.7",
+    "margin": "0.1",
+    "passing": "4-4-4-3",
+    "last3f": 38.3,
+    "last3f_rank": 2,
+    "pace": null,
+    "pace_detail": "ラップ非掲載。勝ち馬マテンロウコマンドが1-1-1-1の逃げ切り",
+    "trouble": "なし(好位から逃げ馬を捕まえきれず)。馬体重-11kg",
+    "content_grade": 0,
+    "content_comment": "好位4番手から運び、逃げたマテンロウコマンドに3/4馬身差の2着。3着以下には先着しており、1番人気としては物足りないが内容は悪くない。-11kgの馬体減の中で力は出した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202654032404/"
+    ]
+   },
+   {
+    "date": "2026/02/23",
+    "race_name": "かきつばた記念",
+    "grade": "JpnIII",
+    "venue": "名古屋",
+    "distance": 1500,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "川田将雅",
+    "time": "1:32.2",
+    "margin": "-0.6",
+    "passing": "5-6-2",
+    "last3f": 37.0,
+    "last3f_rank": 1,
+    "pace": null,
+    "pace_detail": "ラップ非掲載。逃げたジャスパーロブスト(4着)が上がり39.4と止まる流れ",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "中団から3角で2番手まで押し上げ、メンバー最速の37.0で抜け出して3馬身差の完勝。重賞初制覇で、3着マテンロウコマンド(後に東海S・黒船賞勝ち)にも先着した。交流G3で相手関係は手頃だが、勝ち方は強い。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202648022307/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/11/26(推定)",
+    "course": "栗東坂路",
+    "time": "4F 56.1",
+    "last1f": 14.0,
+    "style": null,
+    "partner": null,
+    "eval": "時計は遅め。友道師は前走のダメージはなく具合は良さそうと話していたが、その後回避"
+   },
+   "final": null,
+   "trend": "下降",
+   "grade": "D",
+   "trainer_comment": "1週前時点では、友道師が前走のダメージはなく、年齢とともにズブくなったので距離延長は良さそう、ペースが速くなってほしいと話していた。12月2日に歩様が硬く本調子ではないとして回避を発表。来年のフェブラリーSを目指す。",
+   "body_weight_note": "前走武蔵野S 460kg(-7)",
+   "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261202s00004048134000c.html"
+   ]
+  },
+  "notes": [
+   "【回避】12月2日、歩様が硬く本調子ではないとしてチャンピオンズC回避が報じられた(スポニチ)。繰り上がりでハピが出走可能に。出走しない前提で扱うべき",
+   "netkeiba想定騎手(12/1時点)は岩田望来。前走はT.マーカンド",
+   "1800mは未経験。陣営はチークピーシーズ着用とズブさから距離延長を歓迎していた",
+   "JRAレーティング111(登録日本馬中13位)",
+   "回避前のnetkeiba予想オッズは13番人気59.2倍"
+  ]
+ },
+ "テンカジョウ": {
+  "profile": {
+   "sire": "サンダースノー",
+   "dam_sire": "エンパイアメーカー",
+   "trainer": "岡田稲男 (栗東)",
+   "owner": "河内孝夫",
+   "career": "通算 18戦7勝 [7-3-5-3] (主な勝ち鞍: 2025エンプレス杯(JpnII), 2026クイーン賞(JpnIII), 2025兵庫女王盃(JpnIII), 2024マリーンC(JpnIII))",
+   "running_style": "先行",
+   "course_record": "中京ダ1800m 成績 0-0-0-1 (2025チャンピオンズC 7着・10番人気、14-14-14-15の後方から上がり37.2で勝ち馬と1.0差) / ダ1800mは通算11戦5-2-3-1(大井・船橋・京都・阪神など)で、着外は昨年のチャンピオンズCだけ。中距離の牝馬交流重賞では堅実だが、牡馬一線級相手ではチャンピオンズC7着・川崎記念7着"
+  },
+  "races": [
+   {
+    "date": "2026/11/03",
+    "race_name": "JBCレディスクラシック",
+    "grade": "JpnI",
+    "venue": "金沢",
+    "distance": 1500,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 11,
+    "finish": 4,
+    "popularity": 3,
+    "jockey": "松山弘平",
+    "time": "1:33.2",
+    "margin": "0.5",
+    "passing": "7-7-6-5",
+    "last3f": 36.8,
+    "last3f_rank": 3,
+    "pace": null,
+    "pace_detail": "ラップ非掲載。勝ち馬アンズアメは4-4-1-1で3角から内を突いて先頭。2着メモリアカフェも内をすくった",
+    "trouble": "8枠11番の大外枠。金沢1500mの忙しい流れで中団から外を回って追い上げる形",
+    "content_grade": 1,
+    "content_comment": "外枠から中団に控え、3〜4角で外から押し上げたが、内を通った上位3頭に届かず0.5秒差の4着。距離不足の1500mで外を回されたことを思えば健闘。2着メモリアカフェ、3着タガノミストとはわずかな差だった。",
+    "jockey_comment": "松山騎手: 金沢の1500mで少し忙しい競馬になったが、差はなく馬は本当に頑張ってくれた",
+    "sources": [
+     "https://db.netkeiba.com/race/202646110307/",
+     "https://news.netkeiba.com/?pid=news_view&no=347714"
+    ]
+   },
+   {
+    "date": "2026/10/06",
+    "race_name": "レディスプレリュード",
+    "grade": "JpnII",
+    "venue": "大井",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 13,
+    "finish": 3,
+    "popularity": 3,
+    "jockey": "松山弘平",
+    "time": "1:52.5",
+    "margin": "0.9",
+    "passing": "3-3-2-1",
+    "last3f": 38.7,
+    "last3f_rank": 2,
+    "pace": "M",
+    "pace_detail": "前半3F37.0-後半3F38.0、ラップ12.6-11.9-12.5-12.2-12.1-12.3-12.8-12.2-13.0。勝ち馬メモリアカフェは4番手から上がり37.5で3馬身半差の完勝",
+    "trouble": "なし(先行して4角で先頭に並ぶも、差し馬に交わされる)。+14kgと馬体増",
+    "content_grade": 0,
+    "content_comment": "好位から4角で先頭に並んだが、メモリアカフェに直線で3馬身半離され、2着レイナデアルシーラにも3/4馬身及ばなかった。同じ脚色のダブルハートボンド(4着)にはアタマ差先着。休み明け+14kgで、叩き台としては妥当な内容。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202644100611/"
+    ]
+   },
+   {
+    "date": "2026/05/13",
+    "race_name": "エンプレス杯",
+    "grade": "JpnII",
+    "venue": "川崎",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 8,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "松山弘平",
+    "time": "2:16.3",
+    "margin": "0.2",
+    "passing": "3-3-2-2",
+    "last3f": 37.7,
+    "last3f_rank": 2,
+    "pace": "S",
+    "pace_detail": "netkeiba表記30.5-37.9。中盤13.6-14.4秒台の緩い流れから、残り800m付近で12.0と急加速する上がり勝負",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位2番手から早めに動いたが、後方から上がり36.1で伸びたメモリアカフェに1馬身差の2着。連覇は逃したものの3着以下には先着し、スローの持久戦で崩れなかった。着順どおりの内容。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202645051311/"
+    ]
+   },
+   {
+    "date": "2026/04/08",
+    "race_name": "川崎記念",
+    "grade": "JpnI",
+    "venue": "川崎",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 11,
+    "finish": 7,
+    "popularity": 4,
+    "jockey": "松山弘平",
+    "time": "2:16.4",
+    "margin": "1.8",
+    "passing": "8-7-5-4",
+    "last3f": 39.6,
+    "last3f_rank": 7,
+    "pace": "M",
+    "pace_detail": "netkeiba表記30.9-38.4。中盤13秒台、残り800m付近11.7と加速。勝ち馬カゼノランナーが逃げ切り、2・3着も先行馬",
+    "trouble": "8枠10番。中団から3〜4角で押し上げたが直線で失速",
+    "content_grade": 0,
+    "content_comment": "牡馬一線級とのJpnIで、中団から4角4番手まで上がったが、直線で伸びず1.8秒差の7着。前残りの流れで不利な面もあったが、牡馬トップクラスとは力差があった。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202645040811/"
+    ]
+   },
+   {
+    "date": "2026/02/11",
+    "race_name": "クイーン賞",
+    "grade": "JpnIII",
+    "venue": "船橋",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 13,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "松山弘平",
+    "time": "1:54.8",
+    "margin": "-0.5",
+    "passing": "8-7-4-4",
+    "last3f": 38.7,
+    "last3f_rank": 1,
+    "pace": "H",
+    "pace_detail": "前半3F36.9-後半3F39.1。ラップ12.0-11.8-13.1-13.5-13.1-12.2-12.8-13.4-12.9で、後半は消耗戦",
+    "trouble": "57kgのトップハンデ(推定)。中団から3角で進出",
+    "content_grade": 1,
+    "content_comment": "ハンデ戦で57kgを背負い、中団から3角で好位に取りついてメンバー最速の38.7で2馬身半差の完勝。3着メモリアカフェ(後のエンプレス杯・レディスプレリュード勝ち)にも先着した。牝馬路線では上位の力を示した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643021111/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/11/26",
+    "course": "栗東CW",
+    "time": "6F 83.3",
+    "last1f": 12.2,
+    "style": "馬なり",
+    "partner": "単走と推定(記事に併せ馬の記載なし)",
+    "eval": "新コンビの池添騎手が騎乗。負荷より感触を確かめる目的で、フォームは最後まで乱れず折り合いもスムーズ。馬三郎は状態が高いレベルで安定していると評価"
+   },
+   "final": null,
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "大林助手は、今朝は負荷より騎手に感触をつかんでもらう狙いで、時計はイメージどおり、騎手も癖を分かってくれたと話す。岡田師は、状態はいい意味で変わらず、ひと叩きして良くなってきた。前走は力を出し切れなかったのでゲートがポイントと話している。",
+   "body_weight_note": "前走JBCレディスクラシック493kg(-10)、前々走503kg(+14)",
+   "sources": [
+    "https://news.netkeiba.com/?pid=news_view&no=350049",
+    "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml"
+   ]
+  },
+  "notes": [
+   "池添謙一騎手に乗り替わり(前走まで松山弘平騎手。松山はムルソーに騎乗)",
+   "牝馬で斤量56kg。JRAレーティング110(牝馬補正後は登録日本馬中7位で、優先出走の上位10頭以内)",
+   "昨年のチャンピオンズCは7着(10番人気)。後方から上がり37.2で1.0差と、大崩れはしなかった",
+   "陣営はゲートを課題に挙げている。昨年のチャンピオンズCは道中14番手と後方からの競馬だった",
+   "netkeiba予想オッズ(12/1時点)は17番人気95.9倍",
+   "JRAでの勝利は2024年の条件戦まで。重賞勝ちはすべて地方交流の牝馬限定戦"
+  ]
+ }
+}
