@@ -257,13 +257,14 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: Hors
             )}
           </Section>
 
-          {(h.profile?.career || h.profile?.tokyo2400_record || h.notes?.length) && (
+          {(h.profile?.career || h.profile?.tokyo2400_record || h.profile?.course_record || h.notes?.length) && (
             <Section title="プロフィール・メモ">
               <div className="text-xs text-slate-600 space-y-1">
                 {(h.profile.sire || h.profile.dam_sire) && <div>血統: 父 {h.profile.sire} / 母父 {h.profile.dam_sire}</div>}
                 {h.profile.trainer && <div>厩舎: {h.profile.trainer}{h.profile.owner ? ` / 馬主: ${h.profile.owner}` : ''}</div>}
                 {h.profile.career && <div>戦績: {h.profile.career}</div>}
                 {h.profile.tokyo2400_record && <div>東京芝2400m: {h.profile.tokyo2400_record}</div>}
+                {h.profile.course_record && <div>コース成績: {h.profile.course_record}</div>}
                 {h.notes?.length > 0 && <ul className="list-disc pl-4 mt-1 space-y-0.5">{h.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
               </div>
             </Section>
