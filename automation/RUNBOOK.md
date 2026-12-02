@@ -24,13 +24,16 @@ G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_
 
 ## フェーズ（ルーティンは毎日動く。プロンプトに書かれたフェーズを、レース日までの日数で判断して実行。祝日の月曜開催などもあるので曜日ではなく日付で考える）
 
-### A. 前日まで（毎日 20:00 JST）。レース日の3日前〜前日にだけ作業し、それ以外の日は終了
-G1 ごとに `data/races/<id>/research/` を作る。形式は **`data/races/japan_cup_2026/research/SPEC.md` と同じ**（レース名・コース名だけ読み替える）。お手本は `data/races/japan_cup_2026/research/` の実ファイル。
-- **3日前（出馬登録後）**: 出走（登録）馬全頭の `horses_A.json`〜（4〜5頭ずつに分けてよい）。近5走のレース内容（通過順・上がり・ペース・不利・`content_grade`）、プロフィール、そのコースの成績。`config.json` の `trends`（過去10年の 年齢・脚質・枠の傾向。数値の付け方は japan_cup_2026/config.json に合わせる）と `gate_bias_note` も調べて書き換える。
-- **2日前**（枠順確定後。G1 は木曜〜金曜に確定）: `auto_week.py` で馬番が入ったことを確認。全頭の `training`（1週前・最終追い切り、評価 A〜D、陣営コメント要約）を追記。
-- **前日**: `experts.json`（新聞・予想家・YouTube・AI の印をできるだけ多く。JC では101件。`marks`・`honmei`・`reason`・`source`）、`pace_forecast`、`weather`、`track_bias`（当週の馬場傾向）、`trends`。続けて `reviews.json`（全頭の S〜D 評価・強み・不安・適性・結論と `conclusion`。形式は japan_cup_2026/research/reviews.json）。
+### A. 前日まで（毎日 20:00 JST。G1 / WIN5 が7日以内にある間は毎日。**その時点で公開されている情報は待たずに全部入れる**）
+日数で区切って待たない。毎回「今出ている情報で、まだ入っていないもの・古くなったもの」を全部埋める。G1 ごとに `data/races/<id>/research/` を作る。形式は **`data/races/japan_cup_2026/research/SPEC.md` と同じ**（レース名・コース名だけ読み替える）。お手本は `data/races/japan_cup_2026/research/` の実ファイル（JC と同じ深さ・同じ量を目標にする）。
+- **出馬登録が出たら（日曜夜〜）すぐ**: 登録馬全頭の `horses_A.json`〜（4〜5頭ずつ）。近5走のレース内容（通過順・上がり・ペース・不利・`content_grade`）、プロフィール、そのコース・距離・馬場の成績、血統の適性。`config.json` の `trends`（過去10年の 年齢・脚質・枠・前走ローテ・人気の傾向。数値の付け方は japan_cup_2026/config.json に合わせる）と `gate_bias_note`。続けて**暫定の `reviews.json`**（全頭の S〜D 評価・強み・不安・適性・結論。「枠順・追い切り前の暫定」と書く）と、出ている範囲の `experts.json`（週初めの有力馬診断・データ記事・想定オッズ・陣営の談話など。印が無ければ `marks` は空で `reason` に要点）を作る。
+- **1週前追い切り（水曜〜木曜朝に記事が出る）**: 全頭の `training` に1週前の時計・評価・陣営コメントを追記。
+- **最終追い切り（水曜〜木曜）・枠順（木曜）**: 全頭の `training` に最終追い切り（評価 A〜D、コメント要約）。`auto_week.py` で馬番が入ったら枠の有利不利を `reviews.json` に反映。
+- **前日（金〜土）**: `experts.json` を新聞・予想家・YouTube・AI の印でできるだけ多く（JC では101件。`marks`・`honmei`・`reason`・`source`）。`pace_forecast`、`weather`、`track_bias`（当週の馬場傾向）。`reviews.json` を最終版にして `conclusion` を書く。
+- 前回の実行で入れた内容は消さずに、新しい情報で更新・追記する（`updated_at` を付ける）。
 - 調査ファイルを書いたら `python scripts/build_race_from_research.py <id>` を実行して CSV を作り直す。
 - **WIN5**（対象は2日前〜前日に netkeiba に出る。出ていれば日数に関係なく。土日2回ある週は両方）: `data/win5/<date>.json` の `races[]` を埋める。形式は `data/win5/2026-11-30.json` と同じ（馬ごとに `no`・`name`・`expert`（本紙印など）・`training`（調教短評と評価）・`note`、レースごとに `pace`（逃げ・先行候補と展開予想）・`sources`）。主な出典はデイリー・netkeiba の調教/厩舎コメント・競馬ラボの展開。
+  - 馬番が決まる前でも、各レースの有力馬・前走内容・展開の見立ては `pace` に先に書いておく（`horses[].no` は馬番確定後に入れる）。
   - WIN5 の買い目計算はオッズだけを土台にする（過去の検証で、データ・予想家を混ぜると精度が下がった）。調査メモは画面の参考表示用。
 
 ### B. 当日朝（毎日 9:00 JST。その日に G1 か WIN5 が無ければ終了）
