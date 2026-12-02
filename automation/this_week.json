@@ -1,6 +1,33 @@
 {
-  "checked_at": "2026-11-30 17:16",
-  "g1": [],
-  "win5": null,
-  "fetch_error": "netkeiba・JRA 等への接続がクラウド環境のネットワーク制限で拒否された（プロキシ 403）。g1/win5 が空なのは取得失敗のためで、『G1 なし』を意味しない"
+  "checked_at": "2026-12-02 09:03",
+  "g1": [
+    {
+      "id": "g1_20261206_0211",
+      "name": "チャンピオンズC",
+      "date": "2026-12-06",
+      "post_time": "15:40",
+      "netkeiba_race_id": "202607040211",
+      "entries": 19,
+      "draw_fixed": false,
+      "research": {
+        "horses_": false,
+        "experts": false,
+        "reviews": false,
+        "weights": false
+      }
+    }
+  ],
+  "win5": {
+    "date": "2026-12-05",
+    "race_ids": [
+      "202609050110",
+      "202606050110",
+      "202607040111",
+      "202609050111",
+      "202606050111"
+    ],
+    "researched_legs": 0
+  },
+  "fetched_ok": 10,
+  "fetch_failed": 0
 }
