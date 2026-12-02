@@ -1,0 +1,194 @@
+{
+ "ダブルハートボンド": {
+  "profile": {
+   "sire": "キズナ",
+   "dam_sire": "Smoke Glacken",
+   "trainer": "大久保龍志 (栗東)",
+   "owner": "シルクレーシング",
+   "career": "通算 10戦7勝 [7-1-1-1] (主な勝ち鞍: 2025チャンピオンズC, 2025みやこS)。牝5",
+   "running_style": "先行",
+   "course_record": "中京ダ1800m 成績 3-0-0-0 (2024未勝利1着, 2024 1勝クラス1着, 2025恵那特別1着) ＋2025チャンピオンズC1着で計4-0-0-0。ダ1800mは全体で6-0-0-1(唯一の敗戦は大井レディスプレリュード4着)。JRAダートでは馬券圏外なし、地方の深い砂では2戦とも取りこぼし"
+  },
+  "races": [
+   {
+    "date": "2026/10/06",
+    "race_name": "レディスプレリュード",
+    "grade": "JpnII",
+    "venue": "大井",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 13,
+    "finish": 4,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": "1:52.5",
+    "margin": "0.9",
+    "passing": "2-2-2-1",
+    "last3f": 38.7,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "ラップ12.6-11.9-12.5-12.2-12.1-12.3-12.8-12.2-13.0、前半3F37.0-後半3F38.0、1000m通過61.3。勝ち馬メモリアカフェは4番手から上がり37.5で3馬身半差の完勝",
+    "trouble": "7か月半の休み明け・+8kg・57kg(他馬より1〜2kg重い)。4角で先頭に並びかけたが直線で失速",
+    "content_grade": 0,
+    "content_comment": "単勝1.4倍の断然人気で2番手から4角先頭に並んだが、直線で伸びを欠き勝ち馬に0.9差の4着。3着テンカジョウとはアタマ差で、上がり38.7は先行勢と同じで決め手負け。休み明けと斤量、大井の砂を考えれば情状酌量の余地はあるが、内容は着順どおりの凡走に近い。",
+    "jockey_comment": "陣営は休み明けの影響と地方の砂が合わなかった面を敗因に挙げる(1週前・最終追い切り記事より)",
+    "sources": [
+     "https://db.netkeiba.com/race/202644100611/",
+     "https://news.netkeiba.com/?no=350088&pid=news_view",
+     "https://news.netkeiba.com/?no=350535&pid=news_view"
+    ]
+   },
+   {
+    "date": "2026/02/22",
+    "race_name": "フェブラリーS",
+    "grade": "G1",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 3,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": "1:35.6",
+    "margin": "0.2",
+    "passing": "6-5",
+    "last3f": 36.0,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "ラップ12.7-10.9-11.5-12.0-12.1-11.9-12.0-12.3、前半3F35.1-後半3F36.2、1000m通過59.2",
+    "trouble": "なし(中団前めから運んで直線で後続に差される)",
+    "content_grade": 0,
+    "content_comment": "1番人気。6-5番手の好位から粘り、勝ったコスタノヴァ(上がり35.2)から0.2差、2着ウィルソンテソーロとは1/2馬身差の3着。マイルの速い流れでも崩れず、距離不足のなかで地力を示した。上位2頭とは決め手の差で、妥当な結果。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202605010811/",
+     "https://www.daily.co.jp/umaya/news/2026/02/19/0020037734.shtml"
+    ]
+   },
+   {
+    "date": "2025/12/07",
+    "race_name": "チャンピオンズC",
+    "grade": "G1",
+    "venue": "中京",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 1,
+    "popularity": 3,
+    "jockey": "坂井瑠星",
+    "time": "1:50.2",
+    "margin": "0.0",
+    "passing": "2-3-3-3",
+    "last3f": 37.1,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "ラップ12.8-10.8-12.2-12.2-12.3-12.6-12.9-12.3-12.1、前半3F35.8-後半3F37.3、1000m通過60.3。逃げたウィリアムバローズ最下位、2番手シックスペンス11着と先行勢には厳しめ",
+    "trouble": "なし(1枠2番から好位のインを確保)",
+    "content_grade": 1,
+    "content_comment": "1枠2番から2-3番手のインを確保し、直線で抜け出したところへ外から差してきたウィルソンテソーロとハナ差の競り合いを制した。前に行った馬が総崩れの流れで、好位から押し切ったのは価値が高い。3着ラムジェットとは2馬身半差で上位2頭が抜けていた。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202507050211/",
+     "https://www.daily.co.jp/umaya/news/2025/12/07/0019789422.shtml",
+     "https://www.jra.go.jp/datafile/seiseki/g1/jcd/result/jcd2025.html"
+    ]
+   },
+   {
+    "date": "2025/11/09",
+    "race_name": "みやこS",
+    "grade": "G3",
+    "venue": "京都",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 15,
+    "finish": 1,
+    "popularity": 2,
+    "jockey": "坂井瑠星",
+    "time": "1:47.5",
+    "margin": "0.0",
+    "passing": "2-2-1-1",
+    "last3f": 36.2,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "ラップ12.1-11.0-12.0-11.9-12.3-12.0-12.0-12.0-12.2、前半3F35.1-後半3F36.2、1000m通過59.3。不良馬場の高速決着",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "2番手から3角で先頭に立ち、サイモンザナドゥの追撃をクビ差しのいだ。3着ロードクロンヌには3馬身差。不良馬場の高速決着で前が有利だったが、牝馬で55kgながら牡馬の重賞級を完封した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202508040211/"
+    ]
+   },
+   {
+    "date": "2025/08/28",
+    "race_name": "ブリーダーズゴールドC",
+    "grade": "JpnIII",
+    "venue": "門別",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 9,
+    "finish": 2,
+    "popularity": 2,
+    "jockey": "坂井瑠星",
+    "time": "2:07.0",
+    "margin": "0.3",
+    "passing": "1-1-1-1",
+    "last3f": 40.7,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": "netkeibaにラップの掲載なし。逃げて上がり40.7とかなり時計のかかる展開(推定)",
+    "trouble": "逃げてゴール前で差された",
+    "content_grade": 0,
+    "content_comment": "牝馬限定の交流重賞。ハナに立って粘ったが、ライオットガールに1馬身半差し切られて2着。1番人気オーサムリザルトには先着。地方の深い砂と2000mで最後に止まった形。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202530082811/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/11/26",
+    "course": "栗東坂路(稍重)",
+    "time": "4F 53.4",
+    "last1f": 13.2,
+    "style": "強め(推定。報道は全身を大きく使う動きと記述)",
+    "partner": "テンエースワン(2勝クラス)を4馬身追走し2馬身先着",
+    "eval": "坂井騎手騎乗。時計のかかる坂路で無理せず手控えたが、2週前から負荷をかけて息をつくってきたとのこと"
+   },
+   "final": {
+    "date": "2026/12/02(推定。今週水曜の報道)",
+    "course": "栗東坂路(馬場悪化)",
+    "time": "4F 54.7 (3F 39.7・2F 25.9 の報道あり)",
+    "last1f": 13.0,
+    "style": "馬なり(ほぼ馬なり)",
+    "partner": "単走",
+    "eval": "坂井騎手騎乗。馬場が悪く時計は平凡だが反応は良好と各紙。サラッとした仕上げ"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "大久保師は前走は休み明けの感じで、今回の方が気配は良いと評価。無理をしない調整だが内容は良かったとし「しっかり仕上げます」。八木助手は前走は慎重に仕上げすぎた可能性と地方の馬場を敗因に挙げ、いい仕上がりで出せるとコメント。坂井騎手も状態の上向きを感じているとのこと",
+   "body_weight_note": "前走484kg(+8)。前年チャンピオンズC勝利時は474kg",
+   "sources": [
+    "https://news.netkeiba.com/?no=350088&pid=news_view",
+    "https://news.netkeiba.com/?no=350535&pid=news_view",
+    "https://news.yahoo.co.jp/articles/b41b3a1d3f5d53ff702e096dca22f93e30da353a",
+    "https://news.yahoo.co.jp/articles/c3516c544ead8f6c9f33db57da4eff3aba77e66f",
+    "https://news.yahoo.co.jp/articles/fc70f7563a9cdc4ec34d4b5f0a5e3572faa31498"
+   ]
+  },
+  "notes": [
+   "前年覇者。連覇ならトランセンド、レモンポップに続く史上3頭目で、牝馬では初(報道)",
+   "坂井瑠星騎手は継続騎乗。自身もチャンピオンズC4連覇がかかる(報道)",
+   "中京ダ1800mは4戦4勝。JRAのダートでは8戦7勝・3着1回と崩れていない",
+   "前走は7か月半ぶりで、断然人気を裏切っての4着。ひと叩きでの上積みがあるかどうかがポイント",
+   "牝馬のため56kgで出走でき、牡馬勢より2kg軽い",
+   "最終追い切りの日付は記事の配信日から推定。Yahoo!ニュースは本セッションから直接読めず、検索結果の要約で確認した"
+  ]
+ }
+}
