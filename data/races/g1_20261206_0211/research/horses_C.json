@@ -176,6 +176,183 @@
    "回避前のnetkeiba予想オッズは13番人気59.2倍"
   ]
  },
+ "ヘニーガイスト": {
+  "profile": {
+   "sire": "ヘニーヒューズ",
+   "dam_sire": "ダイワメジャー",
+   "trainer": "加藤征弘 (美浦)",
+   "owner": "林正道",
+   "career": "通算 7戦4勝 [4-1-0-2] (主な勝ち鞍: 2026ポプラS(3勝クラス), 2026三峰山特別(2勝クラス))",
+   "running_style": "先行",
+   "course_record": "中京ダ1800m 成績 0-0-0-0 (未出走)。中京は2025年1月の3歳1勝クラス(ダ1400m)4着の1戦のみ / ダ1800m以上は未経験。最長は札幌ダ1700m(ポプラS1着)。東京ダ1600mは4戦2-1-0-1(ほか東京ダ1400mの新馬戦1着)"
+  },
+  "races": [
+   {
+    "date": "2026/11/14",
+    "race_name": "武蔵野S",
+    "grade": "G3",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 4,
+    "popularity": 2,
+    "jockey": "横山武史",
+    "time": "1:35.4",
+    "margin": "0.1",
+    "passing": "4-4",
+    "last3f": 35.9,
+    "last3f_rank": 7,
+    "pace": "M",
+    "pace_detail": "前半3F35.0-後半3F36.1、ラップ12.4-11.1-11.5-12.2-12.0-11.9-11.7-12.5。逃げたルヴァレドクールが1着、2番手ライノが3着の前残り",
+    "trouble": "4枠7番から好位4〜5番手。騎手によると向正面で手応えが鈍る場面があった",
+    "content_grade": 0,
+    "content_comment": "好位から運んで勝ち馬と0.1秒差の4着。前残りの展開で前にいた馬を捕まえきれず、後方から来たダノンフィーゴにも差された。重賞初挑戦で差は小さいが、恵まれた位置取りを考えれば着順どおり。",
+    "jockey_comment": "横山武史騎手: 思ったよりペースが遅く息は入り、良い感じで運べたが、向正面で引く形になった。馬は前走より良くなっていた。結果だけが残念",
+    "sources": [
+     "https://db.netkeiba.com/race/202605050311/",
+     "https://news.netkeiba.com/?pid=news_view&no=348791",
+     "https://news.netkeiba.com/?pid=news_view&no=348783"
+    ]
+   },
+   {
+    "date": "2026/10/03",
+    "race_name": "グリーンチャンネルC",
+    "grade": "L",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 15,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "横山武史",
+    "time": "1:35.3",
+    "margin": "0.2",
+    "passing": "7-6",
+    "last3f": 35.6,
+    "last3f_rank": 2,
+    "pace": "M",
+    "pace_detail": "前半3F35.1-後半3F36.0、ラップ12.2-11.0-11.9-12.0-12.0-11.9-11.8-12.3。勝ち馬ドンエレクトスが逃げ切り",
+    "trouble": "なし(中団からの差し届かず)。-6kg",
+    "content_grade": 0,
+    "content_comment": "昇級初戦で1番人気。中団から上がり2位の35.6で追い上げたが、逃げ切ったドンエレクトスに3/4馬身届かず2着。逃げ馬が残る流れの中で、差し勢では最先着した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202605040111/"
+    ]
+   },
+   {
+    "date": "2026/08/02",
+    "race_name": "ポプラS",
+    "grade": "3勝クラス",
+    "venue": "札幌",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 10,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "横山武史",
+    "time": "1:44.6",
+    "margin": "-0.3",
+    "passing": "6-6-3-3",
+    "last3f": 36.2,
+    "last3f_rank": 2,
+    "pace": "M",
+    "pace_detail": "ラップ7.0-11.4-12.4-12.4-12.6-12.3-12.1-12.2-12.2。中盤12秒台前半〜半ばで淀みなく流れる持続戦。逃げ馬は7着",
+    "trouble": "なし。58kg",
+    "content_grade": 0,
+    "content_comment": "中団から3角で外を回って好位に押し上げ、1馬身3/4差で完勝。小回りのコーナー4つの1700mでも、自分から動いて勝ち切った。相手は10頭立ての3勝クラスで、着順どおりの内容。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202601010410/"
+    ]
+   },
+   {
+    "date": "2026/05/24",
+    "race_name": "三峰山特別",
+    "grade": "2勝クラス",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 16,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "横山武史",
+    "time": "1:36.6",
+    "margin": "-0.9",
+    "passing": "2-2",
+    "last3f": 35.3,
+    "last3f_rank": 1,
+    "pace": "S",
+    "pace_detail": "前半3F35.8-後半3F35.3、ラップ12.4-11.1-12.3-12.9-12.6-12.2-11.5-11.6。中盤が緩んでラスト2F11秒台の上がり勝負",
+    "trouble": "なし。約1年4か月の休み明けで+10kg",
+    "content_grade": 0,
+    "content_comment": "長期休養明けで、2番手から上がり最速タイの35.3で5馬身差の圧勝。スローの番手で展開は楽だったが、後続をまったく寄せつけなかった。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202605021008/"
+    ]
+   },
+   {
+    "date": "2025/02/01",
+    "race_name": "3歳1勝クラス",
+    "grade": "1勝クラス",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 13,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "横山武史",
+    "time": "1:37.2",
+    "margin": "-0.3",
+    "passing": "4-3",
+    "last3f": 36.1,
+    "last3f_rank": 2,
+    "pace": "M",
+    "pace_detail": "前半3F35.2-後半3F36.4、ラップ12.3-11.1-11.8-12.8-12.8-12.4-11.9-12.1",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位3〜4番手から抜け出して2馬身差の快勝。3歳1勝クラスとして標準的な内容で、この後に約1年4か月の休養に入った。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202505010104/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "1週前追い切りの報道は見つからなかった(スポニチ「追ってひと言」、デイリー出走馬ナビにも記載なし)"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": null,
+   "body_weight_note": "前走武蔵野S 530kg(+8)。休養明け以降は522-530kgで推移",
+   "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml"
+   ]
+  },
+  "notes": [
+   "【出走は微妙】登録19頭・フルゲート16頭。報道(検索結果の要約)によると除外対象の繰り上がり順はハピ→ヘニーガイスト→リビアングラス。ダノンフィーゴの回避でハピが繰り上がって出走可能となり(スポニチ)、ヘニーガイストは補欠1番手と推定。もう1頭回避が出なければ除外",
+   "騎手は未定(netkeiba想定 12/1時点で○○)。主戦の横山武史は5戦連続で騎乗していた",
+   "JRAレーティング110(登録日本馬中15位)",
+   "1800m・中京・G1はいずれも初めて。重賞は武蔵野S4着の1戦のみ",
+   "netkeiba予想オッズ(12/1時点)は10番人気35.0倍"
+  ]
+ },
  "テンカジョウ": {
   "profile": {
    "sire": "サンダースノー",
@@ -337,12 +514,13 @@
    "final": null,
    "trend": "平行",
    "grade": "B",
-   "trainer_comment": "大林助手は、今朝は負荷より騎手に感触をつかんでもらう狙いで、時計はイメージどおり、騎手も癖を分かってくれたと話す。岡田師は、状態はいい意味で変わらず、ひと叩きして良くなってきた。前走は力を出し切れなかったのでゲートがポイントと話している。",
+   "trainer_comment": "大林助手は、今朝は負荷より騎手に感触をつかんでもらう狙いで、時計はイメージどおり、騎手も癖を分かってくれたと話す。岡田師は、状態はいい意味で変わらず、ひと叩きして良くなってきた。前走は力を出し切れなかったのでゲートがポイントと話している。 報知の1週前まとめでは、大林助手が状態を維持するイメージで、精神面が大人になり馬体も完成してきたと話している。",
    "body_weight_note": "前走JBCレディスクラシック493kg(-10)、前々走503kg(+14)",
    "sources": [
     "https://news.netkeiba.com/?pid=news_view&no=350049",
     "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
-    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml"
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
+    "https://news.netkeiba.com/?pid=news_view&no=350634"
    ]
   },
   "notes": [
@@ -530,6 +708,184 @@
    "管理する手塚貴徳師は2026年3月開業で、武蔵野Sが厩舎の重賞初勝利。もとは故・田村康仁調教師の管理馬",
    "netkeiba予想オッズ(12/1時点)は11番人気39.0倍",
    "最終追い切りは12月2日(水)の見込み(12/1の記事で翌日追い切り予定と報道)だが、内容は未確認"
+  ]
+ },
+ "ドンインザムード": {
+  "profile": {
+   "sire": "アジアエクスプレス",
+   "dam_sire": "アグネスタキオン",
+   "trainer": "今野貞一 (栗東)",
+   "owner": "山田貢一",
+   "career": "通算 14戦5勝 [5-2-3-4] (主な勝ち鞍: 2025レパードS(G3), 2026オアシスS(L), 2026欅S(OP))",
+   "running_style": "先行",
+   "course_record": "中京ダ1800m 成績 1-0-0-0 (2025/1/6 3歳1勝クラス1着) / ダ1800mは通算5戦3-0-0-2(新馬・1勝クラス・レパードSで勝利、もちの木賞6着・2勝クラス6着)。ダ1900m以上はUAEダービー3着、ジャパンダートクラシック(2000m)11着。2026年は1400-1600mで[2-1-1-1]"
+  },
+  "races": [
+   {
+    "date": "2026/11/14",
+    "race_name": "武蔵野S",
+    "grade": "G3",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 15,
+    "popularity": 1,
+    "jockey": "荻野極",
+    "time": "1:36.4",
+    "margin": "1.1",
+    "passing": "6-4",
+    "last3f": 36.8,
+    "last3f_rank": 15,
+    "pace": "M",
+    "pace_detail": "前半3F35.0-後半3F36.1、ラップ12.4-11.1-11.5-12.2-12.0-11.9-11.7-12.5。逃げたルヴァレドクールが押し切り、前残りの決着",
+    "trouble": "3枠6番から好位4番手の馬群の中。直線半ばで苦しくなり失速。陣営によると直線で呼吸音が乱れた(喉の換気不良の疑い、内視鏡では異常なし)",
+    "content_grade": 1,
+    "content_comment": "1番人気で好位4番手と理想的な位置にいたが、直線は全く伸びず1.1秒差の15着。前残りの展開で好位から沈んだのは能力どおりではなく、呼吸の乱れというはっきりした敗因がある。度外視してよい一戦と見られるが、喉の問題が再発するリスクは残る。",
+    "jockey_comment": "荻野騎手: 直線半ばで苦しくなり、本来の反応ではなかった(報道見出しより)",
+    "sources": [
+     "https://db.netkeiba.com/race/202605050311/",
+     "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml"
+    ]
+   },
+   {
+    "date": "2026/07/26",
+    "race_name": "東海S",
+    "grade": "G3",
+    "venue": "中京",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 14,
+    "finish": 3,
+    "popularity": 1,
+    "jockey": "荻野極",
+    "time": "1:23.3",
+    "margin": "0.5",
+    "passing": "2-2",
+    "last3f": 37.2,
+    "last3f_rank": 7,
+    "pace": "H",
+    "pace_detail": "前半3F34.2-後半3F36.9の前傾ラップ(12.3-10.8-11.1-11.7-12.2-12.2-12.5)。勝ち馬マテンロウコマンドは同じ2番手、2着メイショウハチローが逃げ",
+    "trouble": "58kg。ハイペースの2番手を追走",
+    "content_grade": 1,
+    "content_comment": "前半34.2のハイペースを2番手で追い、先行2頭に交わされず粘られて0.5秒差の3着。4着以下の先行勢は総崩れで、58kgを背負っての内容は悪くない。ただし勝ち馬とは同じ位置から2馬身半離された。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202607020207/"
+    ]
+   },
+   {
+    "date": "2026/05/23",
+    "race_name": "欅S",
+    "grade": "OP",
+    "venue": "東京",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 16,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "荻野極",
+    "time": "1:22.0",
+    "margin": "-1.2",
+    "passing": "3-3",
+    "last3f": 35.8,
+    "last3f_rank": 5,
+    "pace": "H",
+    "pace_detail": "前半3F34.3-後半3F36.1、ラップ12.4-10.7-11.2-11.6-12.0-12.0-12.1",
+    "trouble": "なし。59kg",
+    "content_grade": 1,
+    "content_comment": "59kgのトップハンデ相当でハイペースの3番手から抜け出し、7馬身差の圧勝。一緒に先行した馬は軒並み失速し、2〜3着は後方待機の馬。稍重とはいえ1:22.0の好時計で、OP特別では力が抜けていた。",
+    "jockey_comment": "荻野騎手: この距離でのレースが器用になってきた、強い競馬だった(中日スポーツ見出しより)",
+    "sources": [
+     "https://db.netkeiba.com/race/202605020911/"
+    ]
+   },
+   {
+    "date": "2026/04/26",
+    "race_name": "オアシスS",
+    "grade": "L",
+    "venue": "東京",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 15,
+    "finish": 1,
+    "popularity": 2,
+    "jockey": "荻野極",
+    "time": "1:35.6",
+    "margin": "-0.1",
+    "passing": "6-6",
+    "last3f": 35.4,
+    "last3f_rank": 2,
+    "pace": "H",
+    "pace_detail": "前半3F34.3-後半3F37.4、ラップ12.3-10.8-11.2-11.8-12.1-12.6-12.6-12.2の前傾消耗戦。逃げたプロトポロスは15着",
+    "trouble": "なし。ハンデ57.5kg",
+    "content_grade": 0,
+    "content_comment": "ハイペースを中団6番手で運び、上がり2位タイ35.4で先行したテーオーパスワードを3/4馬身差し切った。展開は差し向きだったが、ハンデ57.5kgを背負い1番人気馬を退けた。着順どおりの内容で、1600mでも勝てることを示した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202605020210/"
+    ]
+   },
+   {
+    "date": "2026/02/15",
+    "race_name": "バレンタインS",
+    "grade": "OP",
+    "venue": "東京",
+    "distance": 1400,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "荻野極",
+    "time": "1:23.1",
+    "margin": "0.1",
+    "passing": "6-6",
+    "last3f": 35.2,
+    "last3f_rank": 4,
+    "pace": "M",
+    "pace_detail": "前半3F35.3-後半3F35.9、ラップ12.4-11.3-11.6-11.8-11.8-11.7-12.4。勝ち馬ウェットシーズンの逃げ切り",
+    "trouble": "なし。ハンデ57.5kg、+12kg",
+    "content_grade": 0,
+    "content_comment": "中団から上がり35.2で追い込んだが、逃げたウェットシーズンを1/2馬身捕らえきれず2着。逃げ馬向きのミドルペースで、差して届かなかったのは展開の差。+12kgの馬体増でも崩れなかった。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202605010610/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/11/29",
+    "course": "栗東CW",
+    "time": "6F 84.0-36.8",
+    "last1f": 11.5,
+    "style": null,
+    "partner": null,
+    "eval": "前走後の初時計(日曜追い)。今野師は呼吸が良かったとして大丈夫そうと評価(日刊スポーツ報道を検索結果経由で確認)。水曜の1週前追い切りの有無と時計は未確認"
+   },
+   "final": null,
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "今野師: 体はすごく元気。千八は久々だが勝っている距離で、むしろ千四はギリギリなくらい。前走は直線で呼吸音が乱れた。内視鏡検査では異常なし。エンジンが良すぎて喉の換気が追いつかなかった可能性があるとの見方。今回はクロス鼻革に加えて舌を縛って臨む。",
+   "body_weight_note": "前走武蔵野S 536kg(-4)。500kg台後半の大型馬",
+   "sources": [
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
+    "https://news.yahoo.co.jp/articles/609bdb3cfc7e834ff10af1bdcc5302166d564924",
+    "https://tospo-keiba.jp/breaking_news/78430"
+   ]
+  },
+  "notes": [
+   "荻野極騎手が継続騎乗(2025コールドムーンS以降6戦続けて騎乗)",
+   "前走の大敗は呼吸の乱れが原因と陣営は説明。舌縛りとクロス鼻革で対策するが、喉の不安が解消したかは実戦まで分からない",
+   "中京ダ1800mは3歳時の1勝クラスで1戦1勝。2025レパードS(新潟ダ1800m・不良)の勝ち馬で、陣営も千八を歓迎",
+   "JRAレーティング112(登録日本馬中11位で、優先出走の上位10頭からは外れる)。ダノンフィーゴの回避で登録18頭となり、16頭立てなら2頭が除外。除外の順番は未確認",
+   "netkeiba予想オッズ(12/1時点)は7番人気18.7倍",
+   "training.week_before の日曜CW時計とtrainer_commentの一部(29日の内容、舌縛り)は日刊スポーツ・東スポのYahoo転載記事を検索結果の要約で確認しただけで、本文は直接読めていない"
   ]
  }
 }
