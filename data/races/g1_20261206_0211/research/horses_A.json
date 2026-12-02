@@ -162,25 +162,30 @@
     "eval": "坂井騎手騎乗。時計のかかる坂路で無理せず手控えたが、2週前から負荷をかけて息をつくってきたとのこと"
    },
    "final": {
-    "date": "2026/12/02(推定。今週水曜の報道)",
+    "date": "2026/12/02",
     "course": "栗東坂路(馬場悪化)",
     "time": "4F 54.7 (3F 39.7・2F 25.9 の報道あり)",
     "last1f": 13.0,
     "style": "馬なり(ほぼ馬なり)",
     "partner": "単走",
-    "eval": "坂井騎手騎乗。馬場が悪く時計は平凡だが反応は良好と各紙。サラッとした仕上げ"
+    "eval": "坂井騎手騎乗。馬場が悪く時計は平凡だが反応は良好と各紙。サラッとした仕上げ。サンスポは馬場の真ん中を力強く登坂、ひと叩きの上積みを感じさせると評価。坂井騎手は「内容自体は良かった」、馬場が重く時計は出なかったと説明"
    },
    "trend": "上昇",
    "grade": "B",
-   "trainer_comment": "大久保師は前走は休み明けの感じで、今回の方が気配は良いと評価。無理をしない調整だが内容は良かったとし「しっかり仕上げます」。八木助手は前走は慎重に仕上げすぎた可能性と地方の馬場を敗因に挙げ、いい仕上がりで出せるとコメント。坂井騎手も状態の上向きを感じているとのこと",
+   "trainer_comment": "大久保師は前走は休み明けの感じで、今回の方が気配は良いと評価。無理をしない調整だが内容は良かったとし「しっかり仕上げます」。八木助手は前走は慎重に仕上げすぎた可能性と地方の馬場を敗因に挙げ、いい仕上がりで出せるとコメント。坂井騎手も状態の上向きを感じているとのこと。【12/2追い切り後】大久保師は1週前に強い負荷をかけたので今週はリズム重視、年齢でズブさが出てきたため先週・先々週に続き騎手に多めに乗ってもらったと説明(サンスポ)。坂井騎手は年齢とともに調教では動かなくなってきたが、競馬では走ってくれるはずとの趣旨",
    "body_weight_note": "前走484kg(+8)。前年チャンピオンズC勝利時は474kg",
    "sources": [
     "https://news.netkeiba.com/?no=350088&pid=news_view",
     "https://news.netkeiba.com/?no=350535&pid=news_view",
     "https://news.yahoo.co.jp/articles/b41b3a1d3f5d53ff702e096dca22f93e30da353a",
     "https://news.yahoo.co.jp/articles/c3516c544ead8f6c9f33db57da4eff3aba77e66f",
-    "https://news.yahoo.co.jp/articles/fc70f7563a9cdc4ec34d4b5f0a5e3572faa31498"
-   ]
+    "https://news.yahoo.co.jp/articles/fc70f7563a9cdc4ec34d4b5f0a5e3572faa31498",
+    "https://www.sanspo.com/race/article/general/20261202-BW4R3KBIVJNKFBOBSSNHPSVX7A/",
+    "https://www.sanspo.com/race/article/general/20261202-2YJBXVAC4FKSDEMIWXNYHSERAI/",
+    "https://www.nikkansports.com/keiba/news/202612020000607.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261201s00004048409000c.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "前年覇者。連覇ならトランセンド、レモンポップに続く史上3頭目で、牝馬では初(報道)",
@@ -353,15 +358,20 @@
    "final": null,
    "trend": "平行",
    "grade": "B",
-   "trainer_comment": "田中博師は体が良くなってたくましさが出て、バランスも良化したと評価。最後にやめる癖があったため準備運動から変え、最後までハミを取るよう修正。前走で改善を感じたとのこと。短い間隔で使うと消耗するタイプで、2か月の間隔がこの馬には合うとの見立て。前走は左右差の解消で走りが良くなったと報道。最終追い切りは12/3(木)予定と報知が報道",
+   "trainer_comment": "田中博師は体が良くなってたくましさが出て、バランスも良化したと評価。最後にやめる癖があったため準備運動から変え、最後までハミを取るよう修正。前走で改善を感じたとのこと。短い間隔で使うと消耗するタイプで、2か月の間隔がこの馬には合うとの見立て。前走は左右差の解消で走りが良くなったと報道。最終追い切りは12/3(木)予定と報知が報道。【12/2時点】最終追い切りは12/3(木)予定とサンスポも報道(12/2朝の時点で未実施)。12/1はBコース1周後に坂路2本のキャンター。山崎助手は状態は徐々に上がっており、操作性も理想に近づいてきたとコメント。戸崎騎手は共同会見で、陣営から順調と聞いている、初の中京も全く問題ないと話した",
    "body_weight_note": "前走552kg(+1)。550kg前後で安定",
    "sources": [
     "https://news.netkeiba.com/?no=350009&pid=news_view",
     "https://news.netkeiba.com/?no=350630&pid=news_view",
     "https://news.netkeiba.com/?no=350588&pid=news_view",
     "https://www.daily.co.jp/umaya/news/2026/11/27/0021077155.shtml",
-    "https://news.yahoo.co.jp/articles/abe4bfde8ff6d1bb0f1793a6a1e08b671290502a"
-   ]
+    "https://news.yahoo.co.jp/articles/abe4bfde8ff6d1bb0f1793a6a1e08b671290502a",
+    "https://www.sanspo.com/race/article/general/20261202-YNB6U6C2OJJJNKMIVEPT2XU3UM/",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261201s00004048397000c.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html"
+   ],
+   "final_note": "最終追い切りは12/3(木)予定のため未記入(12/2 21:00時点)",
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "中京は初参戦。JRAのレースは2025年アンタレスS(1着)以来で、JRAのG1は2025年フェブラリーS(3着)以来2度目",
@@ -531,23 +541,27 @@
    "final": {
     "date": "2026/12/02",
     "course": "美浦W(坂路1本の後)",
-    "time": "6F 84.9",
+    "time": "6F 84.9-67.2-51.9-37.6 (サンスポ)",
     "last1f": 12.0,
     "style": "併せ馬(馬なり〜軽め、推定)",
-    "partner": "バトルクライ(同レース出走、原優介騎乗)と併せ半馬身遅れ(クビ差遅れとする報道もあり)",
-    "eval": "遅れたが、気合が乗りすぎないよう抑えた調整との説明。陣営は状態の上向きを強調"
+    "partner": "バトルクライ(同レース出走、OP、原優介騎乗)を2馬身先行する形で直線へ。反応が鈍く半馬身遅れ(サンスポ)。日刊はバトルクライが手応えで勝って首ほど先着と報道(バトルクライは5F66.7-37.1-11.9)",
+    "eval": "遅れたが、気合が乗りすぎないよう抑えた調整との説明。陣営は状態の上向きを強調。サンスポは、もともと稽古駆けしないタイプで時計はまずまず出ており、遅れは心配いらないとの見立て"
    },
    "trend": "上昇",
    "grade": "B",
-   "trainer_comment": "高木師は、秋2戦を使って体はできており、気負わないように調整したと説明。状態は明らかに上がってきていて、これまでと比べて遜色ないとのこと。今回がラストラン",
+   "trainer_comment": "高木師は、秋2戦を使って体はできており、気負わないように調整したと説明。状態は明らかに上がってきていて、これまでと比べて遜色ないとのこと。今回がラストラン。【12/2追い切り後】高木師は、強い調教だと気合が乗りすぎるので1週前も含め注意してきた、苦しさもなさそうと説明。展開は多少でも流れてほしいとし、種牡馬入りに向けタイトルが欲しいとも(日刊)",
    "body_weight_note": "前走487kg(+2)。南部杯は485kg(-7)。480kg台で安定",
    "sources": [
     "https://news.netkeiba.com/?no=350063&pid=news_view",
     "https://dir.netkeiba.com/keiba/news/news_preview.html?no=350712",
     "https://news.yahoo.co.jp/articles/73a68574c959dc2914c0f622c2730e0c3ea3612e",
     "https://news.yahoo.co.jp/articles/da4203d5615253539e9ea146d8fbfcc6ff15be61",
-    "https://news.yahoo.co.jp/articles/3b5676378664e38ccc0af28e94d1909a21a4d930"
-   ]
+    "https://news.yahoo.co.jp/articles/3b5676378664e38ccc0af28e94d1909a21a4d930",
+    "https://www.sanspo.com/race/article/general/20261202-VU6NPLXKLRMYXKH7R5RJWQ3V5E/",
+    "https://www.nikkansports.com/keiba/news/202612020000485.html",
+    "https://www.nikkansports.com/keiba/news/202612020000604.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "引退レース。チャンピオンズCは3年連続2着で、JRAのG1は未勝利(フェブラリーSも2着が2回)",
@@ -719,22 +733,25 @@
    "final": {
     "date": "2026/12/02",
     "course": "栗東CW",
-    "time": "6F 83.1",
+    "time": "6F 83.1-66.9-52.2-37.2 (サンスポ)",
     "last1f": 11.4,
     "style": "単走(ラスト1Fだけ軽く促す)",
     "partner": "単走",
-    "eval": "四位師の指示どおり、最後の1Fだけシャープに伸びる機敏な動き。時計も上々"
+    "eval": "四位師の指示どおり、最後の1Fだけシャープに伸びる機敏な動き。時計も上々。サンスポは出だしから前向きで切れのいいフットワーク、好調を高いレベルでキープと評価"
    },
    "trend": "上昇",
    "grade": "B",
-   "trainer_comment": "四位師はすこぶる元気で順調、状態をキープできているとコメント。前走後は在厩で調整し、デキを落とさないように仕上げてきた。中京も左回りも問題ないとの見方。厩務員は悔いのないよう仕上げたと話す。今年最後のレースなので何とか頑張ってほしいとも",
+   "trainer_comment": "四位師はすこぶる元気で順調、状態をキープできているとコメント。前走後は在厩で調整し、デキを落とさないように仕上げてきた。中京も左回りも問題ないとの見方。厩務員は悔いのないよう仕上げたと話す。今年最後のレースなので何とか頑張ってほしいとも。【12/2追い切り後】四位師は「いい動きだったね」、指示どおりの内容で順調と納得。G1の壁に阻まれてきたので今回は何とか、とも(サンスポ・日刊)",
    "body_weight_note": "前走502kg(-3)。500kg前後で安定",
    "sources": [
     "https://dir.netkeiba.com/keiba/news/news_preview.html?no=350584",
     "https://news.yahoo.co.jp/articles/f0e8a313478c88e54f34a72418da930a40701708",
     "https://news.yahoo.co.jp/articles/b646997a0f247b064423d31cef7d4999a575a7b9",
-    "https://www.radionikkei.jp/keiba_article/news/c_273.html"
-   ]
+    "https://www.radionikkei.jp/keiba_article/news/c_273.html",
+    "https://www.sanspo.com/race/article/general/20261202-SRTEATQX4JLHBINICQWZTEQF3M/",
+    "https://www.nikkansports.com/keiba/news/202612020000897.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "みやこS後、横山和生騎手で継続騎乗と四位師が発表(netkeiba)",
@@ -904,17 +921,30 @@
     "partner": "ミッキーゴールドと併せ馬(先着/併入は未確認)",
     "eval": "松山騎手が騎乗し、前走とガラッと変わり乗り味も良いと好感触。一方で、時計は速いが追われてからの反応や集中力に物足りなさがあるとする辛口の評価(×)もある"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/02(推定。中日スポーツの12/2追い切り記事群に含まれる。記事本文は直接取得できず)",
+    "course": "栗東坂路",
+    "time": "4F 53.8-39.4-12.3",
+    "last1f": 12.3,
+    "style": null,
+    "partner": null,
+    "eval": "前走みやこS5着から上昇ムードで、坂路を軽快に駆け上がったと中日スポーツが報道(検索要約で確認、本文未取得)。騎乗者・併せ馬の有無は未確認。東スポも『叩いて上積みが見込める』と見出しで評価"
+   },
    "trend": "上昇",
    "grade": "B",
-   "trainer_comment": "池江師の直接の談話は確認できず。報道では、本来の走りができればG1でも、という感触と伝えられる。松山騎手は1週前の動きに「これは走るわ」と手応え。暑さに弱いタイプで、マーキュリーCは調整に影響があったとのこと",
+   "trainer_comment": "池江師の直接の談話は確認できず。報道では、本来の走りができればG1でも、という感触と伝えられる。松山騎手は1週前の動きに「これは走るわ」と手応え。暑さに弱いタイプで、マーキュリーCは調整に影響があったとのこと。【12/2追い切り後】池江師は動きは良かった、先週の段階でガラッと変わり良い頃の状態に戻ったとし、左回り・距離も合うとの見方(中日スポーツ見出し・検索要約)。1週前の追ってひと言でも池江師は、暑さに弱く前走は仕上がり途上、ダート馬としてはまだ線が細く成長の余地があると話していた(スポニチ)",
    "body_weight_note": "前走518kg(+1)。510kg台で安定",
    "sources": [
     "https://news.netkeiba.com/?no=350645&pid=news_view",
     "https://news.netkeiba.com/?no=348544&pid=news_view",
     "https://umanity.jp/racedata/race_newsdet.php?nid=11883062",
-    "https://www.next-group.co.jp/https:/www.next-group.co.jp/blog/%E3%80%90%E3%83%81%E3%83%A3%E3%83%B3%E3%83%94%E3%82%AA%E3%83%B3%E3%82%BA%E3%82%AB%E3%83%83%E3%83%972026%E3%80%91%E4%B8%AD%E9%96%93%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E8%A9%95%E4%BE%A1%EF%BD%9C/"
-   ]
+    "https://www.next-group.co.jp/https:/www.next-group.co.jp/blog/%E3%80%90%E3%83%81%E3%83%A3%E3%83%B3%E3%83%94%E3%82%AA%E3%83%B3%E3%82%BA%E3%82%AB%E3%83%83%E3%83%972026%E3%80%91%E4%B8%AD%E9%96%93%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E8%A9%95%E4%BE%A1%EF%BD%9C/",
+    "https://www.chunichi.co.jp/article/1347812",
+    "https://news.yahoo.co.jp/articles/c705aff8184da2549cd2f17f68b1ff81866daec9",
+    "https://tospo-keiba.jp/forecast/78447",
+    "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "松山弘平騎手で継続騎乗(みやこS後に池江師が明言、netkeiba)",
