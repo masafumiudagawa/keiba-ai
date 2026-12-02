@@ -1,0 +1,40 @@
+{
+  "id": "g1_20261206_0211",
+  "auto": true,
+  "grade": "G1",
+  "trends": {
+    "age_bias": {
+      "3": 10,
+      "4": 12,
+      "5": 10,
+      "6": 5,
+      "7": 2,
+      "8": 0
+    },
+    "style_bias": {
+      "nige": 5,
+      "senko": 6,
+      "sashi": 6,
+      "oikomi": 3
+    },
+    "gate_bias": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "gate_bias_note": "未調査（自動作成の初期値）。クラウドの調査で過去10年の傾向に置き換える",
+    "pace_tendency": "balanced"
+  },
+  "race_type": "jra",
+  "name": "チャンピオンズC",
+  "date": "2026-12-06",
+  "venue": "中京",
+  "post_time": "15:40",
+  "netkeiba_race_id": "202607040211",
+  "field_size": 19
+}
