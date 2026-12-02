@@ -6,7 +6,7 @@ interface Leg { leg: number; race_id: string; label: string; post_time: string; 
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
 interface Fade { leg: number; fav: number; fav_odds: number; fav_prob: number; covered: boolean; others: number; if_win: { hit_prob: number; payout_median: number } | null; if_lose: { hit_prob: number; payout_median: number } | null }
-interface Res { basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
+interface Res { tabs?: string[]; basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
 
 const PRESETS = [10000, 30000, 50000, 100000]
 const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
@@ -23,7 +23,8 @@ export default function Win5() {
   const [input, setInput] = useState(String(budget))
   const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
   const [basis, setBasis] = useState<string>(() => ls.get('basis2', 'market'))
-  const [marks, setMarks] = useState<Record<string, string>>(() => ls.get('marks', {}))
+  const [day, setDay] = useState('')   // 空 = 自動（今日、無ければ次の開催）。土日2回ある週は切り替え
+  const [marks, setMarks] = useState<Record<string, string>>({})
   const [hedge, setHedge] = useState<boolean>(() => ls.get('hedge', false))
   const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
   const [res, setRes] = useState<Res | null>(null)
@@ -36,18 +37,18 @@ export default function Win5() {
   useEffect(() => {
     let alive = true
     setErr('')
-    fetch(`/api/win5?budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
+    fetch(`/api/win5?date=${day}&budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
-      .then(d => { if (alive) setRes(d) })
+      .then(d => { if (!alive) return; setRes(d); if (!day && d.date) { setDay(d.date); setMarks(ls.get(`marks-${d.date}`, {})) } })
       .catch(e => { if (alive) setErr(String(e)) })
     return () => { alive = false }
-  }, [budget, objective, basis, marksParam, tick, hedge])
+  }, [day, budget, objective, basis, marksParam, tick, hedge])
 
   const cycle = (leg: number, no: number) => setMarks(m => {
     const k = `${leg}-${no}`
     const nv = MARK_NEXT[m[k] || '']
     const next = { ...m }; if (nv) next[k] = nv; else delete next[k]
-    ls.set('marks', next); return next
+    ls.set(`marks-${day}`, next); return next
   })
   const applyBudget = (b: number) => { const v = Math.max(100, Math.round(b / 100) * 100); setBudget(v); setInput(String(v)); ls.set('budget', v) }
 
@@ -75,6 +76,19 @@ export default function Win5() {
       <PageHeader title={`WIN5（${res.date.replaceAll('-', '.')}）`}
         sub="5レースの1着をすべて当てる馬券。予算内（1点100円）で「当たる確率」が一番高くなる頭数の組み合わせを探します"
         right={<div className="text-[10px] text-slate-400 text-right">オッズ {legs[0]?.odds_at?.slice(11, 16) || res.fetched_at.slice(11)} 時点・3分ごとに更新<br />キャリーオーバー {res.carryover ? man(res.carryover) : 'なし'}</div>} />
+
+      {(res.tabs?.length ?? 0) > 1 && (
+        <div className="card p-3 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold text-slate-500">今週は{res.tabs!.length}回</span>
+          <div className="seg">
+            {res.tabs!.map(d => {
+              const w = '日月火水木金土'[new Date(d + 'T00:00:00+09:00').getDay()]
+              return <button key={d} onClick={() => { setRes(null); setDay(d); setMarks(ls.get(`marks-${d}`, {})) }} className={`seg-item ${res.date === d ? 'seg-active' : ''}`}>{Number(d.slice(5, 7))}/{Number(d.slice(8))}（{w}）</button>
+            })}
+          </div>
+          <span className="text-[11px] text-slate-400">印は回ごとに別々に保存されます</span>
+        </div>
+      )}
 
       {/* 予算と目的 */}
       <div className="card p-4 space-y-3">
@@ -197,7 +211,7 @@ export default function Win5() {
                     <td className="text-right"><button className="text-[11px] font-bold text-brand-700 hover:underline" onClick={() => { setHedge(true); ls.set('hedge', true) }}>この案にする</button></td></tr>}
                   {hedge && <tr><td colSpan={6} className="text-[11px] text-amber-700">今は「本命＋もう1頭（保険）」で組んでいます。<button className="font-bold underline" onClick={() => { setHedge(false); ls.set('hedge', false) }}>保険をやめる</button></td></tr>}
                   <tr><td>1倍台の本命を消す</td><td className="text-right font-mono">{res.fade_alt.counts.join('×')}</td><td className="text-right font-mono text-emerald-700">{(res.fade_alt.hit_prob * 100).toFixed(1)}%</td><td className="text-right">{man(res.fade_alt.payout_median)}</td><td className="text-right font-mono">{(res.fade_alt.expected_return * 100).toFixed(0)}%</td>
-                    <td className="text-right"><button className="text-[11px] font-bold text-brand-700 hover:underline" onClick={() => setMarks(m => { const n = { ...m }; res.fade!.forEach(f => { if (n[`${f.leg}-${f.fav}`] !== 'A') n[`${f.leg}-${f.fav}`] = 'X' }); ls.set('marks', n); return n })}>この案にする</button></td></tr>
+                    <td className="text-right"><button className="text-[11px] font-bold text-brand-700 hover:underline" onClick={() => setMarks(m => { const n = { ...m }; res.fade!.forEach(f => { if (n[`${f.leg}-${f.fav}`] !== 'A') n[`${f.leg}-${f.fav}`] = 'X' }); ls.set(`marks-${day}`, n); return n })}>この案にする</button></td></tr>
                 </tbody>
               </table>
               <p className="mt-1 text-[10px] text-slate-400">「この案にする」で本命に×が付きます。馬をタップして印を外せば元に戻ります。</p>

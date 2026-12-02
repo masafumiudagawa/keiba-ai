@@ -60,10 +60,43 @@ def _get(url: str, **kw) -> requests.Response:
 
 
 # ---------------------------------------------------------------- 取得
-def fetch_card() -> dict:
-    """今週（当日）の WIN5 対象5レース"""
+def parse_tabs(html: str) -> list[dict]:
+    """WIN5 ページの日付タブ（土日2回ある週もある）→ [{idx, date}]"""
+    y = re.search(r"(\d{4})年(\d{1,2})月\d{1,2}日", html)
+    year, m0 = (int(y.group(1)), int(y.group(2))) if y else (now_jst().year, now_jst().month)
+    out = []
+    for idx, mo, d in re.findall(r'win5\.html\?idx=(\d+)"[^>]*>\s*<span>(\d{1,2})月(\d{1,2})日</span>', html):
+        yy = year + 1 if int(mo) < m0 and m0 == 12 else year
+        out.append({"idx": int(idx), "date": f"{yy}-{int(mo):02d}-{int(d):02d}"})
+    return out
+
+
+def fetch_tabs() -> list[dict]:
     def f():
-        html = _get("https://race.netkeiba.com/top/win5.html").content.decode("utf-8", "replace")
+        return parse_tabs(_get("https://race.netkeiba.com/top/win5.html").content.decode("utf-8", "replace"))
+    return _cached("tabs", 300, f)
+
+
+def pick_tab(tabs: list[dict], date: str = "") -> int:
+    """表示する回: 指定日 → 今日 → これから先で一番近い日 → 最後の回"""
+    if not tabs:
+        return 0
+    if date:
+        for t in tabs:
+            if t["date"] == date:
+                return t["idx"]
+    today = now_jst().strftime("%Y-%m-%d")
+    for t in sorted(tabs, key=lambda t: t["date"]):
+        if t["date"] >= today:
+            return t["idx"]
+    return tabs[-1]["idx"]
+
+
+def fetch_card(idx: int = 0) -> dict:
+    """WIN5 対象5レース（idx はページの日付タブ。0=その週の最初の回）"""
+    def f():
+        html = _get(f"https://race.netkeiba.com/top/win5.html?idx={idx}").content.decode("utf-8", "replace")
+        tabs = parse_tabs(html)
         ids = []   # ページの並び＝発売順（複数場の日は race_id の並びと一致しない）
         for x in re.findall(r"race_id=(\d{12})", html):
             if x not in ids:
@@ -88,9 +121,10 @@ def fetch_card() -> dict:
             "race_ids": ids,
             "labels": [f"{a} {b}" for a, b in labels][:5],
             "carryover": int(co.group(1).replace(",", "")) if co else 0,
-            "date": f"{date.group(1)}-{int(date.group(2)):02d}-{int(date.group(3)):02d}" if date else "",
+            "date": next((t["date"] for t in tabs if t["idx"] == idx), None)
+                    or (f"{date.group(1)}-{int(date.group(2)):02d}-{int(date.group(3)):02d}" if date else ""),
         }
-    return _cached("card", 300, f)
+    return _cached(f"card:{idx}", 300, f)
 
 
 def fetch_shutuba(rid: str) -> dict:

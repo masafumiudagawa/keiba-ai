@@ -119,17 +119,25 @@ def parse_shutuba(rid: str) -> dict:
             "track": track.group(1) if track else "", "horses": rows}
 
 
-def find_win5() -> dict | None:
-    h = get("https://race.netkeiba.com/top/win5.html")
-    ids = []
-    for x in re.findall(r"race_id=(\d{12})", h):
-        if x not in ids:
-            ids.append(x)
-    t = clean(re.sub(r"<script.*?</script>", " ", h, flags=re.S))
-    d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", t)
-    if len(ids) < 5 or not d:
-        return None
-    return {"date": f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}", "race_ids": ids[:5]}
+def find_win5() -> list[dict]:
+    """今週の WIN5（土日2回の週もある。ページの日付タブを全部見る）"""
+    from backend.core.win5 import parse_tabs
+    base = get("https://race.netkeiba.com/top/win5.html")
+    tabs = parse_tabs(base) or [{"idx": 0, "date": ""}]
+    out = []
+    for t in tabs:
+        h = base if t["idx"] == 0 else get(f"https://race.netkeiba.com/top/win5.html?idx={t['idx']}")
+        ids = []
+        for x in re.findall(r"race_id=(\d{12})", h):
+            if x not in ids:
+                ids.append(x)
+        date = t["date"]
+        if not date:
+            d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", clean(re.sub(r"<script.*?</script>", " ", h, flags=re.S)))
+            date = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}" if d else ""
+        if len(ids) >= 5 and date:
+            out.append({"date": date, "race_ids": ids[:5]})
+    return out
 
 
 # ---------------------------------------------------------------- 作成
@@ -239,19 +247,19 @@ def ensure_g1(g: dict) -> dict:
             "research": {k: any(f.startswith(k) for f in rs) for k in ("horses_", "experts", "reviews", "weights")}}
 
 
-def ensure_win5() -> dict | None:
-    c = find_win5()
-    if not c:
-        return None
-    p = os.path.join(ROOT, "data", "win5", f"{c['date']}.json")
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    if not os.path.exists(p):
-        json.dump({"date": c["date"], "note": "自動作成。調査メモはクラウドの Claude が追記する",
-                   "races": [{"race_id": r, "horses": [], "pace": "", "sources": []} for r in c["race_ids"]]},
-                  open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    d = json.load(open(p, encoding="utf-8"))
-    c["researched_legs"] = sum(1 for r in d.get("races", []) if r.get("horses"))
-    return c
+def ensure_win5() -> list[dict]:
+    out = []
+    for c in find_win5():
+        p = os.path.join(ROOT, "data", "win5", f"{c['date']}.json")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p):
+            json.dump({"date": c["date"], "note": "自動作成。調査メモはクラウドの Claude が追記する",
+                       "races": [{"race_id": r, "horses": [], "pace": "", "sources": []} for r in c["race_ids"]]},
+                      open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        d = json.load(open(p, encoding="utf-8"))
+        c["researched_legs"] = sum(1 for r in d.get("races", []) if r.get("horses"))
+        out.append(c)
+    return out
 
 
 def main():

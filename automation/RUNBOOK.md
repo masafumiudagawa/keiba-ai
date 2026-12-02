@@ -19,7 +19,7 @@ python scripts/auto_week.py      # 今日〜7日先の JRA G1 を検出して da
 cat automation/this_week.json    # 今週の G1・WIN5 と、調査ファイルが揃っているか
 ```
 `auto_week.py` が終了コード 2 で止まり `fetch_error` が出たら、netkeiba に接続できていない（ネットワーク制限かブロック）。その場合は `this_week.json` をコミットせず、`curl -sI https://race.netkeiba.com/` などで原因を確かめて報告して終了する（通知が使えるなら持ち主に通知）。
-`this_week.json` の `g1[].research` が false の項目、`win5.researched_legs` が 5 未満なら、下のフェーズに沿って埋める。
+`this_week.json` の `g1[].research` が false の項目、`win5[]`（土日2回の週は2件）の `researched_legs` が 5 未満なら、下のフェーズに沿って埋める。
 G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_week.json` の更新だけコミット）。
 
 ## フェーズ（ルーティンは毎日動く。プロンプトに書かれたフェーズを、レース日までの日数で判断して実行。祝日の月曜開催などもあるので曜日ではなく日付で考える）
@@ -30,7 +30,7 @@ G1 ごとに `data/races/<id>/research/` を作る。形式は **`data/races/jap
 - **2日前**（枠順確定後。G1 は木曜〜金曜に確定）: `auto_week.py` で馬番が入ったことを確認。全頭の `training`（1週前・最終追い切り、評価 A〜D、陣営コメント要約）を追記。
 - **前日**: `experts.json`（新聞・予想家・YouTube・AI の印をできるだけ多く。JC では101件。`marks`・`honmei`・`reason`・`source`）、`pace_forecast`、`weather`、`track_bias`（当週の馬場傾向）、`trends`。続けて `reviews.json`（全頭の S〜D 評価・強み・不安・適性・結論と `conclusion`。形式は japan_cup_2026/research/reviews.json）。
 - 調査ファイルを書いたら `python scripts/build_race_from_research.py <id>` を実行して CSV を作り直す。
-- **WIN5**（対象は2日前〜前日に netkeiba に出る。出ていれば日数に関係なく）: `data/win5/<date>.json` の `races[]` を埋める。形式は `data/win5/2026-11-30.json` と同じ（馬ごとに `no`・`name`・`expert`（本紙印など）・`training`（調教短評と評価）・`note`、レースごとに `pace`（逃げ・先行候補と展開予想）・`sources`）。主な出典はデイリー・netkeiba の調教/厩舎コメント・競馬ラボの展開。
+- **WIN5**（対象は2日前〜前日に netkeiba に出る。出ていれば日数に関係なく。土日2回ある週は両方）: `data/win5/<date>.json` の `races[]` を埋める。形式は `data/win5/2026-11-30.json` と同じ（馬ごとに `no`・`name`・`expert`（本紙印など）・`training`（調教短評と評価）・`note`、レースごとに `pace`（逃げ・先行候補と展開予想）・`sources`）。主な出典はデイリー・netkeiba の調教/厩舎コメント・競馬ラボの展開。
   - WIN5 の買い目計算はオッズだけを土台にする（過去の検証で、データ・予想家を混ぜると精度が下がった）。調査メモは画面の参考表示用。
 
 ### B. 当日朝（毎日 9:00 JST。その日に G1 か WIN5 が無ければ終了）

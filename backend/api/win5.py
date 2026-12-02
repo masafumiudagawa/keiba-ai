@@ -30,14 +30,16 @@ def _parse_marks(s: str) -> list[dict]:
 
 
 @router.get("/win5")
-def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0):
+def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0, date: str = ""):
     try:
-        card = w5.fetch_card()
+        tabs = w5.fetch_tabs()
+        card = w5.fetch_card(w5.pick_tab(tabs, date))
     except Exception as e:
         raise HTTPException(502, f"WIN5の対象レースを取得できませんでした: {e}")
+    tab_dates = [t["date"] for t in tabs]
     ids = card.get("race_ids") or []
     if len(ids) < 5:
-        return {"available": False, "reason": "今週のWIN5対象レースがまだ出ていません", "card": card}
+        return {"available": False, "reason": "今週のWIN5対象レースがまだ出ていません", "card": card, "tabs": tab_dates}
     mk = _parse_marks(marks)
     # 予想家・調教・展開などの収集メモ（data/win5/{日付}.json、参考表示のみ）
     research = {}
@@ -156,7 +158,7 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
             curve.append({k: r[k] for k in ("budget", "stake", "tickets", "counts", "hit_prob", "profit_prob",
                                              "expected_return", "payout_median", "er_target")})
     return {
-        "available": bool(plan.get("available")), "date": card.get("date"), "carryover": carry,
+        "available": bool(plan.get("available")), "date": card.get("date"), "tabs": tab_dates, "carryover": carry,
         "objective": objective, "plan": plan, "legs": legs, "curve": curve,
         "fade": fade, "fade_alt": fade_alt, "fade_hedge": fade_hedge, "hedge": bool(hedge),
         "result": {"remaining": card.get("remaining") or [], "votes": card.get("votes"),
