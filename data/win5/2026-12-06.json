@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "note": "自動作成（auto_week.py は土曜分しか拾わないため手動で雛形のみ作成）。調査メモはクラウドの Claude が追記する",
+  "races": [
+    {
+      "race_id": "202606050210",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202607040210",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202609050211",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202606050211",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202607040211",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    }
+  ]
+}
