@@ -157,16 +157,26 @@
     "partner": null,
     "eval": "時計は遅め。友道師は前走のダメージはなく具合は良さそうと話していたが、その後回避"
    },
-   "final": null,
+   "final": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "12/2に回避が判明(歩様が硬く本調子でないため)。今週の最終追い切りの報道は見当たらず、実施していない可能性が高い(推定)"
+   },
    "trend": "下降",
    "grade": "D",
-   "trainer_comment": "1週前時点では、友道師が前走のダメージはなく、年齢とともにズブくなったので距離延長は良さそう、ペースが速くなってほしいと話していた。12月2日に歩様が硬く本調子ではないとして回避を発表。来年のフェブラリーSを目指す。",
+   "trainer_comment": "1週前時点では、友道師が前走のダメージはなく、年齢とともにズブくなったので距離延長は良さそう、ペースが速くなってほしいと話していた。12月2日に歩様が硬く本調子ではないとして回避を発表。来年のフェブラリーSを目指す。 日刊スポーツ(12/2)でも友道師が「歩様が硬かった」ため無理せず見送ると説明。繰り上がりでハピが出走可能に(スポニチ)。",
    "body_weight_note": "前走武蔵野S 460kg(-7)",
    "sources": [
     "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
     "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
-    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261202s00004048134000c.html"
-   ]
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261202s00004048134000c.html",
+    "https://www.nikkansports.com/keiba/news/202612020001065.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "【回避】12月2日、歩様が硬く本調子ではないとしてチャンピオンズC回避が報じられた(スポニチ)。繰り上がりでハピが出走可能に。出走しない前提で扱うべき",
@@ -335,15 +345,25 @@
     "partner": null,
     "eval": "1週前追い切りの報道は見つからなかった(スポニチ「追ってひと言」、デイリー出走馬ナビにも記載なし)"
    },
-   "final": null,
+   "final": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "今週の最終追い切りの報道は見つからなかった(サンスポ・日刊・スポニチ・デイリーの12/2掲載分を確認)。登録時点で除外対象の補欠。ダノンフィーゴ回避ではハピが繰り上がったため、現時点でも出走は微妙(推定)"
+   },
    "trend": null,
    "grade": null,
    "trainer_comment": null,
    "body_weight_note": "前走武蔵野S 530kg(+8)。休養明け以降は522-530kgで推移",
    "sources": [
     "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
-    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml"
-   ]
+    "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261202s00004048134000c.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "【出走は微妙】登録19頭・フルゲート16頭。報道(検索結果の要約)によると除外対象の繰り上がり順はハピ→ヘニーガイスト→リビアングラス。ダノンフィーゴの回避でハピが繰り上がって出走可能となり(スポニチ)、ヘニーガイストは補欠1番手と推定。もう1頭回避が出なければ除外",
@@ -511,7 +531,15 @@
     "partner": "単走と推定(記事に併せ馬の記載なし)",
     "eval": "新コンビの池添騎手が騎乗。負荷より感触を確かめる目的で、フォームは最後まで乱れず折り合いもスムーズ。馬三郎は状態が高いレベルで安定していると評価"
    },
-   "final": null,
+   "final": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "今週の最終追い切り(12/2水 or 12/3木)の時計・内容は確認できず(サンスポ・日刊・スポニチ・デイリーの12/2掲載分に記事なし)。gradeは1週前時点の評価を据え置き"
+   },
    "trend": "平行",
    "grade": "B",
    "trainer_comment": "大林助手は、今朝は負荷より騎手に感触をつかんでもらう狙いで、時計はイメージどおり、騎手も癖を分かってくれたと話す。岡田師は、状態はいい意味で変わらず、ひと叩きして良くなってきた。前走は力を出し切れなかったのでゲートがポイントと話している。 報知の1週前まとめでは、大林助手が状態を維持するイメージで、精神面が大人になり馬体も完成してきたと話している。",
@@ -521,7 +549,8 @@
     "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
     "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
     "https://news.netkeiba.com/?pid=news_view&no=350634"
-   ]
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "池添謙一騎手に乗り替わり(前走まで松山弘平騎手。松山はムルソーに騎乗)",
@@ -690,16 +719,27 @@
     "partner": null,
     "eval": "2本目に軽快に駆け上がった。手塚師は前走より状態が良く、充実期に入ったと評価"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/02",
+    "course": "美浦坂路(2本目)",
+    "time": "4F 53.3-39.6",
+    "last1f": 12.3,
+    "style": null,
+    "partner": "単走",
+    "eval": "馬場の外めを活気十分に駆け上がり、最後までパワフルな動き(サンスポ)。1週前(4F53.2-12.2)とほぼ同水準で、中2週でも好調維持との評"
+   },
    "trend": "上昇",
    "grade": "B",
-   "trainer_comment": "手塚師: レース後は疲れがあったが日を追って良くなり、前走よりも状態はいい。左右のバランスが良くなりコーナー4つはいいと思う、1800mはデビュー戦以来だが悪くないとの見立て。12月1日は坂路1本(4F63.0)で、奥山助手は心肺機能と成長力を評価し、底を見せておらず不安より楽しみが大きいと話した。",
+   "trainer_comment": "手塚師: レース後は疲れがあったが日を追って良くなり、前走よりも状態はいい。左右のバランスが良くなりコーナー4つはいいと思う、1800mはデビュー戦以来だが悪くないとの見立て。12月1日は坂路1本(4F63.0)で、奥山助手は心肺機能と成長力を評価し、底を見せておらず不安より楽しみが大きいと話した。 12/2最終追い後、手塚師はいつもの坂路2本の調整を踏襲したとし「状態は本当にいい」と納得の様子(サンスポ)。奥山助手は武蔵野S時より状態は上がっており、手前替えが上手でコーナー4つも問題ないと話す(日刊)。",
    "body_weight_note": "前走武蔵野S 508kg(+6)。デビュー以来最高体重で、増えながら連勝中",
    "sources": [
     "https://www.sponichi.co.jp/gamble/news/2026/11/27/kiji/20261127s00004000025000c.html",
     "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
-    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261201s00004048399000c.html"
-   ]
+    "https://www.sponichi.co.jp/gamble/news/2026/12/02/kiji/20261201s00004048399000c.html",
+    "https://www.sanspo.com/race/article/general/20261202-Z4MLRULKCBNINLXH2YKFARHPKQ/",
+    "https://www.nikkansports.com/keiba/news/202612010002387.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "騎手は未定(netkeiba想定 12/1時点で○○)。主戦の横山和生はロードクロンヌに騎乗するため、乗り替わりは確実",
@@ -866,9 +906,17 @@
     "last1f": 11.5,
     "style": null,
     "partner": null,
-    "eval": "前走後の初時計(日曜追い)。今野師は呼吸が良かったとして大丈夫そうと評価(日刊スポーツ報道を検索結果経由で確認)。水曜の1週前追い切りの有無と時計は未確認"
+    "eval": "前走後の初時計(日曜追い)。今野師は呼吸が良かったとして大丈夫そうと評価(日刊スポーツ12/1記事で確認)。水曜の1週前追い切りの有無と時計は未確認"
    },
-   "final": null,
+   "final": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "今週の最終追い切り(12/2水 or 12/3木)の時計・内容は確認できず(サンスポ・日刊・スポニチ・デイリーの12/2掲載分に記事なし)。gradeは1週前時点の評価を据え置き"
+   },
    "trend": "平行",
    "grade": "C",
    "trainer_comment": "今野師: 体はすごく元気。千八は久々だが勝っている距離で、むしろ千四はギリギリなくらい。前走は直線で呼吸音が乱れた。内視鏡検査では異常なし。エンジンが良すぎて喉の換気が追いつかなかった可能性があるとの見方。今回はクロス鼻革に加えて舌を縛って臨む。",
@@ -876,8 +924,10 @@
    "sources": [
     "https://www.daily.co.jp/umaya/navi/2026/11/30/0021089938.shtml",
     "https://news.yahoo.co.jp/articles/609bdb3cfc7e834ff10af1bdcc5302166d564924",
-    "https://tospo-keiba.jp/breaking_news/78430"
-   ]
+    "https://tospo-keiba.jp/breaking_news/78430",
+    "https://www.nikkansports.com/keiba/news/202612010002399.html"
+   ],
+   "updated_at": "2026-12-02 21:00 JST"
   },
   "notes": [
    "荻野極騎手が継続騎乗(2025コールドムーンS以降6戦続けて騎乗)",
