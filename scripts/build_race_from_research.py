@@ -34,6 +34,9 @@ def main(race_id: str):
     res = load_research(race_dir)
     horses, experts = res["horses"], res["experts"]
     entries = pd.read_csv(os.path.join(race_dir, "entries.csv"), encoding="utf-8-sig")
+    for col in ("sire", "dam_sire", "prev_race"):  # 空列は float で読まれるので文字列を入れられるようにする
+        if col in entries.columns:
+            entries[col] = entries[col].astype(object)
 
     hist_rows, ext_rows = [], []
     for name in entries["horse_name"]:
