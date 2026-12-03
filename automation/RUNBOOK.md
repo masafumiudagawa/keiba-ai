@@ -7,6 +7,7 @@ master に push すると Render が数分で再デプロイする。ルーテ�
 - 馬券は買わない。購入・ログイン・決済が必要なページには触れない。
 - 予想の数字は「見立て」。分からない値は `null`、推測したときは本文に「推定」と書く。時計・着順・コメントを作らない。
 - 記事は要約して日本語で書く。長い引用はしない（1か所15字程度まで）。読んだ URL は `sources` に入れる。
+- **netkeiba への取得は1回の実行で合計100ページまで**。記事番号や race_id を連番で総当たりしない（12/2 に約350ページを連番で取りに行き、クラウドからの接続が 403 で止められた）。記事は WebSearch で探して、必要なページだけ開く。
 - netkeiba は短時間に大量に取ると 400 を返す。ページ取得は1秒以上空ける。400 が続いたら数分待って再試行し、ダメなら他のサイト（JRA・競馬ラボ・各スポーツ紙）で代替する。
 - 日本時間（JST）で判断する。`TZ=Asia/Tokyo date` で今の時刻を確認してから始める。
 - 作業の最後に必ず `git add -A && git commit && git push origin master`。変更が無ければコミットしない。コミットメッセージ末尾に `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
@@ -18,7 +19,8 @@ python -m pip install -q -r requirements.txt   # pip 単体は別の Python を�
 python scripts/auto_week.py      # 今日〜7日先の JRA G1 を検出して data/races/<id>/ を作成・出馬表更新、WIN5 の雛形を作成
 cat automation/this_week.json    # 今週の G1・WIN5 と、調査ファイルが揃っているか
 ```
-`auto_week.py` が終了コード 2 で止まり `fetch_error` が出たら、netkeiba に接続できていない（ネットワーク制限かブロック）。その場合は `this_week.json` をコミットせず、`curl -sI https://race.netkeiba.com/` などで原因を確かめて報告して終了する（通知が使えるなら持ち主に通知）。
+`auto_week.py` が終了コード 2 で止まり `fetch_error` が出たら、netkeiba に接続できていない（ブロックかネットワーク制限）。そのときは `this_week.json` だけはコミットせず元に戻し、**調査は止めずに続ける**。対象は既にある `data/races/g1_*/config.json`（日付が今日〜7日先）と `data/win5/<date>.json` から判断し、情報は JRA・スポーツ紙（サンスポ・日刊・スポニチ・デイリー）・WebSearch で集める。最後の報告に「netkeiba 不通」と書く。
+
 `this_week.json` の `g1[].research` が false の項目、`win5[]`（土日2回の週は2件）の `researched_legs` が 5 未満なら、下のフェーズに沿って埋める。
 G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_week.json` の更新だけコミット）。
 
