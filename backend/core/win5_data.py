@@ -121,7 +121,7 @@ def score_horse(h: dict, cond: dict, jockey: str, weight_diff: int | None, today
     jb = next((v for k, v in TOP_JOCKEYS.items() if jockey and jockey.startswith(k)), 0.0)
     s += jb
     if jb >= 0.12:
-        notes.append(f"騎手{jockey}")
+        notes.append("リーディング上位の騎手")
     past = h.get("past", [])
     if past:
         try:
@@ -135,13 +135,13 @@ def score_horse(h: dict, cond: dict, jockey: str, weight_diff: int | None, today
         notes.append("初出走")
     if weight_diff is not None and abs(weight_diff) >= 10:
         s -= 0.15 if abs(weight_diff) < 14 else 0.3
-        notes.append(f"馬体重{weight_diff:+d}")
+        notes.append(f"馬体重{weight_diff:+d}kg")
     same = [r for r in past if r["surface"] == cond.get("surface") and r["rank"]]
     best = min((r["rank"] for r in same), default=None)
     if best == 1:
-        notes.append(f"{cond.get('surface')}で勝ちあり")
+        notes.append(f"{ {'ダ': 'ダート', '芝': '芝'}.get(cond.get('surface'), cond.get('surface'))}で勝ったことあり")
     recent = " ".join(
-        f"{r['rank'] if r['rank'] else '中'}着" + (f"({r['margin']:+.1f})" if r["margin"] is not None and r["rank"] != 1 else "")
+        (f"{r['rank']}着" if r['rank'] else "中止・除外") + (f"({r['margin']:.1f}秒差)" if r["margin"] is not None and r["rank"] != 1 else "")
         for r in past[:3])
     return {"score": s, "notes": notes, "recent": recent,
             "past": [{k: r[k] for k in ("date", "venue", "rank", "class_name", "surface", "distance", "pop", "margin", "last3f")} for r in past[:5]]}

@@ -29,6 +29,19 @@ def _parse_marks(s: str) -> list[dict]:
     return out
 
 
+
+def _norm_name(n: str) -> str:
+    return re.sub(r"\s", "", n or "")
+
+
+def _find_expert(rows: list, no: str, name: str):
+    """調査メモは馬番が未確定（null）のこともあるので、馬番 → 馬名の順で探す"""
+    for x in rows:
+        if x.get("no") is not None and str(x.get("no")) == no:
+            return x
+    nn = _norm_name(name)
+    return next((x for x in rows if nn and _norm_name(x.get("name", "")) == nn), None)
+
 @router.get("/win5")
 def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0, date: str = ""):
     try:
@@ -105,7 +118,7 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
                 "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
                 "market_prob": mp0[h], "data_prob": dp.get(h), "recent": info.get(h, {}).get("recent", ""),
                 "notes": info.get(h, {}).get("notes", []),
-                "expert": next((x for x in research.get(rid, {}).get("horses", []) if str(x.get("no")) == h), None), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
+                "expert": _find_expert(research.get(rid, {}).get("horses", []), h, sh["horses"].get(h, {}).get("name", "")), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)

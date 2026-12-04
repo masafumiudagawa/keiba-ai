@@ -18,6 +18,19 @@ const ls = {
   set(k: string, v: unknown) { try { localStorage.setItem(`win5-${k}`, JSON.stringify(v)) } catch { /* noop */ } },
 }
 
+// 展開メモ：長いので3行で折りたたむ
+function PaceNote({ text }: { text: string }) {
+  const [open, setOpen] = useState(false)
+  const long = text.length > 120
+  return (
+    <div className="px-4 py-2 text-[11px] text-slate-700 bg-violet-50/60 border-b border-violet-100 leading-relaxed">
+      <b className="text-violet-800 mr-1">展開予想</b>
+      <span style={open || !long ? undefined : { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{text.replace(/\s*【([^】]{1,12})】\s*/g, '　◆$1：')}</span>
+      {long && <button onClick={() => setOpen(!open)} className="text-[10px] font-semibold text-brand-700 mt-0.5">{open ? '閉じる' : '続きを読む'}</button>}
+    </div>
+  )
+}
+
 export default function Win5() {
   const [budget, setBudget] = useState<number>(() => ls.get('budget', 30000))
   const [input, setInput] = useState(String(budget))
@@ -31,6 +44,7 @@ export default function Win5() {
   const [err, setErr] = useState('')
   const [tick, setTick] = useState(0)
   const [copied, setCopied] = useState(false)
+  const [memoOpen, setMemoOpen] = useState(false)
 
   useEffect(() => { const iv = setInterval(() => setTick(x => x + 1), 3 * 60 * 1000); return () => clearInterval(iv) }, [])
   const marksParam = Object.entries(marks).map(([k, v]) => `${k}:${v}`).join(',')
@@ -109,7 +123,7 @@ export default function Win5() {
               <button key={v} onClick={() => { setBasis(v); ls.set('basis2', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
-          <span className="text-[10px] text-slate-400">データ＝全頭の近5走（タイム差・距離/馬場・クラス）・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">直近269レースの検証では、データを混ぜると勝ち馬の予測精度が下がり（1番手の的中 35.7%→33.1%）、上がり3F・通過順（ペース）・過去の人気・騎手・休み明けを加えた補正も交差検証でオッズのみを上回らず</b>。そのため既定はオッズのみ。データは参考表示です</span>
+          <span className="text-[10px] text-slate-400">「データ」は近5走の着差・距離や馬場の相性・クラス・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">過去269レースで試すと、データを混ぜたほうが勝ち馬を当てにくかった（1番手に推した馬の勝率 35.7%→33.1%）</b>ので、ふだんは「オッズのみ」を使い、データは参考として表示しています</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
@@ -238,7 +252,14 @@ export default function Win5() {
                     : <span className="text-xs font-bold">{picked.size}頭 <span className="text-white/60 font-normal">（{((l.picked_prob || 0) * 100).toFixed(0)}%）</span></span>}
                 </div>
               </div>
-              {l.pace && <div className="px-4 py-1.5 text-[10px] text-violet-800 bg-violet-50 border-b border-violet-100">展開: {l.pace}</div>}
+              {l.pace && <PaceNote text={l.pace} />}
+              <div className="flex items-center gap-2 px-3 py-1 text-[9px] text-slate-400 bg-slate-50 border-b border-slate-100">
+                <span className="w-5 text-center">買う</span><span className="w-5 text-center">印</span><span className="w-6 text-right">馬番</span>
+                <span className="flex-1">馬名・騎手／近3走（左が前走）<button onClick={() => setMemoOpen(!memoOpen)} className="ml-2 text-brand-700 font-semibold">{memoOpen ? 'メモを短く' : 'メモを全部表示'}</button></span>
+                <span className="w-10 text-right" title="勝率÷WIN5の票の割合。1以上なら割安">妙味</span>
+                <span className="w-12 text-right">単勝</span>
+                <span className="w-16 text-right">勝率</span>
+              </div>
               <div className="divide-y divide-slate-100">
                 {l.horses.map(h => {
                   const mk = marks[`${i + 1}-${h.no}`] || ''
@@ -251,13 +272,21 @@ export default function Win5() {
                       <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
                       <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
                       <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}
-                        <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent || '過去走なし'}{h.notes?.length ? ` ・${h.notes.join('・')}` : ''}</span>
-                        {h.expert && <span className="block font-normal text-[10px] text-violet-700 whitespace-normal">{[h.expert.expert && `予想:${h.expert.expert}`, h.expert.training && `調教:${h.expert.training}`, h.expert.note].filter(Boolean).join(' / ')}</span>}</span>
-                      <span className={`w-9 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
-                      <span className="w-12 text-right font-mono text-slate-600">{h.odds.toFixed(1)}<span className="text-[9px] text-slate-400 ml-0.5">{h.pop}人</span></span>
-                      <span className="w-24 text-right font-mono text-[10px] leading-tight">
-                        <span className="block text-slate-800 font-bold">{(h.prob * 100).toFixed(0)}%</span>
-                        <span className="block text-slate-400">オ{(h.market_prob * 100).toFixed(0)} / <span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>デ{h.data_prob != null ? (h.data_prob * 100).toFixed(0) : '-'}</span></span>
+                        <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent ? h.recent.split(' ').join('・') : '初出走'}</span>
+                        {h.notes?.length ? <span className="flex flex-wrap gap-1 mt-0.5">{h.notes.map((n, k) => <span key={k} className="font-normal text-[9px] bg-slate-100 text-slate-600 rounded px-1">{n}</span>)}</span> : null}
+                        {h.expert && (h.expert.expert || h.expert.training || h.expert.note) && (
+                          <span className="block mt-1 font-normal text-[10px] text-slate-600 whitespace-normal leading-relaxed space-y-0.5">
+                            {([['予想', h.expert.expert], ['調教', h.expert.training], ['メモ', h.expert.note]] as const).filter(([, t]) => t).map(([k, t]) => (
+                              <span key={k} className="block" style={memoOpen ? undefined : { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}><b className="text-violet-700 mr-1">{k}</b>{t}</span>
+                            ))}
+                          </span>
+                        )}</span>
+                      <span className={`w-10 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
+                      <span className="w-12 text-right font-mono leading-tight"><span className="block text-slate-700">{h.odds.toFixed(1)}倍</span><span className="block text-[9px] text-slate-400">{h.pop}番人気</span></span>
+                      <span className="w-16 text-right font-mono text-[10px] leading-tight">
+                        <span className="block text-slate-800 font-bold text-xs">{(h.prob * 100).toFixed(0)}%</span>
+                        <span className="block text-slate-400 whitespace-nowrap">オッズ{(h.market_prob * 100).toFixed(0)}%</span>
+                        <span className="block text-slate-400 whitespace-nowrap"><span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>データ{h.data_prob != null ? `${(h.data_prob * 100).toFixed(0)}%` : '-'}</span></span>
                       </span>
                     </button>
                   )
@@ -268,7 +297,7 @@ export default function Win5() {
         })}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed px-1">
-        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と「オ＝オッズ勝率／デ＝データ勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と、その下に「オッズから出した勝率・データから出した勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
       </p>
 
       {/* 予算ごとの比較 */}
