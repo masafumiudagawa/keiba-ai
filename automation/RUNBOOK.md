@@ -32,6 +32,7 @@ G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_
 - **1週前追い切り（水曜〜木曜朝に記事が出る）**: 全頭の `training` に1週前の時計・評価・陣営コメントを追記。
 - **最終追い切り（水曜〜木曜）・枠順（木曜）**: 全頭の `training` に最終追い切り（評価 A〜D、コメント要約）。`auto_week.py` で馬番が入ったら枠の有利不利を `reviews.json` に反映。
 - **前日（金〜土）**: `experts.json` を新聞・予想家・YouTube・AI の印でできるだけ多く（JC では101件。`marks`・`honmei`・`reason`・`source`）。`pace_forecast`、`weather`、`track_bias`（当週の馬場傾向）。`reviews.json` を最終版にして `conclusion` を書く。
+- **枠順が出たら暫定の `conclusion`**（`marks`・`summary`・`scenario`・`win_probs`・`bet_plan`。形式は japan_cup_2026/research/reviews.json の conclusion。summary の頭に【暫定】と書く）を作り、前日・当日に印・馬場・馬体重で更新する。
 - 前回の実行で入れた内容は消さずに、新しい情報で更新・追記する（`updated_at` を付ける）。
 - 調査ファイルを書いたら `python scripts/build_race_from_research.py <id>` を実行して CSV を作り直す。
 - **WIN5**（対象は2日前〜前日に netkeiba に出る。出ていれば日数に関係なく。土日2回ある週は両方）: `data/win5/<date>.json` の `races[]` を埋める。形式は `data/win5/2026-11-30.json` と同じ（馬ごとに `no`・`name`・`expert`（本紙印など）・`training`（調教短評と評価）・`note`、レースごとに `pace`（逃げ・先行候補と展開予想）・`sources`）。主な出典はデイリー・netkeiba の調教/厩舎コメント・競馬ラボの展開。
