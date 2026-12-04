@@ -40,14 +40,71 @@ const PACE_LABEL: Record<string, [string, string]> = { S: ['スロー', 'bg-sky-
 const APT_COLOR: Record<string, string> = { '◎': 'bg-rose-50 text-rose-700 border-rose-200', '○': 'bg-brand-50 text-brand-700 border-brand-200', '△': 'bg-amber-50 text-amber-700 border-amber-200', '×': 'bg-slate-100 text-slate-500 border-slate-200', '?': 'bg-slate-50 text-slate-400 border-slate-200' }
 const GRADE_RANK: Record<string, number> = { S: 5, A: 4, B: 3, C: 2, D: 1 }
 
+const PACE_DESC: Record<string, string> = { S: 'スロー（前半ゆっくり → 瞬発力勝負）', M: '平均（前後半ほぼ同じ流れ）', H: 'ハイ（前半が速い → 前の馬に厳しい）' }
+const APT_LEGEND = '◎得意 ○問題なし △不安 ×苦手'
+
+// 調査データに残った内部用の書き方を、読む人向けに直す（データ側でも scripts/tidy_research.py で整えている）
+function humanize(s?: string | null): string {
+  if (!s) return ''
+  return s
+    .replace(/\s*[(（]config[^)）]*[)）]/g, '')
+    .replace(/gate_bias\s*[+-]?\d+/g, '')
+    .replace(/netkeiba表記\s*/g, '')
+    .replace(/前半3F\s*(\d{2}\.\d)\s*[-ー]\s*後半3F\s*(\d{2}\.\d)/g, '前半600m $1秒・後半600m $2秒')
+    .replace(/(?<![\d.:→])(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,3})(?![\d.]|回|→|番手)/g, '1着$1回・2着$2回・3着$3回・着外$4回')
+    .replace(/\s*[(（](本文未読|本文未取得)[)）]/g, '')
+    .replace(/(?<![\d.])(\d\.\d)差(?!し)/g, '$1秒差')
+    .replace(/netkeiba見出し/g, 'netkeiba')
+    .replace(/前傾(ペース|ラップ)/g, '前半が速い$1').replace(/後傾(ペース|ラップ)/g, '後半が速い$1').replace(/ミドルペース/g, '平均ペース')
+    .replace(/\(\s*\)|（\s*）/g, '')
+    .trim()
+}
+
+// 「【実績・近走】…【追い切り】…」を見出しつきの段落に分ける
+function splitTagged(s: string): { tag?: string; text: string }[] {
+  const parts: { tag?: string; text: string }[] = []
+  const re = /【([^】]{1,16})】/g
+  let last = 0, tag: string | undefined, m: RegExpExecArray | null
+  while ((m = re.exec(s))) {
+    const t = s.slice(last, m.index).trim()
+    if (t) parts.push({ tag, text: t })
+    tag = m[1]; last = m.index + m[0].length
+  }
+  const t = s.slice(last).trim()
+  if (t) parts.push({ tag, text: t })
+  return parts
+}
+
+function Paragraphs({ text, className = '' }: { text: string; className?: string }) {
+  const parts = splitTagged(humanize(text))
+  return (
+    <div className={`space-y-2 ${className}`}>
+      {parts.map((p, i) => (
+        <div key={i}>
+          {p.tag && <div className="text-[10px] font-bold text-brand-700 mb-0.5">{p.tag}</div>}
+          <p className="leading-relaxed">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// 着差（秒）を言葉に。1着のときはマイナス＝2着につけた差
+function marginText(finish?: number | null, margin?: string) {
+  const m = Number(margin)
+  if (margin === undefined || margin === '' || Number.isNaN(m)) return ''
+  if (finish === 1) return m < 0 ? `2着に${Math.abs(m).toFixed(1)}秒差` : '2着とほぼ同時（タイム差なし）'
+  return m <= 0 ? '勝ち馬とタイム差なし' : `勝ち馬から${m.toFixed(1)}秒差`
+}
+
 function contentChip(cg: number | null | undefined) {
   if (cg === null || cg === undefined) return null
   const map: Record<string, [string, string]> = {
-    '2': ['着順以上に強い', 'bg-emerald-600 text-white'], '1': ['内容◯', 'bg-emerald-100 text-emerald-700'],
-    '0': ['着順通り', 'bg-slate-100 text-slate-600'], '-1': ['恵まれた', 'bg-amber-100 text-amber-700'], '-2': ['着順ほど評価できず', 'bg-rose-600 text-white'],
+    '2': ['着順以上に強い内容', 'bg-emerald-600 text-white'], '1': ['着順より良い内容', 'bg-emerald-100 text-emerald-700'],
+    '0': ['着順どおりの内容', 'bg-slate-100 text-slate-600'], '-1': ['展開に恵まれた', 'bg-amber-100 text-amber-700'], '-2': ['着順ほど評価できない', 'bg-rose-600 text-white'],
   }
   const [label, cls] = map[String(Math.max(-2, Math.min(2, Math.round(cg))))]
-  return <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${cls}`}>{cg > 0 ? '+' : ''}{cg} {label}</span>
+  return <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${cls}`}>{label}</span>
 }
 
 const Fin = ({ v }: { v?: number | null }) => <FinBadge v={v} />
@@ -79,7 +136,9 @@ function Clamp({ text, lines = 3 }: { text: string; lines?: number }) {
   const long = text.length > lines * 45
   return (
     <div className="mt-1">
-      <p className="text-xs text-slate-600 leading-relaxed" style={open || !long ? undefined : { display: '-webkit-box', WebkitLineClamp: lines, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{text}</p>
+      <div className="text-xs text-slate-600" style={open || !long ? undefined : { display: '-webkit-box', WebkitLineClamp: lines, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+        {text.includes('【') ? <Paragraphs text={text} /> : <p className="leading-relaxed">{text}</p>}
+      </div>
       {long && <button onClick={() => setOpen(!open)} className="text-[11px] font-semibold text-brand-700 mt-0.5">{open ? '閉じる' : '続きを読む'}</button>}
     </div>
   )
@@ -92,32 +151,39 @@ function RaceTimeline({ races }: { races: RaceRow[] }) {
     <div className="space-y-2">
       {races.map((r, i) => {
         const pace = r.pace ? PACE_LABEL[r.pace] : null
+        const mt = marginText(r.finish, r.margin)
+        const fin = r.finish ? `${r.finish}着` : (r.finish === 0 ? '' : '着順不明')
         return (
           <div key={i} className="rounded-xl p-3.5 bg-slate-50/70 ring-1 ring-inset ring-slate-200/70">
             <div className="flex items-start gap-3">
               <Fin v={r.finish} />
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                <div className="text-[11px] text-slate-500">{i === 0 ? '前走' : `${i + 1}走前`}・{r.date} {r.venue} {r.surface}{r.distance}m{r.track ? `（${r.track}）` : ''}</div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm mt-0.5">
                   <span className="font-bold text-slate-800">{r.race_name}</span>
                   {r.grade && <span className="text-[10px] bg-red-600 text-white px-1 rounded">{r.grade}</span>}
-                  <span className="text-xs text-slate-500">{r.date} {r.venue} {r.surface}{r.distance}m {r.track}</span>
+                  <span className="font-extrabold text-slate-900">{fin}{r.field_size ? <span className="font-normal text-xs text-slate-500">／{r.field_size}頭</span> : null}</span>
                   {contentChip(r.content_grade)}
                 </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-600">
-                  {r.field_size && <span>{r.field_size}頭</span>}
+                <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-600">
                   {r.popularity && <span>{r.popularity}番人気</span>}
-                  {r.jockey && <span>{r.jockey}</span>}
-                  {r.time && <span>{r.time}{r.margin ? ` (${r.margin})` : ''}</span>}
-                  {r.passing && <span>通過 <b>{r.passing}</b></span>}
-                  {r.last3f && <span>上がり <b>{r.last3f}</b>{r.last3f_rank ? <span className={r.last3f_rank === 1 ? 'text-red-600 font-bold' : ''}>（{r.last3f_rank}位）</span> : null}</span>}
-                  {pace && <span className={`px-1.5 rounded ${pace[1]}`}>{pace[0]}{r.pace_detail ? ` ${r.pace_detail}` : ''}</span>}
+                  {r.jockey && <span>騎手 {r.jockey}</span>}
+                  {r.time && <span>タイム {r.time}{mt ? `（${mt}）` : ''}</span>}
+                  {r.passing && <span>位置取り <b>{r.passing.replace(/-/g, '→')}</b>番手</span>}
+                  {r.last3f && <span>上がり3F <b>{r.last3f}秒</b>{r.last3f_rank ? <span className={r.last3f_rank === 1 ? 'text-red-600 font-bold' : ''}>（メンバー{r.last3f_rank}位）</span> : null}</span>}
                 </div>
-                {r.trouble && r.trouble !== 'なし' && (/(不利|問題|ロス)[はも]?(特に)?なし|^なし/.test(r.trouble)
-                  ? <div className="mt-1.5 text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2 py-1">✓ {r.trouble}</div>
-                  : <div className="mt-1.5 text-[11px] text-rose-700 bg-rose-50 border border-rose-100 rounded px-2 py-1">⚠ {r.trouble}</div>
+                {pace && (
+                  <div className="mt-1.5 text-[11px] text-slate-600 flex gap-1.5 items-start">
+                    <span className={`px-1.5 rounded font-bold shrink-0 ${pace[1]}`}>ペース：{PACE_DESC[r.pace!] || pace[0]}</span>
+                  </div>
                 )}
-                {r.content_comment && <p className="mt-1.5 text-xs text-slate-700 leading-relaxed">{r.content_comment}</p>}
-                {r.jockey_comment && <p className="mt-1 text-[11px] text-slate-500">💬 {r.jockey_comment}</p>}
+                {r.pace_detail && <Clamp text={humanize(r.pace_detail)} lines={2} />}
+                {r.trouble && r.trouble !== 'なし' && (/(不利|問題|ロス)[はも]?(特に)?なし|^なし/.test(r.trouble)
+                  ? <div className="mt-1.5 text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2 py-1">✓ {humanize(r.trouble).replace(/^なし[(（](.*?)[)）]?$/, '不利なし（$1）')}</div>
+                  : <div className="mt-1.5 text-[11px] text-rose-700 bg-rose-50 border border-rose-100 rounded px-2 py-1">⚠ {humanize(r.trouble)}</div>
+                )}
+                {r.content_comment && <p className="mt-1.5 text-xs text-slate-700 leading-relaxed">{humanize(r.content_comment)}</p>}
+                {r.jockey_comment && <p className="mt-1 text-[11px] text-slate-500">💬 {humanize(r.jockey_comment)}</p>}
                 <Sources urls={r.sources} />
               </div>
             </div>
@@ -141,7 +207,7 @@ function WorkCard({ label, w }: { label: string; w?: Work }) {
             {w.style && <span className="text-[10px] bg-slate-100 px-1.5 rounded">{w.style}</span>}
             {w.partner && <span className="text-[10px] bg-slate-100 px-1.5 rounded">{w.partner}</span>}
           </div>
-          {w.eval && <p className="text-xs text-slate-700 mt-1.5">{w.eval}</p>}
+          {w.eval && <p className="text-xs text-slate-700 mt-1.5">{humanize(w.eval)}</p>}
         </>
       )}
     </div>
@@ -162,7 +228,7 @@ function TrainingBlock({ t }: { t: Training }) {
         {t.grade && <span className={`px-2 py-0.5 rounded text-xs font-bold ${GRADE_STYLE[t.grade] || 'bg-slate-200'}`}>追切 {t.grade}</span>}
         {t.trend && <span className={`text-xs font-bold ${trendCls}`}>{t.trend}</span>}
       </div>
-      {t.trainer_comment && <p className="text-xs text-slate-700 mt-2 bg-slate-50 rounded p-2">🗣 陣営: {t.trainer_comment}</p>}
+      {t.trainer_comment && <p className="text-xs text-slate-700 mt-2 bg-slate-50 rounded p-2">🗣 陣営: {humanize(t.trainer_comment)}</p>}
       {t.body_weight_note && <p className="text-[11px] text-slate-500 mt-1">⚖ {t.body_weight_note}</p>}
       <Sources urls={t.sources} />
     </div>
@@ -186,10 +252,11 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: Hors
             {h.profile?.running_style && <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 rounded">{h.profile.running_style}</span>}
             {bw && <span className={`text-[10px] font-mono font-bold px-1.5 rounded ${bw.diff != null && Math.abs(bw.diff) >= 10 ? 'bg-rose-100 text-rose-700' : 'bg-sky-50 text-sky-700'}`}>{bw.weight}kg({bw.diff_text || '-'})</span>}
           </div>
-          {rv.headline && <div className="text-sm text-slate-700 mt-1 font-medium">{rv.headline}</div>}
+          {rv.headline && <div className="text-sm text-slate-700 mt-1 font-medium">{humanize(rv.headline)}</div>}
           <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+            {h.races.length > 0 && <span className="text-[10px] text-slate-400">近{Math.min(5, h.races.length)}走（左が前走）</span>}
             {h.races.slice(0, 5).map((r, i) => (
-              <span key={i} title={`${r.race_name} ${r.finish ?? '-'}着`} className="inline-flex items-center gap-0.5">
+              <span key={i} title={`${r.race_name} ${r.finish ?? '-'}着${r.field_size ? `／${r.field_size}頭` : ''}`} className="inline-flex items-center gap-0.5">
                 <Fin v={r.finish} />
                 {r.content_grade ? <span className={`text-[9px] font-bold ${r.content_grade > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>{r.content_grade > 0 ? '▲' : '▼'}</span> : null}
               </span>
@@ -212,29 +279,31 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: Hors
           {/* 総合レビュー */}
           {(rv.summary || rv.strengths?.length || rv.concerns?.length) && (
             <Section title="総合レビュー">
-              {rv.summary && <p className="text-sm text-slate-800 leading-relaxed">{rv.summary}</p>}
+              {rv.verdict && <div className="mb-3 text-sm font-bold text-brand-900 bg-brand-50 border-l-4 border-brand-600 px-3 py-2.5 rounded-r-lg">結論: {humanize(rv.verdict)}</div>}
+              {rv.summary && <Paragraphs text={rv.summary} className="text-sm text-slate-800" />}
               <div className="grid sm:grid-cols-2 gap-2 mt-3">
                 <div className="bg-emerald-50/70 ring-1 ring-inset ring-emerald-100 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-emerald-700 mb-1">強み</div>
-                  <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.strengths || []).map((s, i) => <li key={i}>{s}</li>)}</ul>
+                  <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.strengths || []).map((s, i) => <li key={i}>{humanize(s)}</li>)}</ul>
                 </div>
                 <div className="bg-rose-50/70 ring-1 ring-inset ring-rose-100 rounded-xl p-3.5">
                   <div className="text-[11px] font-bold text-rose-700 mb-1">不安</div>
-                  <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.concerns || []).map((s, i) => <li key={i}>{s}</li>)}</ul>
+                  <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">{(rv.concerns || []).map((s, i) => <li key={i}>{humanize(s)}</li>)}</ul>
                 </div>
               </div>
               {rv.aptitude && (
-                <div className="flex flex-wrap gap-1.5 mt-3">
+                <div className="flex flex-wrap items-center gap-1.5 mt-3">
+                  <span className="text-[10px] text-slate-400 mr-1">今回の条件への適性</span>
                   {Object.entries(rv.aptitude).map(([k, v]) => (
                     <span key={k} className={`text-xs border rounded px-2 py-0.5 ${APT_COLOR[v] || APT_COLOR['?']}`}>{k} <b>{v}</b></span>
                   ))}
+                  <span className="text-[10px] text-slate-400 ml-1">（{APT_LEGEND}）</span>
                 </div>
               )}
-              {rv.verdict && <div className="mt-3 text-sm font-bold text-brand-900 bg-brand-50 border-l-4 border-brand-600 px-3 py-2.5 rounded-r-lg">結論: {rv.verdict}</div>}
             </Section>
           )}
 
-          <Section title="近走のレース内容" right={<span className="text-[10px] text-slate-400">▲=着順以上の内容 ▼=恵まれた</span>}>
+          <Section title="近走のレース内容" right={<span className="text-[10px] text-slate-400">新しい順。上の一覧の▲は着順以上の内容、▼は展開に恵まれた走り</span>}>
             <RaceTimeline races={h.races} />
           </Section>
 
@@ -250,7 +319,7 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: Hors
                     <span className={`font-black w-4 text-center ${MARK_COLOR[o.mark] || ''}`}>{o.mark}</span>
                     <span className="font-medium text-slate-700 shrink-0">{o.name}</span>
                     {o.type && <span className="text-[10px] text-slate-400 shrink-0">{o.type}</span>}
-                    {o.reason && <span className="text-slate-600">— {o.reason}</span>}
+                    {o.reason && <span className="text-slate-600">— {humanize(o.reason)}</span>}
                   </div>
                 ))}
               </div>
@@ -262,10 +331,10 @@ function HorseCard({ h, open, onToggle, conclusionMark, winProb, bw }: { h: Hors
               <div className="text-xs text-slate-600 space-y-1">
                 {(h.profile.sire || h.profile.dam_sire) && <div>血統: 父 {h.profile.sire} / 母父 {h.profile.dam_sire}</div>}
                 {h.profile.trainer && <div>厩舎: {h.profile.trainer}{h.profile.owner ? ` / 馬主: ${h.profile.owner}` : ''}</div>}
-                {h.profile.career && <div>戦績: {h.profile.career}</div>}
+                {h.profile.career && <div>戦績: {humanize(h.profile.career)}</div>}
                 {h.profile.tokyo2400_record && <div>東京芝2400m: {h.profile.tokyo2400_record}</div>}
-                {h.profile.course_record && <div>コース成績: {h.profile.course_record}</div>}
-                {h.notes?.length > 0 && <ul className="list-disc pl-4 mt-1 space-y-0.5">{h.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+                {h.profile.course_record && <div>コース成績: {humanize(h.profile.course_record)}</div>}
+                {h.notes?.length > 0 && <ul className="list-disc pl-4 mt-1 space-y-0.5">{h.notes.map((n, i) => <li key={i}>{humanize(n)}</li>)}</ul>}
               </div>
             </Section>
           )}
@@ -285,11 +354,37 @@ function ExpertSummary({ horses, experts }: { horses: HorseR[]; experts: Expert[
   const rows = [...horses].sort((a, b) => (b.expert_points?.points || 0) - (a.expert_points?.points || 0))
   const maxPt = Math.max(...rows.map(h => h.expert_points?.points || 0), 1)
   const withReason = experts.filter(e => e.reason && e.honmei)
+  const nMarked = experts.filter(e => Object.keys(e.marks || {}).length).length
+  if (!nMarked) return (
+    <div className="card p-3 sm:p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-bold text-slate-800 text-sm">予想家・記事の見立て（{experts.length}件）</h3>
+        <span className="text-[11px] text-slate-500">印（◎○▲）はまだ公開されていません。多くは前日〜当日に出るので、出しだい自動で取り込みます</span>
+        <span className="flex-1" />
+        <button onClick={() => setShowReasons(!showReasons)} className="text-xs font-semibold text-brand-700 hover:text-brand-900">{showReasons ? '閉じる' : `中身を見る（${experts.filter(e => e.reason).length}）`}</button>
+      </div>
+      {showReasons && (
+        <div className="mt-3 grid sm:grid-cols-2 gap-2">
+          {experts.filter(e => e.reason).map((e, i) => (
+            <div key={i} className="border border-slate-200 rounded-lg p-2.5 bg-slate-50/60">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                {e.honmei && <><span className="font-black text-red-600">◎</span><b className="text-slate-800">{e.honmei}</b><span className="text-slate-400">—</span></>}
+                {e.source ? <a href={e.source} target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">{e.name}</a> : <span>{e.name}</span>}
+                {e.type && <span className="text-[10px] text-slate-400">{e.type}</span>}
+                {e.published && <span className="text-[10px] text-slate-400">{e.published}</span>}
+              </div>
+              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{humanize(e.reason)}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
   return (
     <div className="card p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <h3 className="font-bold text-slate-800 text-sm">予想家の印（{experts.length}人）</h3>
-        <span className="text-[10px] text-slate-400">pt = ◎5 ○3 ▲2 ☆1.5 △1</span>
+        <span className="text-[10px] text-slate-400">pt＝印の重みの合計（◎5 ○3 ▲2 ☆1.5 △1）</span>
         <span className="flex-1" />
         <button onClick={() => setShowReasons(!showReasons)} className="text-xs font-semibold text-brand-700 hover:text-brand-900">{showReasons ? '本命の根拠を閉じる' : `本命の根拠を見る（${withReason.length}）`}</button>
         <button onClick={() => setShowAll(!showAll)} className="text-xs font-semibold text-brand-700 hover:text-brand-900">{showAll ? '全員の印を閉じる' : '全員の印を見る'}</button>
@@ -333,7 +428,7 @@ function ExpertSummary({ horses, experts }: { horses: HorseR[]; experts: Expert[
                 {e.source ? <a href={e.source} target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">{e.name}</a> : <span>{e.name}</span>}
                 {e.type && <span className="text-[10px] text-slate-400">{e.type}</span>}
               </div>
-              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{e.reason}</p>
+              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{humanize(e.reason)}</p>
               {e.bets && <p className="text-[10px] text-slate-500 mt-1">買い目: {e.bets}</p>}
             </div>
           ))}
@@ -425,8 +520,8 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
               </div>
             ))}
           </div>
-          {c.summary && <p className="text-sm text-white/85 mt-4 leading-relaxed">{c.summary}</p>}
-          {c.scenario && <p className="text-xs text-white/55 mt-2 leading-relaxed">想定展開: {c.scenario}</p>}
+          {c.summary && <Paragraphs text={c.summary} className="text-sm text-white/85 mt-4 [&_.text-brand-700]:!text-gold-300" />}
+          {c.scenario && <p className="text-xs text-white/55 mt-2 leading-relaxed">想定展開: {humanize(c.scenario)}</p>}
           <div className="mt-3 rounded-lg bg-white/[0.06] border border-white/10 px-3 py-2 text-xs text-white/80 leading-relaxed">
             <b className="text-gold-300 mr-1.5">馬体重</b>
             {!data.weights?.fetched_at ? '発表（発走の約70分前）されるとサーバーが自動で取り込み、増減±10kg以上の馬は勝率を下げて買い目まで自動で反映します。'
@@ -455,8 +550,8 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
             <span className="text-xs text-slate-500">{data.weather?.confirmed_at ? `当日確定（${data.weather.confirmed_at.slice(11, 16)}）` : '想定馬場'}</span>
           </div>
           {data.weather?.forecast && <Clamp text={data.weather.forecast} lines={2} />}
-          {data.weather?.note && <Clamp text={data.weather.note} lines={2} />}
-          {data.track_bias && <div className="mt-2 pt-2 border-t border-slate-100"><div className="eyebrow mb-1">馬場傾向</div><Clamp text={data.track_bias} lines={4} /></div>}
+          {data.weather?.note && <Clamp text={humanize(data.weather.note)} lines={2} />}
+          {data.track_bias && <div className="mt-2 pt-2 border-t border-slate-100"><div className="eyebrow mb-1">馬場傾向</div><Clamp text={humanize(data.track_bias)} lines={4} /></div>}
         </div>
         <div className="card p-3">
           <div className="eyebrow">展開予想</div>
@@ -464,11 +559,23 @@ export default function HorseReviews({ raceId }: { raceId: string }) {
             {data.pace_forecast?.expected_pace ? PACE_LABEL[data.pace_forecast.expected_pace]?.[0] || data.pace_forecast.expected_pace : '—'}ペース
             {data.pace_forecast?.leaders?.length ? <span className="font-normal text-xs text-slate-500"> 逃げ候補: {data.pace_forecast.leaders.join('・')}</span> : null}
           </div>
-          {data.pace_forecast?.comment && <Clamp text={data.pace_forecast.comment} lines={6} />}
+          {data.pace_forecast?.comment && <Clamp text={humanize(data.pace_forecast.comment)} lines={6} />}
         </div>
         <div className="card p-3">
           <div className="eyebrow">過去の傾向</div>
-          <ul className="text-xs text-slate-600 mt-1 space-y-0.5 list-disc pl-4">{(data.trends || []).slice(0, 6).map((t, i) => <li key={i}>{t}</li>)}</ul>
+          <div className="text-[10px] text-slate-400 mt-0.5">過去10年。「1着4回・2着3回・3着0回・着外3回」＝10回走って3着以内が7回</div>
+          <div className="mt-2 space-y-2">
+            {(data.trends || []).map((t, i) => {
+              const h = humanize(t)
+              const m = h.match(/^([^:：]{1,12})[:：]\s*(.*)$/)
+              return (
+                <div key={i}>
+                  {m && <div className="text-[11px] font-bold text-slate-700">{m[1]}</div>}
+                  <Clamp text={m ? m[2] : h} lines={3} />
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
 

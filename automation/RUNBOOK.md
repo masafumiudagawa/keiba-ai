@@ -13,6 +13,13 @@ master に push すると Render が数分で再デプロイする。ルーテ�
 - 作業の最後に必ず `git add -A && git commit && git push origin master`。変更が無ければコミットしない。コミットメッセージ末尾に `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
 - push が拒否されたら `git pull --rebase origin master` してから再度 push。
 
+## 文章の書き方（画面にそのまま出る）
+- 読むのは競馬ファン。内部の名前（`config`・`gate_bias`・`best_match`・ファイル名・記事番号など）や「本文未読」「netkeiba表記」のような作業メモは書かない。
+- 成績は「4-3-0-3」ではなく「1着4回・2着3回・3着0回・着外3回」、通過順は「3→3→3→1番手」、着差は「0.6秒差」、ペースは「前半600m 35.8秒・後半600m 37.5秒」「前半が速いペース」のように書く。
+- 情報が増えたら、古い文の後ろに「【12/3追記】」と継ぎ足さず、**その時点の最新の内容で文章ごと書き直す**。「現時点（枠順は未確定）」「12/2時点で未確認」のような古くなった前置きは残さない。総合レビューの `summary` を分けるときの見出しは【実績・近走】【追い切り】【枠順・陣営】に限る。
+- 天気（`weather`）・展開（`pace_forecast`）・馬場傾向（`track_bias`）も、実行のたびに最新の予報・枠順で書き直す。
+- 書いたら commit の前に `python scripts/tidy_research.py <race_id>`（WIN5 は `python scripts/tidy_research.py --win5 <date>`）を実行し、残った書き方を機械的に整える。そのあと `build_race_from_research.py`。
+
 ## 0. 準備（毎回）
 ```bash
 python -m pip install -q -r requirements.txt   # pip 単体は別の Python を指すことがある

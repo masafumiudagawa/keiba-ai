@@ -289,7 +289,7 @@ export default function BetPlan({ raceId }: { raceId: string }) {
                       <div className="hidden sm:block text-right text-[11px] font-mono text-slate-500">{(l.hit_prob * 100).toFixed(1)}%</div>
                       <div className="hidden sm:block text-right text-[11px] font-mono">
                         <div className="text-slate-700 font-bold">{yen(l.payout)}</div>
-                        <div className={l.ev >= 1 ? 'text-emerald-600 font-bold' : 'text-slate-400'}>EV {l.ev.toFixed(2)}</div>
+                        <div className={l.ev >= 1 ? 'text-emerald-600 font-bold' : 'text-slate-400'} title="100円買ったときに戻ってくる見込み額の割合（1.00で元が取れる計算）">期待値 {l.ev.toFixed(2)}</div>
                       </div>
                     </div>
                   ))}
