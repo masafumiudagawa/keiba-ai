@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02 17:18",
+  "checked_at": "2026-12-04 09:03",
   "g1": [
     {
       "id": "g1_20261206_0211",
@@ -7,12 +7,12 @@
       "date": "2026-12-06",
       "post_time": "15:40",
       "netkeiba_race_id": "202607040211",
-      "entries": 19,
-      "draw_fixed": false,
+      "entries": 16,
+      "draw_fixed": true,
       "research": {
-        "horses_": false,
-        "experts": false,
-        "reviews": false,
+        "horses_": true,
+        "experts": true,
+        "reviews": true,
         "weights": false
       }
     }
@@ -27,7 +27,7 @@
         "202609050111",
         "202606050111"
       ],
-      "researched_legs": 0
+      "researched_legs": 5
     },
     {
       "date": "2026-12-06",
@@ -38,9 +38,9 @@
         "202606050211",
         "202607040211"
       ],
-      "researched_legs": 0
+      "researched_legs": 5
     }
   ],
-  "fetched_ok": 11,
-  "fetch_failed": 0
+  "fetched_ok": 9,
+  "fetch_failed": 2
 }
