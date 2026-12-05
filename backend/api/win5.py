@@ -1,4 +1,5 @@
 """WIN5 の点数配分 API"""
+import glob
 import json
 import os
 import re
@@ -33,6 +34,62 @@ def _parse_marks(s: str) -> list[dict]:
 
 def _norm_name(n: str) -> str:
     return re.sub(r"\s", "", n or "")
+
+
+RACES_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "races")
+
+
+def _g1_overlay(rid: str) -> dict:
+    """WIN5 の対象が G1 調査済みのレースなら、最新の結論（最終印・見立て勝率・評価）と
+    集めた予想家の本命数を馬名ごとに返す。調査ファイルを毎回読むので、更新がすぐ反映される"""
+    for cfgp in glob.glob(os.path.join(RACES_DIR, "*", "config.json")):
+        try:
+            with open(cfgp, encoding="utf-8") as f:
+                if str(json.load(f).get("netkeiba_race_id")) != rid:
+                    continue
+            rd = os.path.join(os.path.dirname(cfgp), "research")
+            with open(os.path.join(rd, "reviews.json"), encoding="utf-8") as f:
+                rv = json.load(f)
+            ex = []
+            if os.path.exists(os.path.join(rd, "experts.json")):
+                with open(os.path.join(rd, "experts.json"), encoding="utf-8") as f:
+                    ex = json.load(f).get("experts", [])
+        except Exception:
+            return {}
+        con = rv.get("conclusion") or {}
+        marks, wp = con.get("marks") or {}, con.get("win_probs") or {}
+        n_ex = sum(1 for e in ex if e.get("marks"))
+        cnt = {}
+        for e in ex:
+            if e.get("honmei"):
+                cnt[e["honmei"]] = cnt.get(e["honmei"], 0) + 1
+        out = {}
+        for name, h in (rv.get("horses") or {}).items():
+            parts = []
+            if marks.get(name):
+                parts.append(f"G1調査の最終印{marks[name]}")
+            if n_ex:
+                parts.append(f"予想{n_ex}件中 本命{cnt.get(name, 0)}件")
+            note = f"G1調査の評価{h.get('grade', '')}"
+            if name in wp:
+                note += f"（勝率の見立て{round(wp[name] * 100)}%）"
+            if h.get("verdict") or h.get("headline"):
+                note += "：" + (h.get("verdict") or h.get("headline"))
+            out[_norm_name(name)] = {"expert": "・".join(parts), "note": note}
+        if con.get("scenario"):
+            out["_pace"] = "G1調査の展開予想（最新）：" + con["scenario"]
+        return out
+    return {}
+
+
+def _merge_g1(row, g1):
+    """調査メモに G1 調査の最新の印・本命数・評価を重ねる（本紙印などはそのまま残す）"""
+    if not g1:
+        return row
+    row = dict(row or {})
+    row["expert"] = "・".join(x for x in (g1["expert"], row.get("expert", "")) if x)
+    row["note"] = g1["note"]
+    return row
 
 
 def _find_expert(rows: list, no: str, name: str):
@@ -103,6 +160,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
 
     with ThreadPoolExecutor(max_workers=5) as ex:
         loaded = list(ex.map(load_leg, ids))
+    g1s = [_g1_overlay(rid) for rid in ids]
     for i, rid in enumerate(ids):
         sh, od, odds, winner, mp0, v, info, dp, cond = loaded[i]
         base = wd.blend(mp0, dp) if (basis == "blend" and dp) else mp0
@@ -123,7 +181,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
         legs.append({
             "leg": i + 1, "race_id": rid, "label": (card.get("labels") or [""] * 5)[i],
             "post_time": sh.get("post_time", ""), "cond": cond, "track": sh.get("track", ""), "weather": sh.get("weather", ""),
-            "pace": research.get(rid, {}).get("pace", ""), "sources": research.get(rid, {}).get("sources", []), "odds_at": od.get("at", ""), "winner": winner,
+            "pace": g1s[i].get("_pace") or research.get(rid, {}).get("pace", ""), "sources": research.get(rid, {}).get("sources", []), "odds_at": od.get("at", ""), "winner": winner,
             "fav_odds": min(odds.values()) if odds else None,
             "horses": [{
                 "no": int(h), "name": sh["horses"].get(h, {}).get("name", ""),
@@ -132,7 +190,8 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
                 "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
                 "market_prob": mp0[h], "data_prob": dp.get(h), "recent": info.get(h, {}).get("recent", ""),
                 "notes": info.get(h, {}).get("notes", []),
-                "expert": _find_expert(research.get(rid, {}).get("horses", []), h, sh["horses"].get(h, {}).get("name", "")), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
+                "expert": _merge_g1(_find_expert(research.get(rid, {}).get("horses", []), h, sh["horses"].get(h, {}).get("name", "")),
+                                    g1s[i].get(_norm_name(sh["horses"].get(h, {}).get("name", "")))), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],
         })
     carry = float(card.get("carryover") or 0)
