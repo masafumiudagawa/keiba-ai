@@ -720,6 +720,496 @@
    "reason": "デイリー本紙はJDクラシックを圧勝した3歳馬シルバーレシオを◎、ミッキーファイト○、ダブルハートボンド▲。3頭を軸にした組み立てで、相手は内のドンインザムード、ウィルソンテソーロ、ハピ。",
    "bets": "馬単⑤⇔⑪、⑤⇔⑬、⑤→2→12→14番手／3連単5→11→13番手ボックス、⑤⇔⑪→2→12→14番手、⑤⇔⑬→2→12→14番手",
    "source": "https://www.daily.co.jp/umaya/race/shutsuba.shtml?race_id=202607040211"
+  },
+  {
+   "name": "鈴木悠貴（スポニチ・展開王）",
+   "type": "記者",
+   "published": "2026/12/05",
+   "marks": {
+    "シルバーレシオ": "◎"
+   },
+   "honmei": "シルバーレシオ",
+   "reason": "スポニチG1予想企画「展開王」。先行馬が多く昨年覇者を目標に早めの仕掛けで激流と読み、内枠の差し馬を狙う。ダートで上がり最速6回の末脚とC・デムーロの中京ダ1800m好成績を評価。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/05/kiji/20261204s00004048408000c.html"
+  },
+  {
+   "name": "スポニチ 傾向と対策（データ）",
+   "type": "データ",
+   "published": "2026/12/05",
+   "marks": {
+    "シルバーレシオ": "◎",
+    "パイロマンサー": "○",
+    "ミッキーファイト": "▲"
+   },
+   "honmei": "シルバーレシオ",
+   "reason": "過去10年の前走着順・前走クラス（地方重賞組が圧倒的）・馬齢（3歳が勝率トップ）から結論。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/05/kiji/20261204s00004048373000c.html"
+  },
+  {
+   "name": "真田理（netkeiba WIN5予想コラム）",
+   "type": "予想家",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "WIN5推奨の中京11Rで1頭推奨（印記号なし、推奨馬を本命扱い）。実績から実力最上位、11番枠は競馬がしやすく包まれなければ力を出せると判断。",
+   "bets": null,
+   "source": "https://news.netkeiba.com/?cid=60005&pid=column_view"
+  },
+  {
+   "name": "竹下幸一（競馬エイト）",
+   "type": "記者",
+   "published": "2026/12/04",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "根拠の記載なし。 サンスポ動画『今週の勝負レース』でも本命を公開。",
+   "bets": null,
+   "source": "https://spread-sports.jp/archives/404047"
+  },
+  {
+   "name": "仲和弘（競馬エイト）",
+   "type": "記者",
+   "published": "2026/12/04",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "根拠の記載なし。",
+   "bets": null,
+   "source": "https://spread-sports.jp/archives/404047"
+  },
+  {
+   "name": "星政彦（競馬エイト）",
+   "type": "記者",
+   "published": "2026/12/04",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "根拠の記載なし。",
+   "bets": null,
+   "source": "https://spread-sports.jp/archives/404047"
+  },
+  {
+   "name": "椋木宏（競馬エイト）",
+   "type": "記者",
+   "published": "2026/12/04",
+   "marks": {
+    "ロードクロンヌ": "◎"
+   },
+   "honmei": "ロードクロンヌ",
+   "reason": "根拠の記載なし。",
+   "bets": null,
+   "source": "https://spread-sports.jp/archives/404047"
+  },
+  {
+   "name": "熊沢重文（中日スポーツ・二刀流予想）",
+   "type": "予想家",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎",
+    "ダブルハートボンド": "○"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "元JRA騎手。地方開催G1級3勝の実績と枠も良しとして本命、連覇狙うダブルハートボンドが対抗。",
+   "bets": null,
+   "source": "https://www.chunichi.co.jp/article/1348804"
+  },
+  {
+   "name": "西谷記者（東スポ・予想合戦）",
+   "type": "記者",
+   "published": "2026/12/01",
+   "marks": {
+    "ウィルソンテソーロ": "◎"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "東スポ「予想合戦」（週前半）で◎。3年連続で差し込んで2着の実績を評価。",
+   "bets": null,
+   "source": "https://tospo-keiba.jp/forecast/78412"
+  },
+  {
+   "name": "あざっす競馬（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ラムジェット": "◎"
+   },
+   "honmei": "ラムジェット",
+   "reason": "説明欄「◎⑦ラムジェット」。10番人気想定を本命、竹内涼真ジンクスを根拠に挙げる（他の印は未記載）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=n6Kyyz0a0yg"
+  },
+  {
+   "name": "ハクシの血統研究所（YouTube）",
+   "type": "YouTube",
+   "published": "2026/11/30",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "登録19頭の血統全頭診断で本命。中京ダ1800mは4戦4勝（タイトルで本命明記、枠順確定前）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=wIZytkoRy98"
+  },
+  {
+   "name": "ミルクボーイ内海（カンテレ競馬・本命ラジオ）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ウィルソンテソーロ": "◎"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "カンテレ公式「本命ラジオ」。説明欄で内海の本命は3年連続2着・ラストランのウィルソンテソーロと明記。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=DDtevPD6dw8"
+  },
+  {
+   "name": "夫婦でAI競馬（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "AI活用の予想。タイトルで「牝馬の連覇は前例なし」としつつ本命＝前年覇者の牝馬ダブルハートボンド。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=KUpY9D-9FOw"
+  },
+  {
+   "name": "ROBOTIP 勝率予測（ウマニティ・騎手重視）",
+   "type": "AI",
+   "published": "2026/12/04",
+   "marks": {
+    "パイロマンサー": "◎"
+   },
+   "honmei": "パイロマンサー",
+   "reason": "ウマニティのAI勝率予測（騎手重視モデル）で1位（印記号ではなく順位1位を本命扱い）。ウィルソンテソーロ、ダブルハートボンドと僅差の拮抗。",
+   "bets": null,
+   "source": "https://umanity.jp/racedata/race_newsdet.php?nid=11883557"
+  },
+  {
+   "name": "AIエビコ（アドレナリン競馬 AI予想）",
+   "type": "AI",
+   "published": "2026/12/04",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "独自AI指数でS評価・本命候補（指数67.0、ミッキーファイトはA評価で同点）。同舞台G1勝ちと先行力を評価。",
+   "bets": null,
+   "source": "https://www.titanic-online.com/yosou/championscup2026-ai/"
+  },
+  {
+   "name": "WIN!競馬 AI予想",
+   "type": "AI",
+   "published": "2026/12/04",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "AI全頭評価で95点・S評価・本命。",
+   "bets": null,
+   "source": "https://www.winkeiba.jp/page/?slug=l_00524"
+  },
+  {
+   "name": "馬場虎太郎（netkeiba コラム）",
+   "type": "予想家",
+   "published": "2026/12/01",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "枠順確定前の「今週の推奨馬」（印記号なし、推奨馬を本命扱い）。先行できる内枠有利のバイアス、地方の深い馬場は不向き、雨馬場は得意条件と評価。",
+   "bets": null,
+   "source": "https://news.netkeiba.com/?cid=59983&pid=column_view"
+  },
+  {
+   "name": "ふじるんの競馬家計簿（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "説明欄「本命：6枠11番」。中京ダート初でも◎、44点に絞った買い方（他の印は未記載）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=RILunMcVZ_4"
+  },
+  {
+   "name": "Great馬券師K（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ウィルソンテソーロ": "◎",
+    "ロードクロンヌ": "○",
+    "ミッキーファイト": "▲",
+    "パイロマンサー": "△",
+    "ダブルハートボンド": "☆"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "初心者Kの予想。3年連続2着＆引退レースのウィルソンテソーロを本命。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=i3Y1gbFcjaA"
+  },
+  {
+   "name": "ウマニティ 過去10年の重賞データ分析（サンスポ掲載）",
+   "type": "データ",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "6項目で減点なしの5頭から「最初に推奨」（印記号なし、筆頭推奨を本命扱い）。前走地方交流重賞1着の牡馬【4.2.0.5】。他の注目馬はシルバーレシオ等（印なし）。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261205-KYIP5RPKOZD43OS5P4LGVEDYW4/"
+  },
+  {
+   "name": "Jackson競馬（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ウィルソンテソーロ": "◎",
+    "ミッキーファイト": "○",
+    "ダブルハートボンド": "▲",
+    "シルバーレシオ": "△",
+    "ルヴァレドクール": "☆",
+    "ラムジェット": "☆"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "15・16番の先行争いからの展開、過去10年、全16頭の追い切り評価で6頭に印。想定馬場は稍重。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=Suit61X3ztk"
+  },
+  {
+   "name": "タイタン競馬部チャンネル（番組総合印）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ミッキーファイト": "◎",
+    "ダブルハートボンド": "○",
+    "シルバーレシオ": "▲",
+    "ロードクロンヌ": "☆",
+    "ウィルソンテソーロ": "△",
+    "パイロマンサー": "△",
+    "ムルソー": "△"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "過去10年の消去データで「完全無傷」の4頭を軸に。ミッキーファイトは14戦オール3着以内×6枠11番戸崎。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=oo7XRw7nc6A"
+  },
+  {
+   "name": "脳みそ夫（タイタン競馬部）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "シルバーレシオ": "◎"
+   },
+   "honmei": "シルバーレシオ",
+   "reason": "番組内の個人本命。3枠5番の好枠×JDクラシック覇者。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=oo7XRw7nc6A"
+  },
+  {
+   "name": "吉田拓郎（タイタン競馬部）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ロードクロンヌ": "◎"
+   },
+   "honmei": "ロードクロンヌ",
+   "reason": "番組内の個人本命。みやこS2人気1着は昨年覇者と同一ローテ。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=oo7XRw7nc6A"
+  },
+  {
+   "name": "愛葉記者（大スポ／東スポレースチャンネル）",
+   "type": "記者",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "東スポ公式ショート動画の説明欄で本命⑪。「人気通りに圧勝しても」と絶賛。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=kMxEA4culWs"
+  },
+  {
+   "name": "垰野記者（東スポ／東スポレースチャンネル）",
+   "type": "記者",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "東スポ公式ショート動画の説明欄で本命⑪。臨戦態勢に不安なしと評価。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=yzWNcbyF3s8"
+  },
+  {
+   "name": "競馬コメント研究室 室長（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ミッキーファイト": "◎",
+    "ダブルハートボンド": "○",
+    "パイロマンサー": "▲",
+    "シルバーレシオ": "△",
+    "ムルソー": "☆",
+    "ロードクロンヌ": "☆"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "関係者コメント分析からの三連単予想。対抗は昨年覇者、条件好転の3歳パイロマンサーを穴に。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=qjvSlrfH0sQ"
+  },
+  {
+   "name": "鎌田菜月（SKE48／カンテレ競馬・本命ラジオ）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "中京ダ1800m4戦4勝の安定感、リピーター傾向、牝馬のタフさに期待。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=DDtevPD6dw8"
+  },
+  {
+   "name": "鳩乃はろん（VTuber）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "タイトルで「ガチ本命ミッキーファイト」と明記（他の印は不明）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=2SkdRuUotqw"
+  },
+  {
+   "name": "ほりまる競馬 ちー（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ダブルハートボンド": "◎"
+   },
+   "honmei": "ダブルハートボンド",
+   "reason": "夫婦予想動画の説明欄に本命記載。雨予報の道悪を考慮（他の印は動画内のみ）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=POM1tPnIdr4"
+  },
+  {
+   "name": "ほりまる競馬 しゅん（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "夫婦予想動画の説明欄に本命記載（他の印は動画内のみ）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=POM1tPnIdr4"
+  },
+  {
+   "name": "神龍（神龍生活・YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎",
+    "ウィルソンテソーロ": "○",
+    "シルバーレシオ": "▲"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "ワイド4頭BOX方式。4頭目はダブルハートボンド（印記号なし）。GPT総合型と◎○▲が一致。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=KG3UVpSDP1E"
+  },
+  {
+   "name": "GPT総合型（神龍生活・AI）",
+   "type": "AI",
+   "published": "2026/12/05",
+   "marks": {
+    "ミッキーファイト": "◎",
+    "ウィルソンテソーロ": "○",
+    "シルバーレシオ": "▲"
+   },
+   "honmei": "ミッキーファイト",
+   "reason": "ChatGPTによる総合型予想。4頭目はロードクロンヌ（印記号なし）。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=KG3UVpSDP1E"
+  },
+  {
+   "name": "GPT適性型（神龍生活・AI）",
+   "type": "AI",
+   "published": "2026/12/05",
+   "marks": {
+    "ウィルソンテソーロ": "◎"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "コース相性重視のChatGPT予想で◎。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=KG3UVpSDP1E"
+  },
+  {
+   "name": "GPT穴型（神龍生活・AI）",
+   "type": "AI",
+   "published": "2026/12/05",
+   "marks": {
+    "ヴァルツァーシャル": "◎"
+   },
+   "honmei": "ヴァルツァーシャル",
+   "reason": "穴型ChatGPT予想で最内①を◎。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=KG3UVpSDP1E"
+  },
+  {
+   "name": "ワイドボックスタナカ（YouTube）",
+   "type": "YouTube",
+   "published": "2026/12/04",
+   "marks": {
+    "ロードクロンヌ": "◎",
+    "ミッキーファイト": "○",
+    "パイロマンサー": "▲",
+    "テンカジョウ": "☆"
+   },
+   "honmei": "ロードクロンヌ",
+   "reason": "道悪想定で全16頭診断。☆テンカジョウは妻の調教イチオシ。ワイド4頭BOX。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=jyYpwZPqgLY"
+  },
+  {
+   "name": "隠居ジジィの競馬新聞（自作AI予想アプリ）",
+   "type": "AI",
+   "published": "2026/12/04",
+   "marks": {
+    "ウィルソンテソーロ": "◎",
+    "シルバーレシオ": "○",
+    "パイロマンサー": "▲",
+    "ミッキーファイト": "△",
+    "ルヴァレドクール": "△"
+   },
+   "honmei": "ウィルソンテソーロ",
+   "reason": "71才投稿者の自作AI予想アプリによる枠順確定後の推し馬TOP5。",
+   "bets": null,
+   "source": "https://www.youtube.com/watch?v=Z9WDG01aB0w"
+  },
+  {
+   "name": "山下優佑（東スポ・予想合戦）",
+   "type": "記者",
+   "published": "2026/12/01",
+   "marks": {
+    "ヴァルツァーシャル": "◎"
+   },
+   "honmei": "ヴァルツァーシャル",
+   "reason": "週前半の東スポ「予想合戦」で展開重視の穴狙い。過去10年の3連単平均25万円超を根拠に◎、ウィルソンテソーロとの2頭軸を推奨。",
+   "bets": null,
+   "source": "https://tospo-keiba.jp/forecast/78412"
   }
  ],
  "odds": {
@@ -843,17 +1333,19 @@
  ],
  "track_bias": "開幕日の12/5(土)は晴れの良馬場。中京ダートは11Rまでの6鞍のうち5鞍で4角3番手以内の馬が勝ち、逃げ切りが2鞍（1R・2R）、2番手からの勝ちが2鞍（7R・10R）と前に行った馬が強かった。同じダ1800mは2鞍とも前半600m 37.6〜38.0秒の落ち着いた流れで、2R（1勝クラス）は逃げ切りで1分53秒8、10R中京日経賞（2勝クラス）は2番手の馬が勝って1分54秒5。10Rは3着も3番手の馬で、逃げ馬も4着に粘った。差してきたのは1番人気が2着に入った程度。勝ち馬の馬番は1・2・6・6・7番と内〜中が中心で、乾いた砂は時計がかかり、外を回る差し馬には厳しかった。日曜は夜から朝の雨で湿った馬場になる見込みで、時計は速くなり、前に行く馬と内を回る馬が有利な傾向はさらに強まる可能性が高い（推定）。前回の夏の中京開催のダ1800m 10鞍でも勝ち馬9頭が4角3番手以内だった。",
  "consensus_honmei_counts": {
-  "ミッキーファイト": 14,
-  "シルバーレシオ": 6,
-  "ダブルハートボンド": 3,
-  "ヴァルツァーシャル": 2,
+  "ミッキーファイト": 29,
+  "ダブルハートボンド": 10,
+  "シルバーレシオ": 9,
+  "ウィルソンテソーロ": 7,
+  "ヴァルツァーシャル": 4,
+  "ロードクロンヌ": 3,
   "ムルソー": 2,
+  "ラムジェット": 2,
   "ペリエール": 1,
-  "ラムジェット": 1,
-  "ウィルソンテソーロ": 1,
-  "ハピ": 1
+  "ハピ": 1,
+  "パイロマンサー": 1
  },
- "consensus_note": "展望・データ記事・調教評価・予想家・YouTube・新聞本紙で中心・本命とされた馬の数（陣営談話は除く）。全63件のうち印付きは17件。日曜G1の新聞各紙の印は土曜に出るため、前日に追加する。",
+ "consensus_note": "展望・データ記事・調教評価・予想家・YouTube・新聞本紙・記者で中心・本命とされた馬の数（陣営談話は除く）。全101件のうち印付きは55件。",
  "odds_excluded": {
   "ヘニーガイスト": {
    "win": 35.0,
