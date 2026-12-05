@@ -45,6 +45,12 @@ def _find_expert(rows: list, no: str, name: str):
 
 @router.get("/win5")
 def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0, date: str = ""):
+    # 同じ条件の計算結果は2分使い回す（Render は計算が遅く、切り替えのたびに十数秒かかるため）
+    key = f"win5res|{budget}|{marks}|{objective}|{min_er}|{basis}|{hedge}|{date}"
+    return w5._cached(key, 120, lambda: _compute(budget, marks, objective, min_er, basis, hedge, date))
+
+
+def _compute(budget, marks, objective, min_er, basis, hedge, date):
     try:
         tabs = w5.fetch_tabs()
         card = w5.fetch_card(w5.pick_tab(tabs, date))

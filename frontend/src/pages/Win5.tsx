@@ -55,7 +55,11 @@ export default function Win5() {
     setBusy(true)
     fetch(`/api/win5?date=${day}&budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
-      .then(d => { if (!alive) return; setRes(d); if (!day && d.date) { setDay(d.date); setMarks(ls.get(`marks-${d.date}`, {})) } })
+      .then(d => {
+        if (!alive) return; setRes(d); if (!day && d.date) { setDay(d.date); setMarks(ls.get(`marks-${d.date}`, {})) }
+        // もう一方の土台（オッズのみ／データ＋オッズ）も先に計算させておき、切り替えをすぐ表示する
+        if (day) fetch(`/api/win5?date=${day}&budget=${budget}&objective=${objective}&min_er=1&basis=${basis === 'blend' ? 'market' : 'blend'}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`).catch(() => {})
+      })
       .catch(e => { if (alive) setErr(String(e)) })
       .finally(() => { if (alive) setBusy(false) })
     return () => { alive = false }
