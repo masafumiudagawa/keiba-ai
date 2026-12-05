@@ -45,16 +45,19 @@ export default function Win5() {
   const [tick, setTick] = useState(0)
   const [copied, setCopied] = useState(false)
   const [memoOpen, setMemoOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => { const iv = setInterval(() => setTick(x => x + 1), 3 * 60 * 1000); return () => clearInterval(iv) }, [])
   const marksParam = Object.entries(marks).map(([k, v]) => `${k}:${v}`).join(',')
   useEffect(() => {
     let alive = true
     setErr('')
+    setBusy(true)
     fetch(`/api/win5?date=${day}&budget=${budget}&objective=${objective}&min_er=1&basis=${basis}&hedge=${hedge ? 1 : 0}&marks=${encodeURIComponent(marksParam)}`, { cache: 'no-store' })
       .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.detail || r.statusText)))
       .then(d => { if (!alive) return; setRes(d); if (!day && d.date) { setDay(d.date); setMarks(ls.get(`marks-${d.date}`, {})) } })
       .catch(e => { if (alive) setErr(String(e)) })
+      .finally(() => { if (alive) setBusy(false) })
     return () => { alive = false }
   }, [day, budget, objective, basis, marksParam, tick, hedge])
 
@@ -87,6 +90,12 @@ export default function Win5() {
 
   return (
     <div className="space-y-4">
+      {busy && (
+        <div className="fixed bottom-4 right-4 z-50 rounded-full bg-slate-900/90 text-white text-xs font-bold px-4 py-2 shadow-lg flex items-center gap-2">
+          <span className="inline-block w-3 h-3 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+          最新のオッズで計算し直しています…
+        </div>
+      )}
       <PageHeader title={`WIN5（${res.date.replaceAll('-', '.')}）`}
         sub="5レースの1着をすべて当てる馬券。予算内（1点100円）で「当たる確率」が一番高くなる頭数の組み合わせを探します"
         right={<div className="text-[10px] text-slate-400 text-right">オッズ {legs[0]?.odds_at?.slice(11, 16) || res.fetched_at.slice(11)} 時点・3分ごとに更新<br />キャリーオーバー {res.carryover ? man(res.carryover) : 'なし'}</div>} />
@@ -123,6 +132,7 @@ export default function Win5() {
               <button key={v} onClick={() => { setBasis(v); ls.set('basis2', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
+          {res.basis === 'blend' && <span className="text-[10px] font-bold text-indigo-600">いまはデータ＋オッズで計算した買い目です（各馬の「勝率」も混ぜた値）</span>}
           <span className="text-[10px] text-slate-400">「データ」は近5走の着差・距離や馬場の相性・クラス・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">過去269レースで試すと、データを混ぜたほうが勝ち馬を当てにくかった（1番手に推した馬の勝率 35.7%→33.1%）</b>ので、ふだんは「オッズのみ」を使い、データは参考として表示しています</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">

@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException
@@ -65,7 +66,8 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
             research = {}
     now = w5.now_jst()
     legs, probs, shares, fixed = [], [], [], []
-    for i, rid in enumerate(ids):
+    def load_leg(rid):
+        """1レース分を netkeiba から取る（5レースを並行で取って待ち時間を短くする）"""
         sh = w5.fetch_shutuba(rid)
         od = w5.fetch_odds(rid)
         odds = {h: o for h, o in od["odds"].items() if not sh["horses"].get(h, {}).get("scratched")}
@@ -91,6 +93,12 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
             cond = pa["cond"]
         except Exception:
             dp, cond = {}, {}
+        return sh, od, odds, winner, mp0, v, info, dp, cond
+
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        loaded = list(ex.map(load_leg, ids))
+    for i, rid in enumerate(ids):
+        sh, od, odds, winner, mp0, v, info, dp, cond = loaded[i]
         base = wd.blend(mp0, dp) if (basis == "blend" and dp) else mp0
         p = dict(base)
         for h, m_ in mk[i].items():
@@ -166,7 +174,7 @@ def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", mi
     # 予算ごとの比較（同じ印・同じ目的で）
     curve = []
     for b in PRESETS:
-        r = w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed, min_er=min_er, min_k=mink)
+        r = plan if (b == budget and plan.get("available")) else w5.optimize(probs, shares, mk, b, objective, carry=carry, fixed=fixed, min_er=min_er, min_k=mink)
         if r.get("available"):
             curve.append({k: r[k] for k in ("budget", "stake", "tickets", "counts", "hit_prob", "profit_prob",
                                              "expected_return", "payout_median", "er_target")})
