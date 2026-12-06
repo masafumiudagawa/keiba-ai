@@ -28,8 +28,10 @@ def _txt(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.replace("&nbsp;", " "))).strip()
 
 
-def _class_level(name: str) -> int:
-    n = name
+def _class_level(name: str) -> float:
+    """過去走のクラス名（netkeiba の「貴船S 3勝」「天皇賞(秋 GI」「川崎記念 JpnI」「丹頂S OP」など）→ 格の数値。
+    新馬・未勝利0／1勝1／2勝2／3勝3／OP4／L4.5／G3 5／G2 6／G1 7"""
+    n = name or ""
     if "新馬" in n or "未勝利" in n:
         return 0
     if "1勝" in n or "500万" in n:
@@ -38,8 +40,28 @@ def _class_level(name: str) -> int:
         return 2
     if "3勝" in n or "1600万" in n:
         return 3
-    if re.search(r"G[1-3]|OP|オープン|L\b|\(L\)|ステークス|S$|賞", n):
+    g = re.search(r"(?:G|Jpn)\s*(III|II|I|[1-3])(?![A-Za-z])", n)
+    if g:
+        return {"I": 7, "1": 7, "II": 6, "2": 6, "III": 5, "3": 5}[g.group(1)]
+    if re.search(r"(?:^|\s)L$|\(L\)|リステッド", n):
+        return 4.5
+    if re.search(r"OP|オープン", n):
         return 4
+    return 1   # 地方の一般戦など
+
+
+def today_level_from_html(html: str) -> float:
+    """今回のレースの格（出馬表のグレードアイコンと「３勝クラス」などの条件から）"""
+    head = html[html.find('class="RaceName"'):][:600]
+    ic = re.search(r"Icon_GradeType(\d+)", head)
+    if ic:
+        lv = {"1": 7, "2": 6, "3": 5, "15": 4.5, "16": 3, "17": 2, "18": 1}.get(ic.group(1))
+        if lv is not None:
+            return lv
+    d2 = html[html.find("RaceData02"):][:400]
+    for pat, lv in (("新馬", 0), ("未勝利", 0), ("１勝", 1), ("1勝", 1), ("２勝", 2), ("2勝", 2), ("３勝", 3), ("3勝", 3), ("オープン", 4)):
+        if pat in d2:
+            return lv
     return 1
 
 
@@ -51,7 +73,7 @@ def fetch_past(rid: str) -> dict:
         m = re.search(r"(芝|ダ|障)(\d{4})m", html)
         title = re.search(r'class="RaceName">\s*([^<]+?)\s*<', html)
         cond = {"surface": m.group(1) if m else "", "distance": int(m.group(2)) if m else 0,
-                "name": title.group(1) if title else ""}
+                "name": title.group(1) if title else "", "level": today_level_from_html(html)}
         horses = {}
         for r in re.findall(r'<tr class="HorseList.*?</tr>', html):
             um = re.search(r'<td class="Waku"[^>]*>\s*(\d+)', r)
@@ -105,7 +127,7 @@ def _run_perf(run: dict, cond: dict, today_level: int) -> tuple[float, float] | 
 
 
 def score_horse(h: dict, cond: dict, jockey: str, weight_diff: int | None, today: str) -> dict:
-    today_level = _class_level(cond.get("name", "")) if cond.get("name") else 1
+    today_level = cond.get("level", 1)
     num, den = -1.2 * 0.6, 0.6     # 事前分布（平均よりやや下）に少し寄せる
     rec = [1.0, 0.8, 0.65, 0.5, 0.4]
     notes = []
