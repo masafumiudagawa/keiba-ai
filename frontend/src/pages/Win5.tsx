@@ -6,10 +6,39 @@ interface Leg { leg: number; race_id: string; label: string; post_time: string; 
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
 interface Fade { leg: number; fav: number; fav_odds: number; fav_prob: number; covered: boolean; others: number; if_win: { hit_prob: number; payout_median: number } | null; if_lose: { hit_prob: number; payout_median: number } | null }
-interface Res { tabs?: string[]; basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
+interface PayoutModel { sales: number; take: number; adj: number; max: number; carry: number }
+interface Res { payout_model?: PayoutModel; saved_ticket?: { picks: number[][]; tickets: number; stake: number; bought_at: string; note?: string } | null; tabs?: string[]; basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
 
 const PRESETS = [10000, 30000, 50000, 100000]
 type Mine = { picks: number[][]; bought: boolean; saved_at: string }
+
+// 自分の買い目の 的中率・回収率（期待回収）・配当の目安。サーバーの計算式（win5._evaluate）と同じ
+function evalTicket(legs: Leg[], picks: number[][], pm: PayoutModel, key: 'prob' | 'market_prob' | 'data_prob') {
+  let combos: { p: number; v: number }[] = [{ p: 1, v: 1 }]
+  legs.forEach((l, i) => {
+    const sel = l.horses.filter(h => picks[i]?.includes(h.no))
+    const tot = l.winner ? 1 : l.horses.reduce((t, h) => t + ((h[key] as number | null) ?? 0), 0) || 1
+    const next: { p: number; v: number }[] = []
+    for (const c of combos) for (const h of sel) {
+      const p = l.winner ? (String(h.no) === l.winner ? 1 : 0) : (((h[key] as number | null) ?? 0) / tot)
+      next.push({ p: c.p * p, v: c.v * Math.max(h.share, 1e-6) })
+    }
+    combos = next
+  })
+  const stake = combos.length * 100
+  let hit = 0, ev = 0, profit = 0
+  const pays: { p: number; pay: number }[] = []
+  for (const c of combos) {
+    const votes = pm.sales / 100 * c.v
+    const pay = Math.min(pm.adj * (pm.sales * pm.take + pm.carry) / Math.max(votes, 1e-9), pm.max)
+    hit += c.p; ev += c.p * pay; if (pay >= stake) profit += c.p
+    pays.push({ p: c.p, pay })
+  }
+  pays.sort((a, b) => a.pay - b.pay)
+  let cum = 0, med = 0
+  for (const x of pays) { cum += x.p; if (cum >= hit / 2) { med = x.pay; break } }
+  return { hit, er: stake ? ev / stake : 0, profit, med, min: pays.length ? pays[0].pay : 0 }
+}
 const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
 const man = (n: number) => n >= 1e8 ? `${(n / 1e8).toFixed(1)}億円` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString()}万円` : `${Math.round(n).toLocaleString()}円`
 const MARK_NEXT: Record<string, string> = { '': 'A', A: 'B', B: 'X', X: '' }
@@ -89,15 +118,19 @@ export default function Win5() {
   if (!res.available) return <div className="card p-6 text-sm text-slate-600">{res.reason || 'WIN5のデータがありません'}</div>
   const pl = res.plan
   const legs = res.legs
-  const myPicks = mine?.picks && mine.picks.length === legs.length ? mine.picks : null
+  const st0 = res.saved_ticket && res.saved_ticket.picks?.length === legs.length ? res.saved_ticket : null
+  const mineEff: Mine | null = mine || (st0 ? { picks: st0.picks, bought: true, saved_at: `${st0.bought_at} 購入（記録済み）` } : null)
+  const myPicks = mineEff?.picks && mineEff.picks.length === legs.length ? mineEff.picks : null
+  const pm = res.payout_model
+  const myEval = myPicks && pm ? (['prob', 'market_prob', 'data_prob'] as const).map(k => evalTicket(legs, myPicks, pm, k)) : null
   const myTickets = myPicks ? myPicks.reduce((a, p) => a * p.length, 1) : 0
   const myHit = myPicks ? legs.reduce((a, l, i) => a * l.horses.filter(h => myPicks[i].includes(h.no)).reduce((t, h) => t + h.prob, 0), 1) : 0
-  const boughtToday = mine?.bought && myPicks ? { picks: myPicks, stake: myTickets * 100 } : null
+  const boughtToday = mineEff?.bought && myPicks ? { picks: myPicks, stake: myTickets * 100 } : null
   const ticketText = legs.map((l, i) => `${l.label.split(' ')[0]}: ${(myPicks?.[i] || l.picked || []).join(',')}`).join('\n')
   const nowStr = () => new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
   const makeMine = () => saveMine({ picks: legs.map(l => [...(l.picked || [])].sort((a, b) => a - b)), bought: false, saved_at: nowStr() })
   const toggleMine = (i: number, no: number) => {
-    if (mine?.bought) return
+    if (mineEff?.bought) return
     const base = myPicks || legs.map(l => [...(l.picked || [])])
     const picks = base.map((p, j) => j !== i ? p : p.includes(no) ? p.filter(x => x !== no) : [...p, no].sort((a, b) => a - b))
     saveMine({ picks, bought: false, saved_at: nowStr() })
@@ -219,8 +252,8 @@ export default function Win5() {
       {/* 自分の買い目（勝手に変わらない） */}
       <div className={`card overflow-hidden ring-2 ${boughtToday ? (dead ? 'ring-rose-300' : 'ring-emerald-300') : 'ring-brand-200'}`}>
         <div className="px-4 py-2.5 bg-brand-600 text-white flex items-center justify-between gap-2">
-          <span className="text-sm font-black">自分の買い目{boughtToday ? '（購入済み）' : myPicks ? '（編集中）' : ''}</span>
-          {mine?.saved_at && <span className="text-[10px] text-white/70">{mine.saved_at} 保存</span>}
+          <span className="text-sm font-black">自分の買い目{boughtToday ? '（購入済み・固定）' : myPicks ? '（編集中）' : ''}</span>
+          {mineEff?.saved_at && <span className="text-[10px] text-white/70">{mineEff.saved_at}{mine ? ' 保存' : ''}</span>}
         </div>
         {!myPicks ? (
           <div className="p-4 space-y-2">
@@ -255,13 +288,32 @@ export default function Win5() {
               <div className="stat"><div className="stat-label">金額（1点100円）</div><div className="stat-value">{yen(myTickets * 100)}</div><div className="text-[10px] text-slate-400">予算 {yen(budget)}{myTickets * 100 > budget ? '（超過）' : ''}</div></div>
               <div className="stat"><div className="stat-label">的中率（推定）</div><div className="stat-value text-emerald-700">{(myHit * 100).toFixed(1)}%</div><div className="text-[10px] text-slate-400">今の勝率で計算</div></div>
             </div>
+            {myEval && (
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead className="text-[10px] text-slate-400"><tr><th className="text-left font-normal">勝率の出し方</th><th className="text-right font-normal">的中率</th><th className="text-right font-normal">回収率（期待値）</th><th className="text-right font-normal">黒字で当たる</th><th className="text-right font-normal">配当の目安</th></tr></thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {(['いまの設定（' + (res.basis === 'blend' ? 'データ＋オッズ' : 'オッズのみ') + '）', 'オッズのみ', 'データのみ'] as const).map((lab, k) => (
+                      <tr key={k} className={k === 0 ? 'font-bold' : ''}>
+                        <td className="py-1">{lab}</td>
+                        <td className="text-right font-mono text-emerald-700">{(myEval[k].hit * 100).toFixed(1)}%</td>
+                        <td className={`text-right font-mono ${myEval[k].er >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{(myEval[k].er * 100).toFixed(0)}%</td>
+                        <td className="text-right font-mono">{(myEval[k].profit * 100).toFixed(1)}%</td>
+                        <td className="text-right">{man(myEval[k].med)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-1 text-[10px] text-slate-500 leading-relaxed">回収率＝当たったときの配当×的中率÷投資額（推定）。100%を超えれば長く続けてプラスの見込み、下回ればマイナスの見込みです。配当はWIN5の票が単勝人気どおりに入る想定の概算です。</p>
+              </div>
+            )}
             <pre className="text-xs font-mono text-slate-800 whitespace-pre-wrap bg-slate-50 rounded-lg p-2">{ticketText}</pre>
             <div className="flex flex-wrap gap-2">
               <button onClick={copy} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 hover:ring-brand-300">{copied ? 'コピーしました' : '買い目をコピー'}</button>
               {boughtToday
-                ? <button onClick={() => saveMine({ ...mine!, bought: false, saved_at: nowStr() })} className="text-xs rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 text-slate-600">購入済みを取り消して編集する</button>
+                ? <button onClick={() => saveMine({ ...mineEff!, bought: false, saved_at: nowStr() })} className="text-xs rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 text-slate-600">購入済みを取り消して編集する</button>
                 : <>
-                  <button onClick={() => saveMine({ ...mine!, bought: true, saved_at: nowStr() })} disabled={myTickets === 0} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-40">この買い目で購入した（固定）</button>
+                  <button onClick={() => saveMine({ ...mineEff!, bought: true, saved_at: nowStr() })} disabled={myTickets === 0} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-40">この買い目で購入した（固定）</button>
                   <button onClick={() => { if (confirm('今のおすすめで作り直しますか？（いまの自分の買い目は消えます）')) makeMine() }} className="text-xs rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 text-slate-600">おすすめで作り直す</button>
                   <button onClick={() => { if (confirm('自分の買い目を消しますか？')) saveMine(null) }} className="text-xs rounded-lg px-3 py-1.5 text-slate-400 hover:underline">消す</button>
                 </>}

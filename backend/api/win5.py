@@ -82,6 +82,16 @@ def _g1_overlay(rid: str) -> dict:
     return {}
 
 
+def _saved_ticket(date: str):
+    """購入済みとして記録した買い目（data/win5/tickets/<日付>.json）。どの端末で開いても表示する"""
+    p = os.path.join(os.path.dirname(__file__), "..", "..", "data", "win5", "tickets", f"{date}.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
 def _merge_g1(row, g1):
     """調査メモに G1 調査の最新の印・本命数・評価を重ねる（本紙印などはそのまま残す）"""
     if not g1:
@@ -250,5 +260,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
         "result": {"remaining": card.get("remaining") or [], "votes": card.get("votes"),
                    "payout": card.get("payout"), "hit_votes": card.get("hit_votes"),
                    "decided": sum(1 for x in fixed if x)},
+        "payout_model": {"sales": w5.DEFAULT_SALES, "take": w5.TAKE, "adj": w5.PAYOUT_ADJ, "max": w5.MAX_PAYOUT, "carry": carry},
+        "saved_ticket": _saved_ticket(card.get("date", "")),
         "assumed_sales": w5.DEFAULT_SALES, "basis": basis, "w_market": wd.W_MARKET, "fetched_at": now.strftime("%Y-%m-%d %H:%M"),
     }
