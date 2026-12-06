@@ -272,7 +272,7 @@ export default function Win5() {
                 {dead ? '　残念、ここで不的中です' : status.every(s => s === 'hit') ? '　的中！' : status.some(s => s === 'hit') ? '　生き残り中' : ''}
               </div>
             )}
-            {!boughtToday && <p className="text-[10px] text-slate-500">下の各レースで「買う」の四角をタップすると、この買い目に馬を足したり外したりできます。「おすすめ」の印が付いた馬は、今のおすすめに入っている馬です。</p>}
+            {!boughtToday && <p className="text-[10px] text-slate-500">下の各レースで「買う」の四角をタップすると、この買い目に馬を足したり外したりできます。四角の下に「推奨」とある馬は、今のおすすめに入っている馬です。</p>}
           </div>
         )}
       </div>
@@ -355,7 +355,7 @@ export default function Win5() {
                       <button onClick={e => { e.stopPropagation(); toggleMine(i, h.no) }} disabled={!!boughtToday}
                         className="w-7 shrink-0 flex flex-col items-center pt-0.5" title="自分の買い目に入れる／外す">
                         <span className={`w-5 h-5 rounded-md flex items-center justify-center font-black text-[12px] ${on ? 'bg-brand-600 text-white' : 'ring-1 ring-slate-300 bg-white text-transparent'}`}>✓</span>
-                        {myPicks && rec.has(h.no) && <span className="text-[8px] text-sky-600 font-bold leading-tight mt-0.5">おすすめ</span>}
+                        {myPicks && rec.has(h.no) && <span className="text-[8px] text-sky-600 font-bold leading-tight mt-0.5 whitespace-nowrap">推奨</span>}
                       </button>
                       <span className={`w-4 shrink-0 text-center font-black pt-0.5 ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
                       <span className="w-5 shrink-0 text-right font-mono font-bold text-slate-800 pt-0.5">{h.no}</span>
