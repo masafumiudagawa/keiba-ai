@@ -102,7 +102,9 @@ def fetch_past(rid: str) -> dict:
                     "margin": float(mg.group(1)) if mg else None, "last3f": float(f3.group(1)) if f3 else None,
                     "passing": [int(x) for x in re.findall(r"\d+", (re.match(r"\s*([\d-]+)", _txt(d6.group(1))) or [None, ""])[1])] if d6 else [],
                 })
-            horses[um.group(1)] = {"name": nm.group(1).strip() if nm else "", "past": past}
+            jk = re.search(r'<td class="Jockey">.*?<a [^>]*>([^<]+)</a>.*?<span>([\d.]+)</span>', r)
+            horses[um.group(1)] = {"name": nm.group(1).strip() if nm else "", "past": past,
+                                   "jockey": jk.group(1).strip() if jk else "", "kg": float(jk.group(2)) if jk else None}
         return {"cond": cond, "horses": horses}
     return _cached(f"past:{rid}", 1800, f)
 
@@ -203,3 +205,110 @@ def blend(market_p: dict, data_p: dict, w_market: float = W_MARKET) -> dict:
          for h in market_p}
     t = sum(g.values()) or 1.0
     return {h: v / t for h, v in g.items()}
+
+
+# ---------------------------------------------------------------- 学習済みモデル（2026-12 作り直し）
+# 勝率 ∝ exp(a × log(オッズ勝率) + Σ b_j × 特徴_j)。重みは WIN5 過去回のレースで最尤推定（scripts/win5_model_fit.py）
+FEATURES = ["perf", "perf_best", "pop_rel", "last3f", "front", "front_x_pace", "jockey", "layoff",
+            "runs", "class_diff", "kg", "gate", "dist_win"]
+_STD = {"perf", "perf_best", "pop_rel", "last3f", "front", "class_diff", "kg", "gate", "runs"}
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def horse_raw_features(h: dict, cond: dict, today: str, no: int, field: int) -> dict:
+    """1頭の生の特徴（レース内の標準化は race_features で）。h = {jockey, kg, past[...]}"""
+    lv = cond.get("level", 1)
+    past = h.get("past", [])[:5]
+    rec = [1.0, 0.8, 0.65, 0.5, 0.4]
+    num, den, best = -1.2 * 0.6, 0.6, None
+    for i, run in enumerate(past):
+        r = _run_perf(run, cond, lv)
+        if not r:
+            continue
+        p, w = r
+        num += p * w * rec[i]
+        den += w * rec[i]
+        if run.get("surface") == cond.get("surface"):
+            best = p if best is None else max(best, p)
+    pr = [run["pop"] / run["field"] for run in past[:3] if run.get("pop") and run.get("field")]
+    f3 = [run["last3f"] for run in past if run.get("last3f") and run.get("surface") == cond.get("surface")
+          and abs((run.get("distance") or 0) - cond.get("distance", 0)) <= 400]
+    fr = [run["passing"][0] / run["field"] for run in past[:3] if run.get("passing") and run.get("field")]
+    jk = h.get("jockey", "")
+    gap = 0
+    if past:
+        try:
+            gap = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(past[0]["date"], "%Y-%m-%d")).days
+        except ValueError:
+            gap = 0
+    dist_win = any(run.get("rank") == 1 and run.get("surface") == cond.get("surface")
+                   and abs((run.get("distance") or 0) - cond.get("distance", 0)) <= 200 for run in past)
+    return {
+        "perf": num / den, "perf_best": best, "pop_rel": -_mean(pr) if pr else None,
+        "last3f": -_mean(f3) if f3 else None, "front": -_mean(fr) if fr else None,
+        "jockey": next((v for k, v in TOP_JOCKEYS.items() if jk and jk.startswith(k)), 0.0),
+        "layoff": 1.0 if gap >= 150 else 0.0, "runs": float(len(h.get("past", []))),
+        "class_diff": (_class_level(past[0]["class_name"]) - lv) if past else None,
+        "kg": h.get("kg"), "gate": no / max(field, 1), "dist_win": 1.0 if dist_win else 0.0,
+    }
+
+
+def race_features(horses: dict, cond: dict, today: str) -> dict:
+    """{馬番: h} → {馬番: [FEATURES の順の値]}。連続量はレース内で標準化し、欠けはレース平均（=0）"""
+    field = len(horses)
+    raw = {k: horse_raw_features(h, cond, today, int(k), field) for k, h in horses.items()}
+    cols = {}
+    for f in FEATURES:
+        if f == "front_x_pace":
+            continue
+        v = [raw[k][f] for k in raw]
+        if f in _STD:
+            ok = [x for x in v if x is not None]
+            m = sum(ok) / len(ok) if ok else 0.0
+            sd = (sum((x - m) ** 2 for x in ok) / len(ok)) ** 0.5 if len(ok) > 1 else 1.0
+            sd = sd or 1.0
+            v = [0.0 if x is None else (x - m) / sd for x in v]
+        else:
+            v = [0.0 if x is None else float(x) for x in v]
+        cols[f] = v
+    # 先行馬が多いほど先行は不利になりやすい: front × (前に行く馬の数 − 3)
+    nfront = sum(1 for x in cols["front"] if x > 0.8)
+    cols["front_x_pace"] = [x * (nfront - 3) for x in cols["front"]]
+    keys = list(raw)
+    return {k: [cols[f][i] for f in FEATURES] for i, k in enumerate(keys)}
+
+
+_MODEL = None
+
+
+def model_weights() -> dict | None:
+    global _MODEL
+    if _MODEL is None:
+        import json, os
+        p = os.path.join(os.path.dirname(__file__), "win5_model.json")
+        try:
+            with open(p, encoding="utf-8") as f:
+                _MODEL = json.load(f)
+        except Exception:
+            _MODEL = {}
+    return _MODEL or None
+
+
+def model_probs(market_p: dict, horses: dict, cond: dict, today: str) -> tuple[dict, dict]:
+    """(オッズ＋データの最終勝率, データ部分だけの勝率)。horses = {馬番: {jockey, kg, past}}"""
+    m = model_weights()
+    if not m or not market_p:
+        return {}, {}
+    X = race_features({h: horses.get(h, {"past": []}) for h in market_p}, cond, today)
+    b = [m["b"].get(f, 0.0) for f in FEATURES]
+    dz = {h: sum(x * w for x, w in zip(X[h], b)) for h in market_p}
+    z = {h: m["a"] * math.log(max(market_p[h], 1e-9)) + dz[h] for h in market_p}
+    mx, mdx = max(z.values()), max(dz.values())
+    e = {h: math.exp(v - mx) for h, v in z.items()}
+    ed = {h: math.exp(v - mdx) for h, v in dz.items()}
+    t, td = sum(e.values()), sum(ed.values())
+    return {h: v / t for h, v in e.items()}, {h: v / td for h, v in ed.items()}

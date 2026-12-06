@@ -644,6 +644,13 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", padd
         "solidity": sol, "mode": mode_used, "mode_requested": mode, "ana_cap": ana_cap,
         "combo_odds_fetched_at": combo_fetched, "paddock": {str(k): v for k, v in pad.items()},
     })
+    try:
+        mbp = os.path.join(_race_dir(race_id), "research", "my_bets.json")
+        if os.path.exists(mbp):
+            with open(mbp, encoding="utf-8") as f:
+                res["my_bets"] = json.load(f)
+    except Exception:
+        pass
     return res
 
 

@@ -9,6 +9,7 @@ interface Plan {
   odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[];
   solidity?: { score: number; label: string; reasons: { points: number; text: string }[]; recommended_mode: string; recommended_ana: number }
   mode?: string; mode_requested?: string; ana_cap?: number;
+  my_bets?: { bought_at: string; note?: string; result?: { order: number[]; text: string }; lines: { type: string; form: string; legs: number[][]; points: number; amount: number; payout: number; hit?: string }[]; stake: number; payout: number; app_plan_check?: string }
   er_guard?: { target: number; before: number; after: number; adjusted: boolean; feasible: boolean; stake: number; kept: number } | null; policy?: string; groups?: Record<string, string>; win_probs: Record<string, number>
 }
 
@@ -81,7 +82,28 @@ export default function BetPlan({ raceId }: { raceId: string }) {
   const nm = (n: number) => plan?.names?.[String(n)] || String(n)
   const roi = plan ? plan.expected_return / Math.max(plan.total, 1) : 0
 
+  const mb = plan?.my_bets
   return (
+    <>
+    {mb && (
+      <div className="card overflow-hidden mb-4 ring-2 ring-brand-200">
+        <div className="px-4 py-2.5 bg-brand-600 text-white flex items-center justify-between">
+          <span className="text-sm font-black">自分の購入（記録）</span>
+          <span className="text-[10px] text-white/70">{mb.bought_at} {mb.note}</span>
+        </div>
+        <div className="p-4 space-y-2 text-xs">
+          {mb.result && <div className="text-slate-700">結果：<b>{mb.result.text}</b></div>}
+          {mb.lines.map((l, i) => (
+            <div key={i} className={`rounded-lg px-3 py-2 ring-1 ${l.payout > 0 ? 'ring-emerald-300 bg-emerald-50' : 'ring-slate-200'}`}>
+              <div className="flex justify-between gap-2"><b>{l.type} {l.form}{l.points}点</b><span className="font-mono">{yen(l.amount)} → <b className={l.payout > 0 ? 'text-emerald-700' : 'text-slate-400'}>{yen(l.payout)}</b></span></div>
+              <div className="text-slate-600 font-mono mt-0.5">{l.legs.map(g => g.join(',')).join(' → ')}{l.hit && <span className="ml-2 text-emerald-700 font-sans font-bold">的中 {l.hit}</span>}</div>
+            </div>
+          ))}
+          <div className="flex justify-between font-bold text-sm pt-1"><span>合計 {yen(mb.stake)} → {yen(mb.payout)}</span><span className={mb.payout >= mb.stake ? 'text-emerald-700' : 'text-rose-600'}>{mb.payout >= mb.stake ? '+' : ''}{yen(mb.payout - mb.stake)}（回収{Math.round(mb.payout / Math.max(mb.stake, 1) * 100)}%）</span></div>
+          {mb.app_plan_check && <p className="text-[11px] text-slate-500 leading-relaxed">{mb.app_plan_check}</p>}
+        </div>
+      </div>
+    )}
     <div className="card overflow-hidden">
       {/* ヘッダー */}
       <div className="px-4 sm:px-5 pt-4 sm:pt-5 pb-3 flex flex-wrap items-end justify-between gap-3 border-b border-slate-100">
@@ -324,5 +346,6 @@ export default function BetPlan({ raceId }: { raceId: string }) {
         </div>
       )}
     </div>
+    </>
   )
 }

@@ -162,18 +162,23 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
                 info[h] = wd.score_horse(pa["horses"].get(h, {"past": []}), pa["cond"],
                                          sh["horses"].get(h, {}).get("jockey", ""), int(m.group(1)) if m else None,
                                          card.get("date") or now.strftime("%Y-%m-%d"))
-            dp = wd.data_probs({h: info[h]["score"] for h in odds}, mp0)
+            dday = card.get("date") or now.strftime("%Y-%m-%d")
+            hs_ = {h: {**pa["horses"].get(h, {"past": []}), "jockey": sh["horses"].get(h, {}).get("jockey", "")} for h in odds}
+            fp, dp = wd.model_probs(mp0, hs_, pa["cond"], dday)       # 学習済みモデル（オッズ＋データ）
+            if not fp:                                                  # モデルが無いときは旧方式
+                dp = wd.data_probs({h: info[h]["score"] for h in odds}, mp0)
+                fp = wd.blend(mp0, dp)
             cond = pa["cond"]
         except Exception:
-            dp, cond = {}, {}
-        return sh, od, odds, winner, mp0, v, info, dp, cond
+            dp, fp, cond = {}, {}, {}
+        return sh, od, odds, winner, mp0, v, info, dp, fp, cond
 
     with ThreadPoolExecutor(max_workers=5) as ex:
         loaded = list(ex.map(load_leg, ids))
     g1s = [_g1_overlay(rid) for rid in ids]
     for i, rid in enumerate(ids):
-        sh, od, odds, winner, mp0, v, info, dp, cond = loaded[i]
-        base = wd.blend(mp0, dp) if (basis == "blend" and dp) else mp0
+        sh, od, odds, winner, mp0, v, info, dp, fp, cond = loaded[i]
+        base = fp if (basis == "blend" and fp) else mp0
         p = dict(base)
         for h, m_ in mk[i].items():
             if h in p and m_ in ("A", "B"):
