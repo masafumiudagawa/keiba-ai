@@ -15,6 +15,21 @@
         "reviews": true,
         "weights": false
       }
+    },
+    {
+      "id": "g1_20261213_0411",
+      "name": "阪神JF",
+      "date": "2026-12-13",
+      "post_time": null,
+      "netkeiba_race_id": "202609050411",
+      "entries": 0,
+      "draw_fixed": false,
+      "research": {
+        "horses_": false,
+        "experts": false,
+        "reviews": false,
+        "weights": false
+      }
     }
   ],
   "win5": [
