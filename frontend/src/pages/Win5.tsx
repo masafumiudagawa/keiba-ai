@@ -190,7 +190,7 @@ export default function Win5() {
             ))}
           </div>
           {res.basis === 'blend' && <span className="text-[10px] font-bold text-indigo-600">いまはデータ＋オッズで計算した買い目です（各馬の「勝率」も混ぜた値）</span>}
-          <span className="text-[10px] text-slate-400">「データ」は近5走の着差・距離や馬場の相性・クラス・騎手・休み明け・馬体重から出した勝率で、「データ＋オッズ」はオッズ6：データ4で混ぜています。過去269レースの検証では、オッズのみの方が1番手に推した馬の勝率がやや高かった（35.7%と33.1%）ので、迷ったら両方を見比べてください</span>
+          <span className="text-[10px] text-slate-400">「データ＋オッズ」は、オッズに近5走の着差・格・先行力・上がり・騎手・休み明け・キャリア・斤量・枠などを足した学習モデルです（WIN5過去268回・1,340レースで重みを推定）。検証では、オッズだけとの差はほぼありませんでした。オッズには、こうした公開データがすでに織り込まれています。数値は推定です</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
@@ -293,7 +293,7 @@ export default function Win5() {
                 <table className="w-full text-xs">
                   <thead className="text-[10px] text-slate-400"><tr><th className="text-left font-normal">勝率の出し方</th><th className="text-right font-normal">的中率</th><th className="text-right font-normal">回収率（期待値）</th><th className="text-right font-normal">黒字で当たる</th><th className="text-right font-normal">配当の目安</th></tr></thead>
                   <tbody className="divide-y divide-slate-100">
-                    {(['いまの設定（' + (res.basis === 'blend' ? 'データ＋オッズ' : 'オッズのみ') + '）', 'オッズのみ', 'データのみ'] as const).map((lab, k) => (
+                    {(['いまの設定（' + (res.basis === 'blend' ? 'データ＋オッズ' : 'オッズのみ') + '）', 'オッズのみ', 'データ込みモデル'] as const).map((lab, k) => (
                       <tr key={k} className={k === 0 ? 'font-bold' : ''}>
                         <td className="py-1">{lab}</td>
                         <td className="text-right font-mono text-emerald-700">{(myEval[k].hit * 100).toFixed(1)}%</td>
@@ -445,7 +445,7 @@ export default function Win5() {
                       <span className="w-14 shrink-0 text-right font-mono text-[10px] leading-tight">
                         <span className="block text-slate-800 font-bold text-xs">{(h.prob * 100).toFixed(0)}%</span>
                         <span className="block text-slate-400 whitespace-nowrap">オッズ{(h.market_prob * 100).toFixed(0)}%</span>
-                        <span className="block text-slate-400 whitespace-nowrap"><span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>データ{h.data_prob != null ? `${(h.data_prob * 100).toFixed(0)}%` : '-'}</span></span>
+                        <span className="block text-slate-400 whitespace-nowrap"><span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>データ込み{h.data_prob != null ? `${(h.data_prob * 100).toFixed(0)}%` : '-'}</span></span>
                       </span>
                     </div>
                   )
@@ -456,7 +456,7 @@ export default function Win5() {
         })}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed px-1">
-        左の四角で自分の買い目に入れる／外す。馬の行をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と、その下に「オッズから出した勝率・データから出した勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+        左の四角で自分の買い目に入れる／外す。馬の行をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と、その下に「オッズだけの勝率・データ込みモデルの勝率」（モデルがオッズより3割以上高いと緑、低いと赤）。モデルは過去1,340レースで学習しましたが、オッズだけとの差はわずかです。調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
       </p>
 
       {/* 予算ごとの比較 */}

@@ -203,7 +203,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
                 "jockey": sh["horses"].get(h, {}).get("jockey", ""),
                 "weight": sh["horses"].get(h, {}).get("weight", ""),
                 "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
-                "market_prob": mp0[h], "data_prob": dp.get(h), "recent": info.get(h, {}).get("recent", ""),
+                "market_prob": mp0[h], "data_prob": (fp or dp).get(h), "recent": info.get(h, {}).get("recent", ""),
                 "notes": info.get(h, {}).get("notes", []),
                 "expert": _merge_g1(_find_expert(research.get(rid, {}).get("horses", []), h, sh["horses"].get(h, {}).get("name", "")),
                                     g1s[i].get(_norm_name(sh["horses"].get(h, {}).get("name", "")))), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
