@@ -62,6 +62,12 @@ G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_
 - 当日の芝・ダートのここまでの決着傾向（逃げ・先行・差し、内外）を `track_bias` に追記。
 - 対象レースが無い時刻なら何もせず終了。
 
+## D. レース後の記録（成績画面）
+フェーズ A（毎日 20:00）の最初に毎回やる。
+- `python scripts/record_results.py` を実行し、終わった G1 の払戻を `research/result.json` に保存してコミットする（成績画面で AI の回収率を計算する元データ）。
+- 発走後は `reviews.json` の `conclusion.bet_plan` を書き換えない。これが「AIの買い目」の記録になる（成績は前日版の結論の配分で計算する）。
+- ユーザーが購入内容を伝えたら、G1 は `research/my_bets.json`（`lines`・`stake`・`payout`・`bought_at`・`result`）、WIN5 は `data/win5/tickets/<日付>.json`（`picks`・`stake`・結果が出たら `result.payout`）に保存する。
+
 ## サーバー側で自動で取っているもの（ルーティンでは取らなくてよい）
 Render のサーバーが5分ごとに: 単勝・組合せオッズ、当日の馬体重（11時以降）、発表馬場（8時以降、`research/track.json`）、天気予報（30分ごと）。WIN5 画面はオッズ・馬体重・勝ち馬・馬場を表示のたびに netkeiba から取る。
 これらは Render の一時ファイルなのでリポジトリには残らない。ルーティンは調査ファイル（research/・data/win5/）とレースの土台をコミットする役目。

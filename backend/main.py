@@ -91,6 +91,7 @@ from backend.api.betting import router as betting_router
 from backend.api.data_status import router as status_router
 from backend.api.races import router as races_router
 from backend.api.win5 import router as win5_router
+from backend.api.records import router as records_router
 
 app = FastAPI(title="KEIBA AI", version="1.0.0", lifespan=lifespan)
 
@@ -108,6 +109,7 @@ app.include_router(betting_router, prefix="/api")
 app.include_router(status_router, prefix="/api")
 app.include_router(races_router, prefix="/api")
 app.include_router(win5_router, prefix="/api")
+app.include_router(records_router, prefix="/api")
 
 
 @app.get("/api/health")

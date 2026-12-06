@@ -4,6 +4,7 @@ import RaceSimulation from './pages/RaceSimulation'
 import BettingOptimizer from './pages/BettingOptimizer'
 import HorseReviews from './pages/HorseReviews'
 import Win5 from './pages/Win5'
+import Records from './pages/Records'
 
 interface RaceInfo {
   id: string; name: string; date: string; venue: string; distance: number; surface: string; grade: string
@@ -112,6 +113,11 @@ export default function App() {
               <div className="text-[13px] font-black whitespace-nowrap">WIN5</div>
               <div className={`text-[10px] mt-0.5 ${activeRace === '__win5' ? 'text-slate-500' : 'text-white/40'}`}>今週の5レース</div>
             </button>
+            <button onClick={() => setActiveRace('__records')}
+              className={`shrink-0 text-left rounded-xl px-3 py-2 transition-all border ${activeRace === '__records' ? 'bg-white text-ink-950 border-white shadow-lg' : 'bg-emerald-400/10 border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/20'}`}>
+              <div className="text-[13px] font-black whitespace-nowrap">成績</div>
+              <div className={`text-[10px] mt-0.5 ${activeRace === '__records' ? 'text-slate-500' : 'text-white/40'}`}>AIと自分の回収率</div>
+            </button>
             {sortedRaces.map(r => {
               const active = r.id === activeRace
               return (
@@ -174,7 +180,7 @@ export default function App() {
       </header>
 
       {/* ── タブ ── */}
-      {activeRace !== '__win5' && <nav className="sticky top-0 z-50 bg-canvas/80 backdrop-blur-md border-b border-slate-200/70">
+      {activeRace !== '__win5' && activeRace !== '__records' && <nav className="sticky top-0 z-50 bg-canvas/80 backdrop-blur-md border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 overflow-x-auto no-scrollbar">
           <div className="seg">
             {TABS.map(tab => (
@@ -189,7 +195,7 @@ export default function App() {
       </nav>}
 
       <main className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
-        {activeRace === '__win5' ? <div className="animate-fade-up"><Win5 /></div> : !activeRace ? <div className="text-center py-24 text-slate-400 text-sm">レースを読み込み中…</div> : (
+        {activeRace === '__win5' ? <div className="animate-fade-up"><Win5 /></div> : activeRace === '__records' ? <div className="animate-fade-up"><Records /></div> : !activeRace ? <div className="text-center py-24 text-slate-400 text-sm">レースを読み込み中…</div> : (
           <div key={`${activeRace}-${activeTab}`} className="animate-fade-up">
             {activeTab === 'prediction' && <PredictionTable raceId={activeRace} />}
             {activeTab === 'reviews' && <HorseReviews raceId={activeRace} />}
