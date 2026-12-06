@@ -147,6 +147,8 @@ def fetch_shutuba(rid: str) -> dict:
         d1 = re.search(r'<div class="RaceData01">(.*?)</div>', html, re.S)
         t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d1.group(1))) if d1 else ""
         tr = re.search(r"馬場:(\S+)", t)
+        if not tr:   # 発走前は「予報 良」とだけ出る
+            tr = re.search(r"(予報\s*\S+)", t)
         wt = re.search(r"天候:(\S+)", t)
         return {"post_time": post.group(1) if post else "", "horses": horses,
                 "track": tr.group(1) if tr else "", "weather": wt.group(1) if wt else ""}

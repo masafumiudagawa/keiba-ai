@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Bar, Loading, PageHeader } from '../ui'
 
-interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[]; expert?: { expert?: string; training?: string; note?: string } | null }
+interface Horse { no: number; name: string; jockey: string; weight: string; odds: number; pop: number; prob: number; share: number; value: number; mark: string; market_prob: number; data_prob: number | null; recent: string; notes: string[]; past?: { date: string; venue: string; rank: number | null; class_name: string; surface: string; distance: number; pop: number | null; margin: number | null; last3f: number | null }[]; expert?: { expert?: string; training?: string; note?: string } | null }
 interface Leg { leg: number; race_id: string; label: string; post_time: string; track?: string; weather?: string; odds_at: string; pace?: string; sources?: string[]; winner: string | null; fav_odds: number | null; horses: Horse[]; picked?: number[]; picked_prob?: number }
 interface PlanRes { available: boolean; counts: number[]; tickets: number; stake: number; hit_prob: number; profit_prob: number; expected_return: number; payout_min: number; payout_median: number; payout_max: number; er_target?: { target: number; feasible: boolean; max_er?: number } | null }
 interface CurveRow { budget: number; stake: number; tickets: number; counts: number[]; hit_prob: number; profit_prob: number; expected_return: number; payout_median: number; er_target?: { feasible: boolean } | null }
@@ -9,6 +9,7 @@ interface Fade { leg: number; fav: number; fav_odds: number; fav_prob: number; c
 interface Res { tabs?: string[]; basis?: string; w_market?: number; available: boolean; reason?: string; date: string; carryover: number; objective: string; plan: PlanRes; legs: Leg[]; curve: CurveRow[]; assumed_sales: number; fetched_at: string; fade?: Fade[]; fade_alt?: (PlanRes & { sets: number[][] }) | null; fade_hedge?: PlanRes | null; hedge?: boolean; result?: { remaining: number[]; votes: number | null; payout: number | null; hit_votes: number | null; decided: number } }
 
 const PRESETS = [10000, 30000, 50000, 100000]
+type Mine = { picks: number[][]; bought: boolean; saved_at: string }
 const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`
 const man = (n: number) => n >= 1e8 ? `${(n / 1e8).toFixed(1)}億円` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString()}万円` : `${Math.round(n).toLocaleString()}円`
 const MARK_NEXT: Record<string, string> = { '': 'A', A: 'B', B: 'X', X: '' }
@@ -35,17 +36,27 @@ export default function Win5() {
   const [budget, setBudget] = useState<number>(() => ls.get('budget', 30000))
   const [input, setInput] = useState(String(budget))
   const [objective, setObjective] = useState<string>(() => ls.get('objective', 'profit'))
-  const [basis, setBasis] = useState<string>(() => ls.get('basis2', 'market'))
+  const [basis, setBasis] = useState<string>(() => ls.get('basis3', 'blend'))
   const [day, setDay] = useState('')   // 空 = 自動（今日、無ければ次の開催）。土日2回ある週は切り替え
   const [marks, setMarks] = useState<Record<string, string>>({})
   const [hedge, setHedge] = useState<boolean>(() => ls.get('hedge', false))
-  const [bought, setBought] = useState<{ date: string; picks: number[][]; stake: number } | null>(() => ls.get('bought', null))
+  const [mine, setMineState] = useState<Mine | null>(null)
+  const [pastOpen, setPastOpen] = useState<Record<string, boolean>>({})
   const [res, setRes] = useState<Res | null>(null)
   const [err, setErr] = useState('')
   const [tick, setTick] = useState(0)
   const [copied, setCopied] = useState(false)
   const [memoOpen, setMemoOpen] = useState(false)
   const [busy, setBusy] = useState(false)
+  // 自分の買い目（日付ごとに保存。オッズやレース結果で勝手に変わらない）
+  useEffect(() => {
+    if (!day) return
+    let m = ls.get<Mine | null>(`mine-${day}`, null)
+    const old = ls.get<{ date: string; picks: number[][] } | null>('bought', null)
+    if (!m && old && old.date === day) m = { picks: old.picks, bought: true, saved_at: '' }
+    setMineState(m)
+  }, [day])
+  const saveMine = (m: Mine | null) => { setMineState(m); ls.set(`mine-${day}`, m) }
 
   useEffect(() => { const iv = setInterval(() => setTick(x => x + 1), 3 * 60 * 1000); return () => clearInterval(iv) }, [])
   const marksParam = Object.entries(marks).map(([k, v]) => `${k}:${v}`).join(',')
@@ -78,13 +89,22 @@ export default function Win5() {
   if (!res.available) return <div className="card p-6 text-sm text-slate-600">{res.reason || 'WIN5のデータがありません'}</div>
   const pl = res.plan
   const legs = res.legs
-  const boughtToday = bought && bought.date === res.date ? bought : null
-  const ticketText = legs.map((l, i) => `${l.label.split(' ')[0]}: ${(boughtToday?.picks[i] || l.picked || []).join(',')}`).join('\n')
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(`WIN5 ${res.date}\n${ticketText}\n${(boughtToday?.stake ?? pl.stake) / 100}点 ${yen(boughtToday?.stake ?? pl.stake)}`); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* noop */ }
+  const myPicks = mine?.picks && mine.picks.length === legs.length ? mine.picks : null
+  const myTickets = myPicks ? myPicks.reduce((a, p) => a * p.length, 1) : 0
+  const myHit = myPicks ? legs.reduce((a, l, i) => a * l.horses.filter(h => myPicks[i].includes(h.no)).reduce((t, h) => t + h.prob, 0), 1) : 0
+  const boughtToday = mine?.bought && myPicks ? { picks: myPicks, stake: myTickets * 100 } : null
+  const ticketText = legs.map((l, i) => `${l.label.split(' ')[0]}: ${(myPicks?.[i] || l.picked || []).join(',')}`).join('\n')
+  const nowStr = () => new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  const makeMine = () => saveMine({ picks: legs.map(l => [...(l.picked || [])].sort((a, b) => a - b)), bought: false, saved_at: nowStr() })
+  const toggleMine = (i: number, no: number) => {
+    if (mine?.bought) return
+    const base = myPicks || legs.map(l => [...(l.picked || [])])
+    const picks = base.map((p, j) => j !== i ? p : p.includes(no) ? p.filter(x => x !== no) : [...p, no].sort((a, b) => a - b))
+    saveMine({ picks, bought: false, saved_at: nowStr() })
   }
-  const markBought = () => { const b = { date: res.date, picks: legs.map(l => l.picked || []), stake: pl.stake }; setBought(b); ls.set('bought', b) }
-  const unBuy = () => { setBought(null); ls.set('bought', null) }
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(`WIN5 ${res.date}\n${ticketText}\n${myPicks ? myTickets : pl.tickets}点 ${yen(myPicks ? myTickets * 100 : pl.stake)}`); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* noop */ }
+  }
   // 購入済みなら、確定したレースで生き残っているか
   const status = boughtToday ? legs.map((l, i) => l.winner == null ? 'wait' : boughtToday.picks[i]?.includes(Number(l.winner)) ? 'hit' : 'miss') : []
   const dead = status.includes('miss')
@@ -132,12 +152,12 @@ export default function Win5() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">勝率の土台</span>
           <div className="seg">
-            {[['market', 'オッズのみ（推奨）'], ['blend', 'データ＋オッズ']].map(([v, l]) => (
-              <button key={v} onClick={() => { setBasis(v); ls.set('basis2', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
+            {[['blend', 'データ＋オッズ'], ['market', 'オッズのみ']].map(([v, l]) => (
+              <button key={v} onClick={() => { setBasis(v); ls.set('basis3', v) }} className={`seg-item ${basis === v ? 'seg-active' : ''}`}>{l}</button>
             ))}
           </div>
           {res.basis === 'blend' && <span className="text-[10px] font-bold text-indigo-600">いまはデータ＋オッズで計算した買い目です（各馬の「勝率」も混ぜた値）</span>}
-          <span className="text-[10px] text-slate-400">「データ」は近5走の着差・距離や馬場の相性・クラス・騎手・休み明け・馬体重から出した勝率。<b className="text-rose-600">過去269レースで試すと、データを混ぜたほうが勝ち馬を当てにくかった（1番手に推した馬の勝率 35.7%→33.1%）</b>ので、ふだんは「オッズのみ」を使い、データは参考として表示しています</span>
+          <span className="text-[10px] text-slate-400">「データ」は近5走の着差・距離や馬場の相性・クラス・騎手・休み明け・馬体重から出した勝率で、「データ＋オッズ」はオッズ6：データ4で混ぜています。過去269レースの検証では、オッズのみの方が1番手に推した馬の勝率がやや高かった（35.7%と33.1%）ので、迷ったら両方を見比べてください</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-slate-500">選び方</span>
@@ -191,22 +211,71 @@ export default function Win5() {
             WIN5は控除が30%と大きく、キャリーオーバーがない日は期待回収が100%を超えにくい馬券です。ここでの期待回収は単勝オッズがそのまま正しいとした場合の値（WIN5の票が本命に集まる傾向・実際の払戻の出方は過去264回で補正済み）で、あなたの印（◎○×）がオッズより正確なほど上がります。
           </p>
         )}
-        <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-3 flex flex-wrap items-center gap-2">
-          <pre className="text-xs font-mono text-slate-800 whitespace-pre-wrap flex-1 min-w-[12rem]">{ticketText}</pre>
-          <div className="flex flex-col gap-1.5">
-            <button onClick={copy} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 hover:ring-brand-300">{copied ? 'コピーしました' : '買い目をコピー'}</button>
-            {boughtToday
-              ? <button onClick={unBuy} className="text-[11px] text-slate-500 hover:underline">購入済みの記録を消す</button>
-              : <button onClick={markBought} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-brand-600 text-white hover:bg-brand-700">この買い目で購入した</button>}
-          </div>
+        <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-2 text-[11px] text-slate-600">
+          上の数字は<b>おすすめの買い目</b>（{legs.map(l => (l.picked || []).length).join('×')}）の値です。おすすめは予算・オッズ・確定したレースに合わせて自動で変わります。買う馬は下の「自分の買い目」で決めてください。
         </div>
-        {boughtToday && (
-          <div className={`px-4 py-2.5 text-xs font-bold border-t ${dead ? 'bg-rose-50 text-rose-800 border-rose-100' : 'bg-emerald-50 text-emerald-800 border-emerald-100'}`}>
-            購入済み {yen(boughtToday.stake)}：{status.map((s, i) => `${i + 1}${s === 'hit' ? '○' : s === 'miss' ? '×' : '…'}`).join(' ')}
-            {dead ? '　残念、ここで不的中です' : status.every(s => s === 'hit') ? '　的中！' : status.some(s => s === 'hit') ? '　生き残り中' : ''}
+      </div>}
+
+      {/* 自分の買い目（勝手に変わらない） */}
+      <div className={`card overflow-hidden ring-2 ${boughtToday ? (dead ? 'ring-rose-300' : 'ring-emerald-300') : 'ring-brand-200'}`}>
+        <div className="px-4 py-2.5 bg-brand-600 text-white flex items-center justify-between gap-2">
+          <span className="text-sm font-black">自分の買い目{boughtToday ? '（購入済み）' : myPicks ? '（編集中）' : ''}</span>
+          {mine?.saved_at && <span className="text-[10px] text-white/70">{mine.saved_at} 保存</span>}
+        </div>
+        {!myPicks ? (
+          <div className="p-4 space-y-2">
+            <p className="text-xs text-slate-600 leading-relaxed">おすすめの買い目をもとに、自分の買い目を作ります。作ったあとは下の各レースの<b>「買う」の四角</b>をタップして馬を足したり外したりできます。保存した買い目は、オッズが動いてもレースが進んでも<b>勝手に変わりません</b>。</p>
+            <button onClick={makeMine} className="text-sm font-bold rounded-lg px-4 py-2 bg-brand-600 text-white hover:bg-brand-700">おすすめをもとに自分の買い目を作る</button>
+          </div>
+        ) : (
+          <div className="p-4 space-y-3">
+            <div className="space-y-1">
+              {legs.map((l, i) => {
+                const st = status[i]
+                return (
+                  <div key={l.race_id} className="flex items-start gap-2 text-xs">
+                    <span className="w-28 shrink-0 font-bold text-slate-700">{i + 1}. {l.label.split(' ')[0]}{l.post_time && <span className="font-normal text-slate-400 ml-1">{l.post_time}</span>}</span>
+                    <span className="w-8 shrink-0 text-right font-mono text-slate-500">{myPicks[i].length}頭</span>
+                    <span className="flex flex-wrap gap-1">
+                      {myPicks[i].length === 0 && <span className="text-rose-600 font-bold">未選択（このままでは0点）</span>}
+                      {myPicks[i].map(no => {
+                        const h = l.horses.find(x => x.no === no)
+                        const w = l.winner === String(no)
+                        return <span key={no} className={`rounded px-1.5 py-0.5 font-mono ${w ? 'bg-gold-300 font-black' : 'bg-slate-100'}`} title={h?.name}>{no}<span className="font-sans text-[10px] text-slate-500 ml-0.5">{h?.name.slice(0, 5)}</span></span>
+                      })}
+                    </span>
+                    {st === 'hit' && <span className="ml-auto text-emerald-700 font-black">○</span>}
+                    {st === 'miss' && <span className="ml-auto text-rose-600 font-black">×</span>}
+                  </div>
+                )
+              })}
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <div className="stat"><div className="stat-label">最終の点数</div><div className="stat-value">{myTickets.toLocaleString()}点</div><div className="text-[10px] text-slate-400">{myPicks.map(p => p.length).join('×')}</div></div>
+              <div className="stat"><div className="stat-label">金額（1点100円）</div><div className="stat-value">{yen(myTickets * 100)}</div><div className="text-[10px] text-slate-400">予算 {yen(budget)}{myTickets * 100 > budget ? '（超過）' : ''}</div></div>
+              <div className="stat"><div className="stat-label">的中率（推定）</div><div className="stat-value text-emerald-700">{(myHit * 100).toFixed(1)}%</div><div className="text-[10px] text-slate-400">今の勝率で計算</div></div>
+            </div>
+            <pre className="text-xs font-mono text-slate-800 whitespace-pre-wrap bg-slate-50 rounded-lg p-2">{ticketText}</pre>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={copy} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 hover:ring-brand-300">{copied ? 'コピーしました' : '買い目をコピー'}</button>
+              {boughtToday
+                ? <button onClick={() => saveMine({ ...mine!, bought: false, saved_at: nowStr() })} className="text-xs rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 text-slate-600">購入済みを取り消して編集する</button>
+                : <>
+                  <button onClick={() => saveMine({ ...mine!, bought: true, saved_at: nowStr() })} disabled={myTickets === 0} className="text-xs font-bold rounded-lg px-3 py-1.5 bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-40">この買い目で購入した（固定）</button>
+                  <button onClick={() => { if (confirm('今のおすすめで作り直しますか？（いまの自分の買い目は消えます）')) makeMine() }} className="text-xs rounded-lg px-3 py-1.5 bg-white ring-1 ring-slate-200 text-slate-600">おすすめで作り直す</button>
+                  <button onClick={() => { if (confirm('自分の買い目を消しますか？')) saveMine(null) }} className="text-xs rounded-lg px-3 py-1.5 text-slate-400 hover:underline">消す</button>
+                </>}
+            </div>
+            {boughtToday && (
+              <div className={`rounded-lg px-3 py-2 text-xs font-bold ${dead ? 'bg-rose-50 text-rose-800' : 'bg-emerald-50 text-emerald-800'}`}>
+                購入済み {yen(boughtToday.stake)}：{status.map((s, i) => `${i + 1}${s === 'hit' ? '○' : s === 'miss' ? '×' : '…'}`).join(' ')}
+                {dead ? '　残念、ここで不的中です' : status.every(s => s === 'hit') ? '　的中！' : status.some(s => s === 'hit') ? '　生き残り中' : ''}
+              </div>
+            )}
+            {!boughtToday && <p className="text-[10px] text-slate-500">下の各レースで「買う」の四角をタップすると、この買い目に馬を足したり外したりできます。「おすすめ」の印が付いた馬は、今のおすすめに入っている馬です。</p>}
           </div>
         )}
-      </div>}
+      </div>
 
       {/* 本命が飛ぶパターン */}
       {!allDone && res.fade && res.fade.length > 0 && (
@@ -251,7 +320,8 @@ export default function Win5() {
       {/* 各レース */}
       <div className="grid gap-3 lg:grid-cols-2">
         {legs.map((l, i) => {
-          const picked = new Set(boughtToday?.picks[i] || l.picked || [])
+          const picked = new Set(myPicks?.[i] || l.picked || [])
+          const rec = new Set(l.picked || [])
           return (
             <div key={l.race_id} className="card overflow-hidden">
               <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-ink-950 text-white">
@@ -263,16 +333,16 @@ export default function Win5() {
                 </div>
                 <div className="text-right shrink-0">
                   {l.winner ? <span className="text-xs font-black text-gold-300">1着 {l.winner}番</span>
-                    : <span className="text-xs font-bold">{picked.size}頭 <span className="text-white/60 font-normal">（{((l.picked_prob || 0) * 100).toFixed(0)}%）</span></span>}
+                    : <span className="text-xs font-bold">{myPicks ? '自分' : 'おすすめ'} {picked.size}頭 <span className="text-white/60 font-normal">（{(l.horses.filter(h => picked.has(h.no)).reduce((t, h) => t + h.prob, 0) * 100).toFixed(0)}%）</span></span>}
                 </div>
               </div>
               {l.pace && <PaceNote text={l.pace} />}
               <div className="flex items-center gap-2 px-3 py-1 text-[9px] text-slate-400 bg-slate-50 border-b border-slate-100">
-                <span className="w-5 text-center">買う</span><span className="w-5 text-center">印</span><span className="w-6 text-right">馬番</span>
-                <span className="flex-1">馬名・騎手／近3走（左が前走）<button onClick={() => setMemoOpen(!memoOpen)} className="ml-2 text-brand-700 font-semibold">{memoOpen ? 'メモを短く' : 'メモを全部表示'}</button></span>
-                <span className="w-10 text-right" title="勝率÷WIN5の票の割合。1以上なら割安">妙味</span>
-                <span className="w-12 text-right">単勝</span>
-                <span className="w-16 text-right">勝率</span>
+                <span className="w-7 text-center">買う</span><span className="w-4 text-center">印</span><span className="w-5 text-right">番</span>
+                <span className="flex-1">馬名・騎手／近3走<button onClick={() => setMemoOpen(!memoOpen)} className="ml-2 text-brand-700 font-semibold">{memoOpen ? 'メモを短く' : 'メモを全部表示'}</button></span>
+                <span className="hidden sm:inline w-10 text-right" title="勝率÷WIN5の票の割合。1以上なら割安">妙味</span>
+                <span className="w-11 text-right">単勝</span>
+                <span className="w-14 text-right">勝率</span>
               </div>
               <div className="divide-y divide-slate-100">
                 {l.horses.map(h => {
@@ -280,12 +350,17 @@ export default function Win5() {
                   const on = picked.has(h.no)
                   const win = l.winner === String(h.no)
                   return (
-                    <button key={h.no} onClick={() => cycle(i + 1, h.no)}
-                      className={`w-full text-left px-3 py-1.5 flex items-center gap-2 text-xs transition ${win ? 'bg-gold-100' : on ? 'bg-brand-50' : 'hover:bg-slate-50'} ${mk === 'X' ? 'opacity-50' : ''}`}>
-                      <span className={`w-5 text-center font-black ${on ? 'text-brand-700' : 'text-slate-300'}`}>{on ? '✓' : ''}</span>
-                      <span className={`w-5 text-center font-black ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
-                      <span className="w-6 text-right font-mono font-bold text-slate-800">{h.no}</span>
-                      <span className="flex-1 min-w-0 truncate font-bold text-slate-800">{h.name}<span className="font-normal text-slate-400 ml-1.5">{h.jockey}</span>{h.weight && <span className="font-normal text-slate-400 ml-1.5">{h.weight}</span>}
+                    <div key={h.no} role="button" onClick={() => cycle(i + 1, h.no)}
+                      className={`w-full text-left px-2 sm:px-3 py-1.5 flex items-start gap-1.5 sm:gap-2 text-xs transition cursor-pointer ${win ? 'bg-gold-100' : on ? 'bg-brand-50' : 'hover:bg-slate-50'} ${mk === 'X' ? 'opacity-50' : ''}`}>
+                      <button onClick={e => { e.stopPropagation(); toggleMine(i, h.no) }} disabled={!!boughtToday}
+                        className="w-7 shrink-0 flex flex-col items-center pt-0.5" title="自分の買い目に入れる／外す">
+                        <span className={`w-5 h-5 rounded-md flex items-center justify-center font-black text-[12px] ${on ? 'bg-brand-600 text-white' : 'ring-1 ring-slate-300 bg-white text-transparent'}`}>✓</span>
+                        {myPicks && rec.has(h.no) && <span className="text-[8px] text-sky-600 font-bold leading-tight mt-0.5">おすすめ</span>}
+                      </button>
+                      <span className={`w-4 shrink-0 text-center font-black pt-0.5 ${mk === 'A' ? 'text-rose-600' : mk === 'B' ? 'text-sky-600' : 'text-slate-500'}`}>{MARK_LABEL[mk] || ''}</span>
+                      <span className="w-5 shrink-0 text-right font-mono font-bold text-slate-800 pt-0.5">{h.no}</span>
+                      <span className="flex-1 min-w-0 font-bold text-slate-800"><span className="block truncate">{h.name}</span>
+                        <span className="block font-normal text-[11px] text-slate-700">騎手 <b>{h.jockey || '未定'}</b>{h.weight ? <span className="text-slate-500">・馬体重 {h.weight}</span> : null}</span>
                         <span className="block font-normal text-[10px] text-slate-500 truncate">{h.recent ? h.recent.split(' ').join('・') : '初出走'}</span>
                         {h.notes?.length ? <span className="flex flex-wrap gap-1 mt-0.5">{h.notes.map((n, k) => <span key={k} className="font-normal text-[9px] bg-slate-100 text-slate-600 rounded px-1">{n}</span>)}</span> : null}
                         {h.expert && (h.expert.expert || h.expert.training || h.expert.note) && (
@@ -294,15 +369,33 @@ export default function Win5() {
                               <span key={k} className="block" style={memoOpen ? undefined : { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}><b className="text-violet-700 mr-1">{k}</b>{t}</span>
                             ))}
                           </span>
+                        )}
+                        {h.past && h.past.length > 0 && (
+                          <span className="block mt-0.5">
+                            <button onClick={e => { e.stopPropagation(); setPastOpen(o => ({ ...o, [`${i}-${h.no}`]: !o[`${i}-${h.no}`] })) }} className="font-semibold text-[10px] text-brand-700">{pastOpen[`${i}-${h.no}`] ? '近走を閉じる' : `近${h.past.length}走の詳細`}</button>
+                            {pastOpen[`${i}-${h.no}`] && (
+                              <span className="block mt-0.5 font-normal text-[10px] text-slate-600 leading-relaxed">
+                                {h.past.map((p, k) => (
+                                  <span key={k} className="block whitespace-normal">
+                                    <span className="text-slate-400">{p.date.slice(2).replaceAll('-', '/')}</span> {p.venue} {p.class_name} {p.surface}{p.distance}m：
+                                    <b className={p.rank === 1 ? 'text-rose-600' : p.rank != null && p.rank <= 3 ? 'text-slate-800' : 'text-slate-500'}>{p.rank != null ? `${p.rank}着` : '中止・除外'}</b>
+                                    {p.pop != null && `（${p.pop}番人気）`}
+                                    {p.margin != null && (p.margin <= 0 ? `・2着に${Math.abs(p.margin).toFixed(1)}秒差` : `・勝ち馬から${p.margin.toFixed(1)}秒差`)}
+                                    {p.last3f != null && `・上がり${p.last3f}秒`}
+                                  </span>
+                                ))}
+                              </span>
+                            )}
+                          </span>
                         )}</span>
-                      <span className={`w-10 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
-                      <span className="w-12 text-right font-mono leading-tight"><span className="block text-slate-700">{h.odds.toFixed(1)}倍</span><span className="block text-[9px] text-slate-400">{h.pop}番人気</span></span>
-                      <span className="w-16 text-right font-mono text-[10px] leading-tight">
+                      <span className={`hidden sm:inline w-10 text-right font-mono text-[10px] ${h.value >= 1 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`} title="妙味＝勝率÷WIN5の票の割合（1以上なら割安）">{h.value.toFixed(2)}</span>
+                      <span className="w-11 shrink-0 text-right font-mono leading-tight"><span className="block text-slate-700">{h.odds.toFixed(1)}倍</span><span className="block text-[9px] text-slate-400">{h.pop}番人気</span></span>
+                      <span className="w-14 shrink-0 text-right font-mono text-[10px] leading-tight">
                         <span className="block text-slate-800 font-bold text-xs">{(h.prob * 100).toFixed(0)}%</span>
                         <span className="block text-slate-400 whitespace-nowrap">オッズ{(h.market_prob * 100).toFixed(0)}%</span>
                         <span className="block text-slate-400 whitespace-nowrap"><span className={h.data_prob != null && h.data_prob > h.market_prob * 1.3 ? 'text-emerald-700 font-bold' : h.data_prob != null && h.data_prob < h.market_prob * 0.7 ? 'text-rose-600 font-bold' : ''}>データ{h.data_prob != null ? `${(h.data_prob * 100).toFixed(0)}%` : '-'}</span></span>
                       </span>
-                    </button>
+                    </div>
                   )
                 })}
               </div>
@@ -311,7 +404,7 @@ export default function Win5() {
         })}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed px-1">
-        馬をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と、その下に「オッズから出した勝率・データから出した勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
+        左の四角で自分の買い目に入れる／外す。馬の行をタップで 印なし → <b className="text-rose-600">◎</b>（必ず入れる・勝率×1.5）→ <b className="text-sky-600">○</b>（勝率×1.2）→ <b>×</b>（買わない）。勝率は単勝オッズから、人気薄ほど過大に買われる傾向を補正して出しています。緑の数字は妙味（勝率÷WIN5の票の割合）で、1以上が割安です。右端は最終勝率と、その下に「オッズから出した勝率・データから出した勝率」（データがオッズより3割以上高いと緑、低いと赤）。データは近5走の数字だけの粗いモデルで、調教・展開・予想家の評価は入っていません。配当の目安は売上{man(res.assumed_sales)}・票が単勝人気どおりに入る想定の概算です。
       </p>
 
       {/* 予算ごとの比較 */}
