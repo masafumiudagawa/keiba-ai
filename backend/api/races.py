@@ -597,6 +597,15 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", padd
         probs = {k: v * PADDOCK_MULT.get(pad.get(k, ""), 1.0) for k, v in probs.items()}
         s1 = sum(probs.values()) or 1
         probs = {k: v * s0 / s1 for k, v in probs.items()}
+    # 見立てをオッズ（市場）と混ぜる。重みは結果の出たG1の実績から決める（scripts/calibrate_g1.py）
+    from backend.core import g1_calib
+    calib = g1_calib.load()
+    calib_used = False
+    if win_odds and calib.get("w_ai", 1) < 1:
+        probs_raw = dict(probs)
+        probs = g1_calib.mix(probs, win_odds, calib["w_ai"])
+        probs0 = g1_calib.mix(probs0, win_odds, calib["w_ai"])
+        calib_used = probs != probs_raw
     combo_odds, combo_fetched = {}, None
     co = os.path.join(_race_dir(race_id), "research", "combo_odds.json")
     if os.path.exists(co):
@@ -643,6 +652,7 @@ def get_betplan(race_id: str, budget: int | None = None, exclude: str = "", padd
         "policy": policy, "groups": groups,
         "solidity": sol, "mode": mode_used, "mode_requested": mode, "ana_cap": ana_cap,
         "combo_odds_fetched_at": combo_fetched, "paddock": {str(k): v for k, v in pad.items()},
+        "calibration": {"used": calib_used, "w_ai": calib.get("w_ai"), "races": calib.get("races", 0), "note": calib.get("note", "")},
     })
     try:
         mbp = os.path.join(_race_dir(race_id), "research", "my_bets.json")

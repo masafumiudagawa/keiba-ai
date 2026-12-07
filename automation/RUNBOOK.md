@@ -65,6 +65,8 @@ G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_
 ## D. レース後の記録（成績画面）
 フェーズ A（毎日 20:00）の最初に毎回やる。
 - `python scripts/record_results.py` を実行し、終わった G1 の払戻を `research/result.json` に保存してコミットする（成績画面で AI の回収率を計算する元データ）。
+- 続けて `python scripts/calibrate_g1.py` を実行し、`data/common/g1_calibration.json`（見立てとオッズを混ぜる重み）を更新してコミットする。資金配分プランの勝率はこの重みでオッズと混ぜて使われる。
+- `conclusion.win_probs` は「オッズと違うと考える根拠がある馬」だけオッズから動かす。根拠のない差を付けない（実績では、根拠の薄い差は回収率を下げた）。
 - 発走後は `reviews.json` の `conclusion.bet_plan` を書き換えない。これが「AIの買い目」の記録になる（成績は前日版の結論の配分で計算する）。
 - ユーザーが購入内容を伝えたら、G1 は `research/my_bets.json`（`lines`・`stake`・`payout`・`bought_at`・`result`）、WIN5 は `data/win5/tickets/<日付>.json`（`picks`・`stake`・結果が出たら `result.payout`）に保存する。
 

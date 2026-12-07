@@ -45,7 +45,15 @@ def fetch_payouts(rid: str) -> dict | None:
     if not out.get("単勝"):
         return None
     order = (out.get("3連単") or [{"sel": []}])[0]["sel"]
-    return {"payouts": out, "order": order, "fetched_at": time.strftime("%Y-%m-%d %H:%M")}
+    win_odds = {}
+    for r in re.findall(r'<tr class="[^"]*HorseList[^"]*"[^>]*>(.*?)</tr>', h):
+        if "JockeyNameSpan" not in r:
+            continue
+        no = re.search(r'<td class="Num Txt_C">\s*<div>\s*(\d+)', r)
+        od = re.search(r'class="Odds_Ninki">\s*([\d.]+)', r)
+        if no and od:
+            win_odds.setdefault(no.group(1), float(od.group(1)))
+    return {"payouts": out, "order": order, "win_odds": win_odds, "fetched_at": time.strftime("%Y-%m-%d %H:%M")}
 
 
 def load_result(race_dir: str, rid: str | None, fetch: bool = True) -> dict | None:
