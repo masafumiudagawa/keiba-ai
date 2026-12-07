@@ -1,516 +1,517 @@
 {
- "ラプチュラス": {
-  "profile": {
-   "sire": "エフフォーリア",
-   "dam_sire": "ダイワメジャー",
-   "trainer": "西園翔太 (栗東)",
-   "owner": "ライオンレースホース",
-   "career": "通算 2戦1勝 （1着1回・2着0回・3着1回・着外0回） (主な勝ち鞍: 2026中山2歳新馬)",
-   "running_style": "先行",
-   "course_record": "阪神芝・右回り外回りマイルは未経験。芝1600mは2戦1勝・3着1回（中山新馬1着、東京・赤松賞3着）"
+  "ラプチュラス": {
+    "profile": {
+      "sire": "エフフォーリア",
+      "dam_sire": "ダイワメジャー",
+      "trainer": "西園翔太 (栗東)",
+      "owner": "ライオンレースホース",
+      "career": "通算 2戦1勝 （1着1回・2着0回・3着1回・着外0回） (主な勝ち鞍: 2026中山2歳新馬)",
+      "running_style": "先行",
+      "course_record": "阪神芝・右回り外回りマイルは未経験。芝1600mは2戦1勝・3着1回（中山新馬1着、東京・赤松賞3着）"
+    },
+    "races": [
+      {
+        "date": "2026/11/22",
+        "race_name": "赤松賞",
+        "grade": "1勝クラス",
+        "venue": "東京",
+        "distance": 1600,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 8,
+        "finish": 3,
+        "popularity": 3,
+        "jockey": "津村明秀",
+        "time": "1:34.9",
+        "margin": "0.1",
+        "passing": "2-2",
+        "last3f": 34.3,
+        "last3f_rank": 4,
+        "pace": "M",
+        "pace_detail": "前半600m 35.3秒・後半600m 34.4秒。1000m通過60.4秒、ラップ12.5-11.2-11.6-12.4-12.7-11.9-11.2-11.3と中盤が緩んでからの瞬発力勝負",
+        "trouble": "なし（8枠8番から2番手）",
+        "content_grade": 0,
+        "content_comment": "牝馬限定の1勝クラスで、2番手から直線で一度は抜け出しかけたが、中団から上がり33秒台を使った勝ち馬リリカルフレア・2着ピコベリーに交わされ、勝ち馬と0.1秒差の3着。逃げ馬は6着に沈んでおり、前で運んだ組では最先着。+10kgで馬体は増えており、内容は着順どおりかやや上と見る（推定）。",
+        "jockey_comment": "津村騎手は、良い位置で運べたが最後は切れ負けした、来年はより良い馬になると評価。",
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024107039/",
+          "https://db.netkeiba.com/race/202605050509/",
+          "https://news.netkeiba.com/?no=349619&pid=news_view"
+        ]
+      },
+      {
+        "date": "2026/09/20",
+        "race_name": "2歳新馬",
+        "grade": "新馬",
+        "venue": "中山",
+        "distance": 1600,
+        "surface": "芝",
+        "track": "重",
+        "field_size": 16,
+        "finish": 1,
+        "popularity": 2,
+        "jockey": "津村明秀",
+        "time": "1:38.9",
+        "margin": "-0.1",
+        "passing": "4-2-3",
+        "last3f": 36.3,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 37.5秒・後半600m 36.6秒（重馬場）",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "好スタートから好位3番手で折り合い、直線は重馬場の中、前2頭の間を割って差し切った。2着ポストトゥルースに0.1秒差。重馬場で時計の比較は難しいが、馬群の中で怯まない内容。",
+        "jockey_comment": "津村騎手は、まだバランス面で整える部分はあるが、馬群の中でもノメらず上手に走り、最後は根性を見せたと評価。西園翔調教師はパワーを感じ、マイル前後が合いそうとの見立て。",
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024107039/",
+          "https://www.daily.co.jp/umaya/news/2026/09/21/0020841882.shtml",
+          "https://news.netkeiba.com/?no=343299&pid=news_view"
+        ]
+      }
+    ],
+    "training": {
+      "week_before": null,
+      "final": null,
+      "trend": null,
+      "grade": null,
+      "trainer_comment": "西園師は当初から中2週で阪神JFを考えており、使った後も順調と説明。立ち回りの良さがあり、大崩れはしないとみている。",
+      "body_weight_note": "前走赤松賞は476kg（+10）。デビュー戦466kg",
+      "sources": [
+        "https://news.netkeiba.com/?no=350889&pid=news_view",
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
+      ]
+    },
+    "notes": [
+      "前走11/22赤松賞から中2週と間隔が詰まったローテ。栗東所属ながら2戦とも関東（中山・東京）で走っており、今回が初の関西圏出走",
+      "騎手は未定（前2走は津村明秀騎手だが、同騎手は阪神JFでルークウォームに騎乗予定と報道）",
+      "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
+      "父エフフォーリア×母父ダイワメジャー。津村騎手・西園翔調教師ともパワー型でマイル前後向きとの評価。阪神外回りの急坂は先行力とパワーで対応できる可能性（推定）。赤松賞では上がり勝負で切れ負けしており、瞬発力勝負になると分が悪い"
+    ]
   },
-  "races": [
-   {
-    "date": "2026/11/22",
-    "race_name": "赤松賞",
-    "grade": "1勝クラス",
-    "venue": "東京",
-    "distance": 1600,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 8,
-    "finish": 3,
-    "popularity": 3,
-    "jockey": "津村明秀",
-    "time": "1:34.9",
-    "margin": "0.1",
-    "passing": "2-2",
-    "last3f": 34.3,
-    "last3f_rank": 4,
-    "pace": "M",
-    "pace_detail": "前半600m 35.3秒・後半600m 34.4秒。1000m通過60.4秒、ラップ12.5-11.2-11.6-12.4-12.7-11.9-11.2-11.3と中盤が緩んでからの瞬発力勝負",
-    "trouble": "なし（8枠8番から2番手）",
-    "content_grade": 0,
-    "content_comment": "牝馬限定の1勝クラスで、2番手から直線で一度は抜け出しかけたが、中団から上がり33秒台を使った勝ち馬リリカルフレア・2着ピコベリーに交わされ、勝ち馬と0.1秒差の3着。逃げ馬は6着に沈んでおり、前で運んだ組では最先着。+10kgで馬体は増えており、内容は着順どおりかやや上と見る（推定）。",
-    "jockey_comment": "津村騎手は、良い位置で運べたが最後は切れ負けした、来年はより良い馬になると評価。",
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024107039/",
-     "https://db.netkeiba.com/race/202605050509/",
-     "https://news.netkeiba.com/?no=349619&pid=news_view"
+  "タンタフェリチア": {
+    "profile": {
+      "sire": "エフフォーリア",
+      "dam_sire": "キンシャサノキセキ",
+      "trainer": "手塚貴徳 (美浦)",
+      "owner": "ローレルレーシング",
+      "career": "通算 2戦1勝 （1着1回・2着1回・3着0回・着外0回） (主な勝ち鞍: 2026東京2歳未勝利)",
+      "running_style": "先行",
+      "course_record": "阪神芝・右回り外回りマイルは未経験（右回り自体が未経験）。芝1600mは1戦1勝（東京未勝利1着）"
+    },
+    "races": [
+      {
+        "date": "2026/10/24",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "東京",
+        "distance": 1600,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 10,
+        "finish": 1,
+        "popularity": 1,
+        "jockey": "横山和生",
+        "time": "1:36.0",
+        "margin": "-0.1",
+        "passing": "2-2",
+        "last3f": 34.4,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 36.6秒・後半600m 34.6秒のスロー",
+        "trouble": "なし",
+        "content_grade": -1,
+        "content_comment": "10頭立ての1番人気。2番手から運び、2着リーベラーリアに0.1秒差で押し切った。前半600m 36.6秒のスローを番手で運べた展開利があり、勝ち時計1分36秒0も平凡。G1で通用する裏付けにはまだ乏しい（推定）。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024101733/"
+        ]
+      },
+      {
+        "date": "2026/10/03",
+        "race_name": "2歳新馬",
+        "grade": "新馬",
+        "venue": "東京",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 18,
+        "finish": 2,
+        "popularity": 2,
+        "jockey": "横山和生",
+        "time": "1:22.8",
+        "margin": "0.0",
+        "passing": "3-3",
+        "last3f": 33.9,
+        "last3f_rank": null,
+        "pace": "M",
+        "pace_detail": "前半600m 35.4秒・後半600m 34.4秒",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "18頭立ての開幕週の新馬戦で、3番手から上がり33.9秒で伸び、勝ち馬ソードオブステート（桜花賞馬レジネッタの孫）とクビ差の2着。初戦としては上々の内容。",
+        "jockey_comment": "横山和生騎手は、初戦としては良い内容、次の走りが大事との談話。",
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024101733/",
+          "https://news.netkeiba.com/?no=344501&pid=news_view"
+        ]
+      }
+    ],
+    "training": {
+      "week_before": null,
+      "final": null,
+      "trend": null,
+      "grade": null,
+      "trainer_comment": "11月上旬の時点で、阪神JFを第一目標とし、出走できない場合は12/12中京のつわぶき賞に回る方針と報道",
+      "body_weight_note": "前走東京未勝利は444kg（-4）。デビュー戦448kgと小柄",
+      "sources": [
+        "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml"
+      ]
+    },
+    "notes": [
+      "前走10/24から中6週。抽選漏れの場合は前日12/12のつわぶき賞（中京）へ回る予定と報道",
+      "騎手は吉村誠之助騎手の想定（前2走は横山和生騎手）。乗り替わり",
+      "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
+      "父エフフォーリア×母レッドミモザ（母父キンシャサノキセキ）、祖母は短距離G1馬フラワーパークと報道。母系はスプリント色が濃く、阪神外回りマイルの急坂でもうひと伸びできるかは未知数（推定）",
+      "初の長距離輸送・右回り。444kgと小柄な馬体の維持がポイント"
     ]
-   },
-   {
-    "date": "2026/09/20",
-    "race_name": "2歳新馬",
-    "grade": "新馬",
-    "venue": "中山",
-    "distance": 1600,
-    "surface": "芝",
-    "track": "重",
-    "field_size": 16,
-    "finish": 1,
-    "popularity": 2,
-    "jockey": "津村明秀",
-    "time": "1:38.9",
-    "margin": "-0.1",
-    "passing": "4-2-3",
-    "last3f": 36.3,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 37.5秒・後半600m 36.6秒（重馬場）",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "好スタートから好位3番手で折り合い、直線は重馬場の中、前2頭の間を割って差し切った。2着ポストトゥルースに0.1秒差。重馬場で時計の比較は難しいが、馬群の中で怯まない内容。",
-    "jockey_comment": "津村騎手は、まだバランス面で整える部分はあるが、馬群の中でもノメらず上手に走り、最後は根性を見せたと評価。西園翔調教師はパワーを感じ、マイル前後が合いそうとの見立て。",
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024107039/",
-     "https://www.daily.co.jp/umaya/news/2026/09/21/0020841882.shtml",
-     "https://news.netkeiba.com/?no=343299&pid=news_view"
-    ]
-   }
-  ],
-  "training": {
-   "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": null,
-   "body_weight_note": "前走赤松賞は476kg（+10）。デビュー戦466kg",
-   "sources": [
-    "https://news.netkeiba.com/?no=350889&pid=news_view"
-   ]
   },
-  "notes": [
-   "前走11/22赤松賞から中2週と間隔が詰まったローテ。栗東所属ながら2戦とも関東（中山・東京）で走っており、今回が初の関西圏出走",
-   "騎手は未定（前2走は津村明秀騎手だが、同騎手は阪神JFでルークウォームに騎乗予定と報道）",
-   "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
-   "父エフフォーリア×母父ダイワメジャー。津村騎手・西園翔調教師ともパワー型でマイル前後向きとの評価。阪神外回りの急坂は先行力とパワーで対応できる可能性（推定）。赤松賞では上がり勝負で切れ負けしており、瞬発力勝負になると分が悪い"
-  ]
- },
- "タンタフェリチア": {
-  "profile": {
-   "sire": "エフフォーリア",
-   "dam_sire": "キンシャサノキセキ",
-   "trainer": "手塚貴徳 (美浦)",
-   "owner": "ローレルレーシング",
-   "career": "通算 2戦1勝 （1着1回・2着1回・3着0回・着外0回） (主な勝ち鞍: 2026東京2歳未勝利)",
-   "running_style": "先行",
-   "course_record": "阪神芝・右回り外回りマイルは未経験（右回り自体が未経験）。芝1600mは1戦1勝（東京未勝利1着）"
+  "サルーミアモール": {
+    "profile": {
+      "sire": "ドレフォン",
+      "dam_sire": "ディープインパクト",
+      "trainer": "加藤士津八 (美浦)",
+      "owner": "G1レーシング",
+      "career": "通算 2戦1勝 （1着1回・2着0回・3着0回・着外1回） (主な勝ち鞍: 2026東京2歳未勝利)",
+      "running_style": "差し",
+      "course_record": "阪神芝・右回り外回りマイルは未経験。芝1600mも未経験（2戦とも芝1400m）"
+    },
+    "races": [
+      {
+        "date": "2026/11/22",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "東京",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 18,
+        "finish": 1,
+        "popularity": 5,
+        "jockey": "丹内祐次",
+        "time": "1:23.0",
+        "margin": "0.0",
+        "passing": "7-5",
+        "last3f": 33.6,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 36.0秒・後半600m 34.2秒",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "約3か月の休み明け・+10kgで18頭立ての5番人気。中団7番手から上がり33.6秒で伸び、2着ジョワリヴレをタイム差なしのハナ〜クビ差（推定）で捉えた。スローで上がり勝負の一戦を差し切れた点は評価できるが、時計は平凡。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024107037/"
+        ]
+      },
+      {
+        "date": "2026/08/29",
+        "race_name": "2歳新馬",
+        "grade": "新馬",
+        "venue": "中京",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 12,
+        "finish": 4,
+        "popularity": 5,
+        "jockey": "坂井瑠星",
+        "time": "1:23.5",
+        "margin": "0.1",
+        "passing": "4-4",
+        "last3f": 34.1,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 36.3秒・後半600m 34.5秒",
+        "trouble": null,
+        "content_grade": 0,
+        "content_comment": "好位4番手から運び、勝ち馬ビンチャリと0.1秒差の4着。スローの上がり勝負で前を捉え切れなかったが、初戦としては差のない内容。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024107037/"
+        ]
+      }
+    ],
+    "training": {
+      "week_before": null,
+      "final": null,
+      "trend": null,
+      "grade": null,
+      "trainer_comment": null,
+      "body_weight_note": "前走東京未勝利は440kg（+10）。デビュー戦430kg",
+      "sources": []
+    },
+    "notes": [
+      "前走11/22から中2週。今回が初のマイル（距離延長）",
+      "騎手は幸英明騎手の想定（前走は丹内祐次騎手）。乗り替わり",
+      "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
+      "父ドレフォン×母父ディープインパクト。中京（左回り・急坂）で好位から差のない競馬はできている。マイル延長と阪神外回りの長い直線への対応は未知数（推定）",
+      "美浦所属で初の関西圏遠征（中京は経験あり）"
+    ]
   },
-  "races": [
-   {
-    "date": "2026/10/24",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "東京",
-    "distance": 1600,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 10,
-    "finish": 1,
-    "popularity": 1,
-    "jockey": "横山和生",
-    "time": "1:36.0",
-    "margin": "-0.1",
-    "passing": "2-2",
-    "last3f": 34.4,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 36.6秒・後半600m 34.6秒のスロー",
-    "trouble": "なし",
-    "content_grade": -1,
-    "content_comment": "10頭立ての1番人気。2番手から運び、2着リーベラーリアに0.1秒差で押し切った。前半600m 36.6秒のスローを番手で運べた展開利があり、勝ち時計1分36秒0も平凡。G1で通用する裏付けにはまだ乏しい（推定）。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024101733/"
+  "プリンキピッサ": {
+    "profile": {
+      "sire": "エフフォーリア",
+      "dam_sire": "Acclamation",
+      "trainer": "高野友和 (栗東)",
+      "owner": "G1レーシング",
+      "career": "通算 4戦1勝 （1着1回・2着2回・3着1回・着外0回） (主な勝ち鞍: 2026京都2歳未勝利)",
+      "running_style": "差し",
+      "course_record": "阪神芝・外回りマイルは未経験。芝1600mも未経験（芝1200m・1400mのみ）。阪神は芝1400m（内回り）で1戦3着"
+    },
+    "races": [
+      {
+        "date": "2026/11/07",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "京都",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 15,
+        "finish": 1,
+        "popularity": 2,
+        "jockey": "西村淳也",
+        "time": "1:21.7",
+        "margin": "0.0",
+        "passing": "11-9",
+        "last3f": 34.2,
+        "last3f_rank": null,
+        "pace": "M",
+        "pace_detail": "前半600m 34.9秒・後半600m 34.9秒の平均ペース",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "4戦目で初勝利。これまでの先行策から一転、中団後ろの11番手で控え、上がり34.2秒で差し切って2着アルジャンレオとタイム差なしの接戦を制した。控える競馬で結果を出せたのは収穫だが、勝ち時計・着差からは平凡な未勝利勝ち。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024106888/"
+        ]
+      },
+      {
+        "date": "2026/09/26",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "阪神",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 15,
+        "finish": 3,
+        "popularity": 1,
+        "jockey": "西村淳也",
+        "time": "1:21.6",
+        "margin": "0.5",
+        "passing": "3-3",
+        "last3f": 35.3,
+        "last3f_rank": null,
+        "pace": "H",
+        "pace_detail": "前半600m 34.6秒・後半600m 35.0秒の前半が速いラップ",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "1番人気で1枠1番から3番手で運んだが、前半が速いラップの中で上がり35.3秒と伸び切れず、勝ち馬ニクスルーナに0.5秒差の3着。+10kgの影響もあった可能性（推定）。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024106888/"
+        ]
+      },
+      {
+        "date": "2026/08/23",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "中京",
+        "distance": 1400,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 7,
+        "finish": 2,
+        "popularity": 2,
+        "jockey": "西村淳也",
+        "time": "1:20.6",
+        "margin": "0.0",
+        "passing": "5-5",
+        "last3f": 33.4,
+        "last3f_rank": null,
+        "pace": "M",
+        "pace_detail": "前半600m 34.9秒・後半600m 34.0秒",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "7頭立ての少頭数。5番手から上がり33.4秒で追い込み、勝ち馬ベニバナとタイム差なしの2着。1分20秒6は夏の中京としては速い決着。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024106888/"
+        ]
+      },
+      {
+        "date": "2026/07/04",
+        "race_name": "2歳新馬",
+        "grade": "新馬",
+        "venue": "小倉",
+        "distance": 1200,
+        "surface": "芝",
+        "track": "重",
+        "field_size": 13,
+        "finish": 2,
+        "popularity": 4,
+        "jockey": "西村淳也",
+        "time": "1:10.1",
+        "margin": "0.3",
+        "passing": "1-1",
+        "last3f": 36.0,
+        "last3f_rank": null,
+        "pace": "H",
+        "pace_detail": "前半600m 34.1秒・後半600m 35.7秒（重馬場）",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "重馬場の新馬戦で逃げ、勝ち馬ブルーチップに0.3秒差の2着に粘った。前半が速いラップで逃げて残しており、スピードは示した。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024106888/"
+        ]
+      }
+    ],
+    "training": {
+      "week_before": null,
+      "final": null,
+      "trend": null,
+      "grade": null,
+      "trainer_comment": null,
+      "body_weight_note": "前走京都未勝利は454kg（-4）。過去は448〜458kg",
+      "sources": []
+    },
+    "notes": [
+      "前走11/7から中4週。今回が初のマイル（距離延長）",
+      "騎手は田口貫太騎手の想定（4戦すべて西村淳也騎手。同騎手は阪神JFでビップヴィーナスに騎乗予定）。乗り替わり",
+      "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
+      "父エフフォーリア×母父Acclamation（欧州のスプリンター血統）。これまで1200〜1400mで、母系のスピード色から距離延長と阪神外回りの急坂は課題になり得る（推定）。前走で控えて差す形を覚えたのは好材料"
     ]
-   },
-   {
-    "date": "2026/10/03",
-    "race_name": "2歳新馬",
-    "grade": "新馬",
-    "venue": "東京",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 18,
-    "finish": 2,
-    "popularity": 2,
-    "jockey": "横山和生",
-    "time": "1:22.8",
-    "margin": "0.0",
-    "passing": "3-3",
-    "last3f": 33.9,
-    "last3f_rank": null,
-    "pace": "M",
-    "pace_detail": "前半600m 35.4秒・後半600m 34.4秒",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "18頭立ての開幕週の新馬戦で、3番手から上がり33.9秒で伸び、勝ち馬ソードオブステート（桜花賞馬レジネッタの孫）とクビ差の2着。初戦としては上々の内容。",
-    "jockey_comment": "横山和生騎手は、初戦としては良い内容、次の走りが大事との談話。",
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024101733/",
-     "https://news.netkeiba.com/?no=344501&pid=news_view"
-    ]
-   }
-  ],
-  "training": {
-   "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "11月上旬の時点で、阪神JFを第一目標とし、出走できない場合は12/12中京のつわぶき賞に回る方針と報道",
-   "body_weight_note": "前走東京未勝利は444kg（-4）。デビュー戦448kgと小柄",
-   "sources": [
-    "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml"
-   ]
   },
-  "notes": [
-   "前走10/24から中6週。抽選漏れの場合は前日12/12のつわぶき賞（中京）へ回る予定と報道",
-   "騎手は吉村誠之助騎手の想定（前2走は横山和生騎手）。乗り替わり",
-   "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
-   "父エフフォーリア×母レッドミモザ（母父キンシャサノキセキ）、祖母は短距離G1馬フラワーパークと報道。母系はスプリント色が濃く、阪神外回りマイルの急坂でもうひと伸びできるかは未知数（推定）",
-   "初の長距離輸送・右回り。444kgと小柄な馬体の維持がポイント"
-  ]
- },
- "サルーミアモール": {
-  "profile": {
-   "sire": "ドレフォン",
-   "dam_sire": "ディープインパクト",
-   "trainer": "加藤士津八 (美浦)",
-   "owner": "G1レーシング",
-   "career": "通算 2戦1勝 （1着1回・2着0回・3着0回・着外1回） (主な勝ち鞍: 2026東京2歳未勝利)",
-   "running_style": "差し",
-   "course_record": "阪神芝・右回り外回りマイルは未経験。芝1600mも未経験（2戦とも芝1400m）"
-  },
-  "races": [
-   {
-    "date": "2026/11/22",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "東京",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 18,
-    "finish": 1,
-    "popularity": 5,
-    "jockey": "丹内祐次",
-    "time": "1:23.0",
-    "margin": "0.0",
-    "passing": "7-5",
-    "last3f": 33.6,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 36.0秒・後半600m 34.2秒",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "約3か月の休み明け・+10kgで18頭立ての5番人気。中団7番手から上がり33.6秒で伸び、2着ジョワリヴレをタイム差なしのハナ〜クビ差（推定）で捉えた。スローで上がり勝負の一戦を差し切れた点は評価できるが、時計は平凡。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024107037/"
+  "レイクイーン": {
+    "profile": {
+      "sire": "グレーターロンドン",
+      "dam_sire": "キングカメハメハ",
+      "trainer": "中村直也 (栗東)",
+      "owner": "杉山忠国",
+      "career": "通算 3戦1勝 （1着1回・2着1回・3着1回・着外0回） (主な勝ち鞍: 2026京都2歳未勝利)",
+      "running_style": "先行",
+      "course_record": "阪神芝1600m（外回り）は1戦0勝・2着1回（9/13未勝利2着）。芝1600mは2戦1勝・2着1回"
+    },
+    "races": [
+      {
+        "date": "2026/10/04",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "京都",
+        "distance": 1600,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 9,
+        "finish": 1,
+        "popularity": 2,
+        "jockey": "松山弘平",
+        "time": "1:32.9",
+        "margin": "-0.3",
+        "passing": "1-1",
+        "last3f": 33.9,
+        "last3f_rank": null,
+        "pace": "M",
+        "pace_detail": "前半600m 35.6秒・後半600m 33.9秒",
+        "trouble": "なし",
+        "content_grade": 1,
+        "content_comment": "9頭立てで8枠からハナを奪い、そのまま逃げ切って2着ブロッサムスピアに0.3秒差。自ら刻んだ流れで上がり33.9秒をまとめ、2歳の未勝利戦で1分32秒9は高速馬場を考慮しても優秀な時計。ただし-10kgの420kgと馬体が減っていた点は注意。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024105648/",
+          "https://www.daily.co.jp/umaya/kisyacolumn/shimada/2026/10/03/0020889411.shtml"
+        ]
+      },
+      {
+        "date": "2026/09/13",
+        "race_name": "2歳未勝利",
+        "grade": "未勝利",
+        "venue": "阪神",
+        "distance": 1600,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 7,
+        "finish": 2,
+        "popularity": 4,
+        "jockey": "戸崎圭太",
+        "time": "1:34.6",
+        "margin": "0.1",
+        "passing": "2-3",
+        "last3f": 34.1,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 35.9秒・後半600m 34.2秒",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "距離短縮でマイルに。7頭立ての少頭数で番手から運び、勝ち馬ブレイクガールに0.1秒差の2着。今回と同じ阪神外回りマイルでの好走経験。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024105648/"
+        ]
+      },
+      {
+        "date": "2026/07/19",
+        "race_name": "2歳新馬",
+        "grade": "新馬",
+        "venue": "小倉",
+        "distance": 1800,
+        "surface": "芝",
+        "track": "良",
+        "field_size": 8,
+        "finish": 3,
+        "popularity": 4,
+        "jockey": "渡辺竜也",
+        "time": "1:51.7",
+        "margin": "1.0",
+        "passing": "4-4-4-4",
+        "last3f": 35.8,
+        "last3f_rank": null,
+        "pace": "S",
+        "pace_detail": "前半600m 39.2秒・後半600m 35.3秒の超スロー",
+        "trouble": "なし",
+        "content_grade": 0,
+        "content_comment": "超スローの新馬戦で好位4番手を進んだが、勝ち馬ユーダブルワンに1.0秒差の3着。初戦は距離が長かった可能性（推定）。",
+        "jockey_comment": null,
+        "sources": [
+          "https://db.netkeiba.com/horse/result/2024105648/"
+        ]
+      }
+    ],
+    "training": {
+      "week_before": {
+        "date": "2026/12/03",
+        "course": "栗東CW",
+        "time": "6F 83.3",
+        "last1f": 11.4,
+        "style": "馬なり",
+        "partner": "未勝利馬バヤールロックとの併せ馬で1馬身半先着",
+        "eval": "馬なりで余力を残したまま抜け出し、終い11.4秒と動きは良好"
+      },
+      "final": null,
+      "trend": null,
+      "grade": null,
+      "trainer_comment": "中村調教師は1週前追い切りについて、余裕のある感じで抜け出してきたと評価。追い切り後に体が減らなければ、と馬体重の維持を課題に挙げた。",
+      "body_weight_note": "前走京都未勝利は420kg（-10）と出走馬中でも小柄な部類。陣営も馬体減を気にしている",
+      "sources": [
+        "https://umanity.jp/racedata/race_newsdet.php?nid=11883498"
+      ]
+    },
+    "notes": [
+      "前走10/4から中9週の間隔をとって参戦",
+      "騎手は未定（前走は松山弘平騎手。松山騎手は阪神JFでジーティーマイカに騎乗予定）",
+      "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
+      "父グレーターロンドン×母父キングカメハメハ。阪神外回りマイルで2着の経験があり、コース経験は登録馬の中では強み。京都での逃げ切りは時計面で一定の評価ができる",
+      "先行・逃げ型。外回りの長い直線と急坂で粘り切れるかがポイント。馬体重の維持が鍵"
     ]
-   },
-   {
-    "date": "2026/08/29",
-    "race_name": "2歳新馬",
-    "grade": "新馬",
-    "venue": "中京",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 12,
-    "finish": 4,
-    "popularity": 5,
-    "jockey": "坂井瑠星",
-    "time": "1:23.5",
-    "margin": "0.1",
-    "passing": "4-4",
-    "last3f": 34.1,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 36.3秒・後半600m 34.5秒",
-    "trouble": null,
-    "content_grade": 0,
-    "content_comment": "好位4番手から運び、勝ち馬ビンチャリと0.1秒差の4着。スローの上がり勝負で前を捉え切れなかったが、初戦としては差のない内容。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024107037/"
-    ]
-   }
-  ],
-  "training": {
-   "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": null,
-   "body_weight_note": "前走東京未勝利は440kg（+10）。デビュー戦430kg",
-   "sources": []
-  },
-  "notes": [
-   "前走11/22から中2週。今回が初のマイル（距離延長）",
-   "騎手は幸英明騎手の想定（前走は丹内祐次騎手）。乗り替わり",
-   "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
-   "父ドレフォン×母父ディープインパクト。中京（左回り・急坂）で好位から差のない競馬はできている。マイル延長と阪神外回りの長い直線への対応は未知数（推定）",
-   "美浦所属で初の関西圏遠征（中京は経験あり）"
-  ]
- },
- "プリンキピッサ": {
-  "profile": {
-   "sire": "エフフォーリア",
-   "dam_sire": "Acclamation",
-   "trainer": "高野友和 (栗東)",
-   "owner": "G1レーシング",
-   "career": "通算 4戦1勝 （1着1回・2着2回・3着1回・着外0回） (主な勝ち鞍: 2026京都2歳未勝利)",
-   "running_style": "差し",
-   "course_record": "阪神芝・外回りマイルは未経験。芝1600mも未経験（芝1200m・1400mのみ）。阪神は芝1400m（内回り）で1戦3着"
-  },
-  "races": [
-   {
-    "date": "2026/11/07",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "京都",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 15,
-    "finish": 1,
-    "popularity": 2,
-    "jockey": "西村淳也",
-    "time": "1:21.7",
-    "margin": "0.0",
-    "passing": "11-9",
-    "last3f": 34.2,
-    "last3f_rank": null,
-    "pace": "M",
-    "pace_detail": "前半600m 34.9秒・後半600m 34.9秒の平均ペース",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "4戦目で初勝利。これまでの先行策から一転、中団後ろの11番手で控え、上がり34.2秒で差し切って2着アルジャンレオとタイム差なしの接戦を制した。控える競馬で結果を出せたのは収穫だが、勝ち時計・着差からは平凡な未勝利勝ち。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024106888/"
-    ]
-   },
-   {
-    "date": "2026/09/26",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "阪神",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 15,
-    "finish": 3,
-    "popularity": 1,
-    "jockey": "西村淳也",
-    "time": "1:21.6",
-    "margin": "0.5",
-    "passing": "3-3",
-    "last3f": 35.3,
-    "last3f_rank": null,
-    "pace": "H",
-    "pace_detail": "前半600m 34.6秒・後半600m 35.0秒の前半が速いラップ",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "1番人気で1枠1番から3番手で運んだが、前半が速いラップの中で上がり35.3秒と伸び切れず、勝ち馬ニクスルーナに0.5秒差の3着。+10kgの影響もあった可能性（推定）。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024106888/"
-    ]
-   },
-   {
-    "date": "2026/08/23",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "中京",
-    "distance": 1400,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 7,
-    "finish": 2,
-    "popularity": 2,
-    "jockey": "西村淳也",
-    "time": "1:20.6",
-    "margin": "0.0",
-    "passing": "5-5",
-    "last3f": 33.4,
-    "last3f_rank": null,
-    "pace": "M",
-    "pace_detail": "前半600m 34.9秒・後半600m 34.0秒",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "7頭立ての少頭数。5番手から上がり33.4秒で追い込み、勝ち馬ベニバナとタイム差なしの2着。1分20秒6は夏の中京としては速い決着。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024106888/"
-    ]
-   },
-   {
-    "date": "2026/07/04",
-    "race_name": "2歳新馬",
-    "grade": "新馬",
-    "venue": "小倉",
-    "distance": 1200,
-    "surface": "芝",
-    "track": "重",
-    "field_size": 13,
-    "finish": 2,
-    "popularity": 4,
-    "jockey": "西村淳也",
-    "time": "1:10.1",
-    "margin": "0.3",
-    "passing": "1-1",
-    "last3f": 36.0,
-    "last3f_rank": null,
-    "pace": "H",
-    "pace_detail": "前半600m 34.1秒・後半600m 35.7秒（重馬場）",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "重馬場の新馬戦で逃げ、勝ち馬ブルーチップに0.3秒差の2着に粘った。前半が速いラップで逃げて残しており、スピードは示した。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024106888/"
-    ]
-   }
-  ],
-  "training": {
-   "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": null,
-   "body_weight_note": "前走京都未勝利は454kg（-4）。過去は448〜458kg",
-   "sources": []
-  },
-  "notes": [
-   "前走11/7から中4週。今回が初のマイル（距離延長）",
-   "騎手は田口貫太騎手の想定（4戦すべて西村淳也騎手。同騎手は阪神JFでビップヴィーナスに騎乗予定）。乗り替わり",
-   "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
-   "父エフフォーリア×母父Acclamation（欧州のスプリンター血統）。これまで1200〜1400mで、母系のスピード色から距離延長と阪神外回りの急坂は課題になり得る（推定）。前走で控えて差す形を覚えたのは好材料"
-  ]
- },
- "レイクイーン": {
-  "profile": {
-   "sire": "グレーターロンドン",
-   "dam_sire": "キングカメハメハ",
-   "trainer": "中村直也 (栗東)",
-   "owner": "杉山忠国",
-   "career": "通算 3戦1勝 （1着1回・2着1回・3着1回・着外0回） (主な勝ち鞍: 2026京都2歳未勝利)",
-   "running_style": "先行",
-   "course_record": "阪神芝1600m（外回り）は1戦0勝・2着1回（9/13未勝利2着）。芝1600mは2戦1勝・2着1回"
-  },
-  "races": [
-   {
-    "date": "2026/10/04",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "京都",
-    "distance": 1600,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 9,
-    "finish": 1,
-    "popularity": 2,
-    "jockey": "松山弘平",
-    "time": "1:32.9",
-    "margin": "-0.3",
-    "passing": "1-1",
-    "last3f": 33.9,
-    "last3f_rank": null,
-    "pace": "M",
-    "pace_detail": "前半600m 35.6秒・後半600m 33.9秒",
-    "trouble": "なし",
-    "content_grade": 1,
-    "content_comment": "9頭立てで8枠からハナを奪い、そのまま逃げ切って2着ブロッサムスピアに0.3秒差。自ら刻んだ流れで上がり33.9秒をまとめ、2歳の未勝利戦で1分32秒9は高速馬場を考慮しても優秀な時計。ただし-10kgの420kgと馬体が減っていた点は注意。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024105648/",
-     "https://www.daily.co.jp/umaya/kisyacolumn/shimada/2026/10/03/0020889411.shtml"
-    ]
-   },
-   {
-    "date": "2026/09/13",
-    "race_name": "2歳未勝利",
-    "grade": "未勝利",
-    "venue": "阪神",
-    "distance": 1600,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 7,
-    "finish": 2,
-    "popularity": 4,
-    "jockey": "戸崎圭太",
-    "time": "1:34.6",
-    "margin": "0.1",
-    "passing": "2-3",
-    "last3f": 34.1,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 35.9秒・後半600m 34.2秒",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "距離短縮でマイルに。7頭立ての少頭数で番手から運び、勝ち馬ブレイクガールに0.1秒差の2着。今回と同じ阪神外回りマイルでの好走経験。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024105648/"
-    ]
-   },
-   {
-    "date": "2026/07/19",
-    "race_name": "2歳新馬",
-    "grade": "新馬",
-    "venue": "小倉",
-    "distance": 1800,
-    "surface": "芝",
-    "track": "良",
-    "field_size": 8,
-    "finish": 3,
-    "popularity": 4,
-    "jockey": "渡辺竜也",
-    "time": "1:51.7",
-    "margin": "1.0",
-    "passing": "4-4-4-4",
-    "last3f": 35.8,
-    "last3f_rank": null,
-    "pace": "S",
-    "pace_detail": "前半600m 39.2秒・後半600m 35.3秒の超スロー",
-    "trouble": "なし",
-    "content_grade": 0,
-    "content_comment": "超スローの新馬戦で好位4番手を進んだが、勝ち馬ユーダブルワンに1.0秒差の3着。初戦は距離が長かった可能性（推定）。",
-    "jockey_comment": null,
-    "sources": [
-     "https://db.netkeiba.com/horse/result/2024105648/"
-    ]
-   }
-  ],
-  "training": {
-   "week_before": {
-    "date": "2026/12/03",
-    "course": "栗東CW",
-    "time": "6F 83.3",
-    "last1f": 11.4,
-    "style": "馬なり",
-    "partner": "未勝利馬バヤールロックとの併せ馬で1馬身半先着",
-    "eval": "馬なりで余力を残したまま抜け出し、終い11.4秒と動きは良好"
-   },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "中村調教師は1週前追い切りについて、余裕のある感じで抜け出してきたと評価。追い切り後に体が減らなければ、と馬体重の維持を課題に挙げた。",
-   "body_weight_note": "前走京都未勝利は420kg（-10）と出走馬中でも小柄な部類。陣営も馬体減を気にしている",
-   "sources": [
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11883498"
-   ]
-  },
-  "notes": [
-   "前走10/4から中9週の間隔をとって参戦",
-   "騎手は未定（前走は松山弘平騎手。松山騎手は阪神JFでジーティーマイカに騎乗予定）",
-   "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
-   "父グレーターロンドン×母父キングカメハメハ。阪神外回りマイルで2着の経験があり、コース経験は登録馬の中では強み。京都での逃げ切りは時計面で一定の評価ができる",
-   "先行・逃げ型。外回りの長い直線と急坂で粘り切れるかがポイント。馬体重の維持が鍵"
-  ]
- }
+  }
 }
