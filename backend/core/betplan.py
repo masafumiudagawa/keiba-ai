@@ -8,6 +8,8 @@
 """
 from itertools import permutations
 
+from backend.core import bet_bias as _bb
+
 PAYOUT_RATE = {"単勝": 0.80, "複勝": 0.80, "馬連": 0.775, "ワイド": 0.775, "馬単": 0.75, "3連複": 0.75, "3連単": 0.725}
 
 
@@ -127,7 +129,8 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
             if hp0 > 0:
                 base_amt *= min(max(hp / hp0, 0.4), 2.0)
         rows.append({"l": l, "bt": bt, "sel": sel, "base": base_amt, "odds": odds, "real": bool(real) or bt == "単勝",
-                     "hp": hp, "ev": hp * odds, "ref": ref})
+                     "hp": hp, "ev": hp * odds, "ref": ref,
+                     "evr": _bb.ev_real(bt, hp, hit_prob(mp, bt, sel), float(win_odds_by_no.get(sel[0], 0) or 0) or None) if mp else None})
 
     # 2) 最新オッズに合わせて配分を自動調整
     #    プラン作成時のオッズ(ref_odds)より配当が上がった行は増額、下がった行は減額。
@@ -226,6 +229,7 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
             "type": r["bt"], "sel": r["sel"], "amount": amount, "base_amount": base_round,
             "odds": r["odds"], "odds_is_real": r["real"], "ref_odds": r["ref"],
             "hit_prob": round(r["hp"], 4), "payout": int(amount * r["odds"]), "ev": round(r["ev"], 2),
+            "ev_real": round(r["evr"], 2) if r.get("evr") is not None else None,
             "group": r["l"].get("group", ""), "note": r["l"].get("note", ""),
         })
 
@@ -277,6 +281,8 @@ def evaluate(plan: dict, win_probs_by_no: dict, win_odds_by_no: dict, budget: in
         "all_types": all_types, "excluded": [t for t in all_types if t in exclude],
         "ref_odds_at": plan.get("ref_odds_at"),
         "hit_prob": round(hit_p, 3), "expected_return": int(exp_ret),
+        "expected_return_real": int(sum(x["amount"] * (x["ev_real"] if x.get("ev_real") is not None else x["ev"]) for x in lines)),
+        "bias_info": _bb.info(),
         "anchor": anchor, "anchor_out_prob": round(miss_anchor, 3),
         "scenarios": [{**s, "prob": round(s["prob"], 4), "profit": s["return"] - total} for s in scen[:12]],
     }

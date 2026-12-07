@@ -6,6 +6,7 @@ interface Scenario { order: number[]; prob: number; return: number; profit: numb
 interface Plan {
   available: boolean; budget: number; total: number; lines: Line[]; hit_prob: number; expected_return: number
   anchor: number; anchor_out_prob: number; scenarios: Scenario[]; names: Record<string, string>
+  expected_return_real?: number; bias_info?: { races: number; note: string }
   calibration?: { used: boolean; w_ai: number; races: number; note: string }
   odds_fetched_at?: string; combo_odds_fetched_at?: string; adaptive?: boolean; ref_odds_at?: string; all_types?: string[]; excluded?: string[];
   solidity?: { score: number; label: string; reasons: { points: number; text: string }[]; recommended_mode: string; recommended_ana: number }
@@ -113,6 +114,7 @@ export default function BetPlan({ raceId }: { raceId: string }) {
           <h3 className="text-lg font-extrabold tracking-tight text-slate-900">資金配分プラン</h3>
           <p className="text-[11px] text-slate-500 mt-0.5">総合レビューの勝率見立て × 最新オッズで、券種ごとに金額を配分（予算を変えると比例して再計算）</p>
           <p className="text-[11px] text-amber-800 bg-amber-50 rounded px-2 py-1 mt-1 leading-relaxed">過去の検証（2023〜2026年のG1 91レースに同じ形の配分を当てはめた場合）：回収率は約88〜95%（95%の範囲 72〜113%）で、続けて買うとマイナスの見込みです。AIの結論どおりの実績はジャパンC 46%・チャンピオンズC 84%。期待値は推定で、プラスは保証できません。</p>
+          {plan?.bias_info?.races ? <p className="text-[11px] text-slate-700 bg-slate-100 rounded px-2 py-1 mt-1 leading-relaxed">実際の払戻データ（JRA {plan.bias_info.races.toLocaleString()}レース）で見ると、人気薄の馬や組合せほど回収率が低く（3連複の人気薄は約43%、3連単の人気薄は約50%）、人気どころの組合せほど高い（3連複の上位は約88%、複勝1倍台は約90〜96%）。「実際の払戻データで補正」の値はこの偏りを入れた期待回収です。100%を超える券種・帯は見つかっていません。</p> : null}
           {plan?.calibration?.used && <p className="text-[11px] text-indigo-800 bg-indigo-50 rounded px-2 py-1 mt-1 leading-relaxed">見立ての補正：結果の出たG1では、AIの見立てよりオッズの方が勝ち馬を高く見ていました。そのため勝率は「オッズ {Math.round((1 - plan!.calibration!.w_ai) * 100)}%・AIの見立て {Math.round(plan!.calibration!.w_ai * 100)}%」で混ぜて使っています（G1 {plan!.calibration!.races}レースの実績から。レースが終わるたびに自動で見直します）。</p>}
           {plan?.adaptive && (
             <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 ring-1 ring-inset ring-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
@@ -206,7 +208,7 @@ export default function BetPlan({ raceId }: { raceId: string }) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 sm:p-5">
             <div className="stat"><div className="stat-label">投資額</div><div className="stat-value">{yen(plan.total)}</div><div className="text-[10px] text-slate-400">{plan.lines.length}点</div></div>
             <div className="stat"><div className="stat-label">何かしら的中する確率</div><div className="stat-value text-emerald-700">{(plan.hit_prob * 100).toFixed(0)}%</div><Bar value={plan.hit_prob} className="h-1 mt-1" color="from-emerald-400 to-emerald-600" /></div>
-            <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${roi >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{yen(plan.expected_return)}</div><div className="text-[10px] text-slate-400">回収率 {(roi * 100).toFixed(0)}%</div></div>
+            <div className="stat"><div className="stat-label">期待回収（見立てどおりなら）</div><div className={`stat-value ${roi >= 1 ? 'text-emerald-700' : 'text-rose-600'}`}>{yen(plan.expected_return)}</div><div className="text-[10px] text-slate-400">回収率 {(roi * 100).toFixed(0)}%</div>{plan.expected_return_real != null && <div className={`text-[10px] font-bold ${plan.expected_return_real >= plan.total ? 'text-emerald-700' : 'text-rose-600'}`}>実際の払戻データで補正：{Math.round(plan.expected_return_real / Math.max(plan.total, 1) * 100)}%</div>}</div>
             <div className="stat"><div className="stat-label">本命 {plan.anchor}番が3着外の確率</div><div className="stat-value text-rose-600">{(plan.anchor_out_prob * 100).toFixed(0)}%</div><div className="text-[10px] text-slate-400">{plan.groups?.B ? "この場合は保険（B）頼み" : "この場合ほぼ全額を失う"}</div></div>
           </div>
 

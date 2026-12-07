@@ -80,7 +80,8 @@ def solidity(cfg: dict, track: str, model_p: dict, win_odds: dict, review_grades
         "score": score, "label": label,
         "reasons": [{"points": round(p, 1), "text": t} for p, t in reasons if p],
         "recommended_mode": "solid" if score >= 65 else "standard",
-        "recommended_ana": 0.05 if score >= 65 else 0.25 if score < 45 else 0.10,
+        # 穴の上限: 実際の払戻データでは人気薄ほど回収率が低い（3連複の人気薄 約43%）ので小さめに
+        "recommended_ana": 0.0 if score >= 65 else 0.10 if score < 45 else 0.05,
     }
 
 
