@@ -1,61 +1,35 @@
 {
-  "checked_at": "2026-12-04 09:03",
+  "checked_at": "2026-12-10 09:04",
   "g1": [
     {
-      "id": "g1_20261206_0211",
-      "name": "チャンピオンズC",
-      "date": "2026-12-06",
+      "id": "g1_20261213_0411",
+      "name": "阪神JF",
+      "date": "2026-12-13",
       "post_time": "15:40",
-      "netkeiba_race_id": "202607040211",
-      "entries": 16,
-      "draw_fixed": true,
+      "netkeiba_race_id": "202609050411",
+      "entries": 24,
+      "draw_fixed": false,
       "research": {
         "horses_": true,
         "experts": true,
         "reviews": true,
         "weights": false
       }
-    },
-    {
-      "id": "g1_20261213_0411",
-      "name": "阪神JF",
-      "date": "2026-12-13",
-      "post_time": null,
-      "netkeiba_race_id": "202609050411",
-      "entries": 0,
-      "draw_fixed": false,
-      "research": {
-        "horses_": false,
-        "experts": false,
-        "reviews": false,
-        "weights": false
-      }
     }
   ],
   "win5": [
     {
-      "date": "2026-12-05",
+      "date": "2026-12-12",
       "race_ids": [
-        "202609050110",
-        "202606050110",
-        "202607040111",
-        "202609050111",
-        "202606050111"
-      ],
-      "researched_legs": 5
-    },
-    {
-      "date": "2026-12-06",
-      "race_ids": [
-        "202606050210",
-        "202607040210",
-        "202609050211",
-        "202606050211",
-        "202607040211"
+        "202606050310",
+        "202607040310",
+        "202609050311",
+        "202606050311",
+        "202607040311"
       ],
       "researched_legs": 5
     }
   ],
-  "fetched_ok": 9,
-  "fetch_failed": 2
+  "fetched_ok": 7,
+  "fetch_failed": 4
 }
