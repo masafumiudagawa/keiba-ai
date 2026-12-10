@@ -126,14 +126,27 @@
   ],
   "training": {
    "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": null,
-   "body_weight_note": "前走白菊賞は452kg(-10)。それまでは460-462kgで推移していた",
+   "final": {
+    "date": "2026/12/09",
+    "course": "栗東坂路(重)",
+    "time": "4F 57.7",
+    "last1f": 13.6,
+    "style": "末強め",
+    "partner": "僚馬サンダージョーを1馬身追走して併入",
+    "eval": "池添騎手が騎乗。雨で時計のかかる重い馬場で4F57.7-3F41.9-2F27.2-1F13.6。時計は地味だが末を伸ばして併入。陣営は想定通りの時計と説明(時計は調教評価サイトの報道による)"
+   },
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "大林助手は、時計は想定通りで、今回騎乗する池添騎手に感触をつかんでもらったと説明。前走時はもう一段良くなりそうな感触があり、一度使って実際に上がってきたとして状態の良さを強調した。中1週のため強い負荷はかけず、騎手の手の内に入れる意味合いの最終追いとみられる(推定)",
+   "body_weight_note": "12/9栗東の調教後馬体重は452kgで、前走白菊賞(452kg、-10)から増減なし。それまでの460-462kgには戻っておらず、中1週で減った分の回復は道半ば(推定)",
    "sources": [
-    "https://db.netkeiba.com/horse/result/2024100935/"
-   ]
+    "https://db.netkeiba.com/horse/result/2024100935/",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048031000c.html",
+    "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+    "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/",
+    "https://umasiru.com/archives/22693"
+   ],
+   "updated_at": "2026-12-10 22:00 JST"
   },
   "notes": [
    "血統面: 父ダノンスマッシュは香港スプリントなどを勝ったスプリンターで、母父ヴィクトワールピサ。マイル前後が守備範囲と推定。阪神外回りの長い直線と急坂は未経験",
@@ -280,6 +293,7 @@
    ]
   },
   "notes": [
+   "出走確定18頭に入らず（回避。陣営は放牧に出して成長を促す方針）",
    "出走回避の見込み: 12/5付の報道で、陣営は阪神JFに出走せず放牧に出す方針と明言。収得賞金900万円で出走可能な立場だったが、回避が確定すれば抽選組の枠が1つ増える",
    "血統面: 父シスキンは愛2000ギニー勝ち馬で、母父シンボリクリスエス。2025年セレクトセールで7260万円。マイルは2戦2勝",
    "気性面: 前向きすぎてハミを取る面があり、陣営も落ち着きを課題に挙げる",
@@ -394,6 +408,7 @@
    ]
   },
   "notes": [
+   "出走確定18頭に入らず（除外。収得賞金400万円組の抽選で非当選）",
    "阪神芝1600m(外回り)で勝ち上がっており、出走予定馬の中でコース実績がある点は強み",
    "血統面: 父オルフェーヴル、母父Nyquist(米ダート系)。オルフェーヴル産駒は急坂の阪神も問題なく、マイルへの短縮後に2戦連続好走",
    "ローテ: 白菊賞(11/29)から中1週",
@@ -535,14 +550,28 @@
     "partner": "オセアエクスプレス(5歳2勝クラス)を2馬身追走して1馬身先着",
     "eval": "佐々木大輔騎手が騎乗。直線で力強く伸び、時計も上々"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "菊川師は動きの良さを評価し、休養がよいリフレッシュになって順調に来ていると説明。12/1付で厩舎所属からフリーになった佐々木騎手と師弟で初のG1挑戦で、ここで結果を出させたいと期待",
-   "body_weight_note": "前走札幌2歳Sは424kg(+2)。デビューから420-424kgの小柄な馬体",
+   "final": {
+    "date": "2026/12/09",
+    "course": "美浦W",
+    "time": "5F 68.8",
+    "last1f": 12.5,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "佐々木騎手が騎乗し終始馬なりで軽く流す程度。1週前に6F81.5-11.9としっかり負荷をかけており、最終は整える内容"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "菊川師は最終追いの動きを「凄くいい」と評価し、初の関西圏への輸送も、各地を転戦してきて芯の強さがあるので心配していないと話す。佐々木騎手は落ち着きが出て少しずつ大人になってきた、この時期の2歳にしては緩みがすぐ取れて仕上がりが早いと好感触。前走は逃げたがハナにはこだわらず、距離は本来マイルくらいが良く控える競馬もできるとの見立て。休養がリフレッシュになり順調、12/1付でフリーになった佐々木騎手との師弟初のG1挑戦",
+   "body_weight_note": "12/9美浦の調教後馬体重は426kgで、前走札幌2歳S(424kg)から+2kg。デビューから420-424kgの小柄な馬体で、3か月の休み明けでも大きな変動はない",
    "sources": [
-    "https://news.netkeiba.com/?no=350881&pid=news_view"
-   ]
+    "https://news.netkeiba.com/?no=350881&pid=news_view",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048020000c.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/09/kiji/20261208s00004048308000c.html",
+    "https://www.sanspo.com/race/article/general/20261210-XYFCKEI6HZL55OJ6BCSLILG7WM/",
+    "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+    "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/"
+   ],
+   "updated_at": "2026-12-10 22:00 JST"
   },
   "notes": [
    "収得賞金1000万円で出走可能",
@@ -632,15 +661,29 @@
     "partner": "ボクマダネムイヨ(3勝クラス)と併せてクビ差先着",
     "eval": "松若騎手が騎乗。馬の後ろで我慢させて折り合いを重視し、仕掛けへの反応も良好"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "東田師は、レースでハミを噛んだり外に張ったりする面の確認が目的で、後ろで我慢させて折り合いも問題なく、動きは申し分ないと評価。松若騎手も折り合い重視の運びがうまくいき直線の動きも良かったと話した",
-   "body_weight_note": "前走りんどう賞は444kg(+4)",
+   "final": {
+    "date": "2026/12/09",
+    "course": "栗東坂路(雨で重い馬場)",
+    "time": "4F 56.9",
+    "last1f": 13.2,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "松若騎手が騎乗。重心の低いピッチ走法で力強く駆け上がる。ピリピリしないようソフトな内容で全体時計は遅めだが、しまいの反応は良好"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "東田師は、テンションが上がりやすいのでやり過ぎを避け、しまいの反応だけを確かめたと説明。全体時計は遅くなったが反応は良く、松若騎手もいくらでも動けそうと話したという。1週前のCWでは後ろで我慢させて折り合いを確認済みで、前走は出遅れて出していったため噛み合わなかったが、流れれば問題なく脚は使うとマイル延長にも前向き",
+   "body_weight_note": "12/10栗東の調教後馬体重は454kgで、前走りんどう賞(444kg)から+10kg。成長分とみられるが、当日の馬体重は要確認(推定)",
    "sources": [
     "https://news.netkeiba.com/?no=350771&pid=news_view",
-    "https://www.jra.go.jp/keiba/g1/hjf/horse.html"
-   ]
+    "https://www.jra.go.jp/keiba/g1/hjf/horse.html",
+    "https://www.daily.co.jp/umaya/news/2026/12/10/0021120694.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048026000c.html",
+    "https://www.nikkansports.com/keiba/news/202612090000531.html",
+    "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+    "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/"
+   ],
+   "updated_at": "2026-12-10 22:00 JST"
   },
   "notes": [
    "収得賞金900万円で出走可能",

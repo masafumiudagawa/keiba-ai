@@ -71,15 +71,28 @@
     ],
     "training": {
       "week_before": null,
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "西園師は当初から中2週で阪神JFを考えており、使った後も順調と説明。立ち回りの良さがあり、大崩れはしないとみている。",
-      "body_weight_note": "前走赤松賞は476kg（+10）。デビュー戦466kg",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東坂路(雨で重い馬場)",
+        "time": "4F 56.2",
+        "last1f": 12.7,
+        "style": "末仕掛け",
+        "partner": "単走",
+        "eval": "ラストで仕掛けられて1F12.7。重い馬場でも時計をまとめ、サンスポの調教担当は脚さばきのキレが抜群でデキの良さを感じさせると高評価"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "西園師は、当初から中2週で使う計画だったので調整過程に問題はなく、最終追いの時計も予定通りで、馬場が悪い中でもしっかり走れていたと説明。立ち回りの良さがあり大崩れはしないとみている",
+      "body_weight_note": "12/10栗東の調教後馬体重は474kgで、前走赤松賞(476kg、+10)から-2kg。中2週でも体は維持できている",
       "sources": [
         "https://news.netkeiba.com/?no=350889&pid=news_view",
-        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
-      ]
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/",
+        "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048031000c.html",
+        "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+        "https://www.sanspo.com/race/article/general/20261210-SNXMU5YURRJDBBUYQGOOY7GHEE/",
+        "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "前走11/22赤松賞から中2週と間隔が詰まったローテ。栗東所属ながら2戦とも関東（中山・東京）で走っており、今回が初の関西圏出走",
@@ -157,14 +170,27 @@
     ],
     "training": {
       "week_before": null,
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "11月上旬の時点で、阪神JFを第一目標とし、出走できない場合は12/12中京のつわぶき賞に回る方針と報道",
-      "body_weight_note": "前走東京未勝利は444kg（-4）。デビュー戦448kgと小柄",
+      "final": {
+        "date": "2026/12/09",
+        "course": "美浦坂路",
+        "time": "4F 54.6",
+        "last1f": 12.5,
+        "style": "一杯",
+        "partner": "単走",
+        "eval": "助手が騎乗し単走で4F54.6-1F12.5。先週しっかり負荷をかけており今週は整える位置づけ。もう少し絞れて脚の運びが柔らかくなれば、との指摘もある(時計・脚色は調教評価サイトの報道による)"
+      },
+      "trend": "平行",
+      "grade": "C",
+      "trainer_comment": "手塚調教師は、先週しっかりやってスイッチが入り競馬モードになっているので、今週は坂路単走で整える程度にしたと説明し、状態は凄くいいと強調した。11月上旬の時点から阪神JFを第一目標にしてきた",
+      "body_weight_note": "12/9美浦の調教後馬体重は439kgで、前走東京未勝利(444kg)から-5kg。デビュー時448kgから少しずつ減っており、輸送後の体重に注意(推定)",
       "sources": [
-        "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml"
-      ]
+        "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml",
+        "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048031000c.html",
+        "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+        "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/",
+        "https://umasiru.com/archives/22693"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "前走10/24から中6週。抽選漏れの場合は前日12/12のつわぶき賞（中京）へ回る予定と報道",
@@ -242,12 +268,26 @@
     ],
     "training": {
       "week_before": null,
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": null,
-      "body_weight_note": "前走東京未勝利は440kg（+10）。デビュー戦430kg",
-      "sources": []
+      "final": {
+        "date": "2026/12/09",
+        "course": "美浦坂路(雨で重い馬場)",
+        "time": "4F 52.8",
+        "last1f": 12.6,
+        "style": "馬なり",
+        "partner": "サッポロイクコ(3歳1勝クラス)を2馬身半追走して併入",
+        "eval": "助手が騎乗。重い馬場で馬なりのまま4F52.8-1F12.6と速い時計を楽に出した。中2週で中間の坂路追いは2本と量は控えめ(時計は調教評価サイトの報道による)"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "加藤士調教師は順調で問題なく来ていると説明し、もともと期待していた馬と話す。前走で騎乗した騎手からは距離が延びた方が良いとの感触を伝えられており、初のマイルも前向きに捉えている",
+      "body_weight_note": "12/9美浦の調教後馬体重は440kgで、前走東京未勝利(440kg、+10)と同じ。中2週でも体は維持",
+      "sources": [
+        "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048031000c.html",
+        "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+        "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/",
+        "https://umasiru.com/archives/22693"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "前走11/22から中2週。今回が初のマイル（距離延長）",
@@ -387,6 +427,7 @@
       "sources": []
     },
     "notes": [
+      "出走確定18頭に入らず（除外。収得賞金400万円組の抽選で漏れたとみられる）",
       "前走11/7から中4週。今回が初のマイル（距離延長）",
       "騎手は田口貫太騎手の想定（4戦すべて西村淳也騎手。同騎手は阪神JFでビップヴィーナスに騎乗予定）。乗り替わり",
       "収得賞金400万円組（13頭）の1頭。11/30時点の出走馬決定順では賞金上位11頭が出走可能で、残り7枠を400万円の13頭で抽選（回避馬が出れば枠が増える）。抽選突破が出走の条件",
@@ -497,14 +538,27 @@
         "partner": "未勝利馬バヤールロックとの併せ馬で1馬身半先着",
         "eval": "馬なりで余力を残したまま抜け出し、終い11.4秒と動きは良好"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "中村調教師は1週前追い切りについて、余裕のある感じで抜け出してきたと評価。追い切り後に体が減らなければ、と馬体重の維持を課題に挙げた。",
-      "body_weight_note": "前走京都未勝利は420kg（-10）と出走馬中でも小柄な部類。陣営も馬体減を気にしている",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東坂路",
+        "time": "4F 54.8",
+        "last1f": 13.1,
+        "style": "馬なり",
+        "partner": "単走",
+        "eval": "助手が騎乗し単走でサラッと。雨の影響が残る馬場を考えれば時計は上等と陣営。前脚の使い方にやや硬さが見えたとの指摘もある(時計は調教評価サイトの報道による)"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "中村調教師は最終追いを単走でサラッと流し、この日の馬場なら時計は上等で順調と説明。1週前のCWでは余裕のある感じで抜け出しており、課題としていた馬体重は前走くらいを維持して出走させたいと話した",
+      "body_weight_note": "12/9栗東の調教後馬体重は424kgで、前走京都未勝利(420kg、-10)から+4kg。陣営が気にしていた体重減は今のところ見られないが、出走馬中でも小柄な部類で輸送後の体重は要確認",
       "sources": [
-        "https://umanity.jp/racedata/race_newsdet.php?nid=11883498"
-      ]
+        "https://umanity.jp/racedata/race_newsdet.php?nid=11883498",
+        "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048031000c.html",
+        "https://www.sanspo.com/race/article/general/20261210-4WWQOEPZUFOBPLIWXF4T2L5UZ4/",
+        "https://www.sanspo.com/race/article/general/20261210-3F22775SRZKZLFYB5NKTZZ5WIA/",
+        "https://umasiru.com/archives/22693"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "前走10/4から中9週の間隔をとって参戦",
