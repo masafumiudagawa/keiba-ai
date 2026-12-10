@@ -81,17 +81,28 @@
         "partner": "単走",
         "eval": "終い重視の内容で、ラスト1Fはこの日の最速11.0秒。前週にも好時計を出しており、陣営の評価は非常に高い"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "津村騎手は夏に比べてひと回り厚みが出たと評価し、マイルでいかにリラックスして走れるかがカギと話した。手塚調教師は動きについて「調教は一番動くね」と絶賛。",
-      "body_weight_note": "前走ダリア賞444kg(-4)。新馬戦448kg。小柄寄りの馬体",
+      "final": {
+        "date": "2026/12/09",
+        "course": "美浦坂路",
+        "time": "4F 53.0-38.8",
+        "last1f": 12.4,
+        "style": "楽な手応え",
+        "partner": null,
+        "eval": "津村騎手騎乗。雨の中、前進気勢を抑えながら力強いフットワークでリズム良く駆け上がった。騎手の体感より時計が出ており、テンションも上がらず落ち着いていた"
+      },
+      "trend": "平行",
+      "grade": "A",
+      "trainer_comment": "手塚久師は調整過程がすごく良いと強調し、2021年にオークスを勝ったユーバーレーベンの時と同じくらいの自信があると話す。休み明けでもリラックスしており輸送も心配なし。初のマイルはやってみないと分からないとしつつ、距離がもてば勝てると明言。津村騎手は体がひと回り大きくなったと評価し、不安は距離だけで、直線までの運び方が大事、ハナを切る可能性もあるとコメント。",
+      "body_weight_note": "調教後馬体重446kg(12/10美浦計量、前走比+2)。前走ダリア賞444kg、新馬戦448kg。調教師は体重はそれほど増えていないがメリハリがついたと話す",
       "sources": [
         "https://news.netkeiba.com/?no=350889&pid=news_view",
         "https://news.netkeiba.com/?no=350875&pid=news_view",
         "https://umanity.jp/racedata/race_newsdet.php?nid=11883497",
-        "https://news.yahoo.co.jp/articles/038341e8ecf6d24582773ce8a0c696f0204397b9"
-      ]
+        "https://news.yahoo.co.jp/articles/038341e8ecf6d24582773ce8a0c696f0204397b9",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120696.shtml",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "収得賞金1000万円で出走可能(JRAの出走馬決定順(11/30時点))。津村明秀騎手が継続騎乗予定",
@@ -198,22 +209,34 @@
     "training": {
       "week_before": {
         "date": null,
-        "course": "坂路",
+        "course": "美浦坂路",
         "time": "4F 55.0",
         "last1f": 12.2,
         "style": null,
         "partner": null,
         "eval": "時計は平凡だが、稽古で目立たないタイプとしては動いていたと陣営は上々の評価"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "田島調教師は、稽古駆けしない馬だが動いていて1週前追いとしては上々と評価。最終追い切りは栗東で行う予定と話した。",
-      "body_weight_note": "前走紫菊賞470kg(+18)。この時も栗東での滞在競馬。デビュー時450kgから成長",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東坂路",
+        "time": "4F 56.5-41.6",
+        "last1f": 13.8,
+        "style": "馬なり",
+        "partner": "マノアヴァレー(2歳新馬)と併せて約1馬身遅れ",
+        "eval": "初騎乗の西村淳騎手が騎乗。栗東に移っての最終追いで、重い馬場もあって時計は遅く、内容も軽め"
+      },
+      "trend": "平行",
+      "grade": "C",
+      "trainer_comment": "田島師はもともと稽古で目立つタイプではなく、馬場も重かったので併せ遅れは気にしていないと説明。新馬・紫菊賞と連勝しており、カギは初めての距離(マイル)への対応と話す。調教評論の井内氏は栗東滞在で負荷をかけてくると見ていたが軽い内容だったとしてC評価。",
+      "body_weight_note": "調教後馬体重464kg(12/10栗東計量、前走比-6)。前走紫菊賞470kg(+18)で、この時も栗東滞在。今回も栗東に入っての調整",
       "sources": [
         "https://news.netkeiba.com/?no=350889&pid=news_view",
-        "https://www.jra.go.jp/keiba/g1/hjf/horse.html"
-      ]
+        "https://www.jra.go.jp/keiba/g1/hjf/horse.html",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120690.shtml",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "収得賞金900万円で出走可能(JRAの出走馬決定順(11/30時点))",
@@ -300,19 +323,32 @@
         "time": "6F 82.8 (別計時 7F 99.8)",
         "last1f": 11.3,
         "style": "強め(ゴール前)",
-        "partner": "併せ馬で2馬身半先着(相手馬名は未確認)",
+        "partner": "マテンロウゼロ(3歳1勝クラス)を半馬身追走し、2馬身半先着",
         "eval": "新コンビの浜中騎手が騎乗し、反応鋭く先着。陣営は成長を感じる動きと評価"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "松永幹調教師は、反応も良くいい動きで、休養を挟んで背が伸び成長が感じられると評価。ハナにこだわる馬ではなく流れに応じた競馬ができるとしつつ、稍重での連勝なので速い時計への対応が課題と話した。",
-      "body_weight_note": "前走サフラン賞460kg(+4)。陣営によると当初は小柄だったが連勝の過程で馬体が大きくなった",
+      "final": {
+        "date": "2026/12/09(推定)",
+        "course": "栗東坂路",
+        "time": "4F 54.1-39.5",
+        "last1f": 13.1,
+        "style": "馬なり",
+        "partner": "単走",
+        "eval": "1週前に併せ馬で負荷をかけたため直前はソフトな内容。重い馬場で時計は目立たないが、陣営は動きは良いと評価。気持ちの強さが出て落ち着いて走りにくい面がラップに表れたとの指摘もある"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "松永幹師は馬場が重かったこともあり目立たなかったが動きは良く、状態は変わらず悪くないと説明。扱いやすい馬で、ハナにこだわらず控える競馬も想定。1週前には休養を挟んで背が伸び成長を感じると話し、稍重での連勝のため速い時計への対応が課題としている。調教評論の井内氏は1週前の走りの質を評価しつつ、最終追いの落ち着きを懸念してB評価。",
+      "body_weight_note": "調教後馬体重466kg(12/10栗東計量、前走比+6)。前走サフラン賞460kg。陣営によると当初は小柄だったが連勝の過程で馬体が大きくなった",
       "sources": [
         "https://news.netkeiba.com/?no=350760&pid=news_view",
         "https://news.yahoo.co.jp/articles/57f0470d610f3932d599c9e6b046742da6923a23",
-        "https://www.daily.co.jp/umaya/news/2026/11/28/0021082520.shtml"
-      ]
+        "https://www.daily.co.jp/umaya/news/2026/11/28/0021082520.shtml",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120698.shtml",
+        "https://news.netkeiba.com/?no=351546&pid=news_view",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "収得賞金900万円で出走可能(JRAの出走馬決定順(11/30時点))",
@@ -401,15 +437,27 @@
         "partner": "3頭併せ。前の2頭の内から伸びて併入",
         "eval": "ゴール過ぎまで楽に走れており、トップスピードの良さを示した"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": null,
-      "body_weight_note": "前走サフラン賞436kg(+10)。新馬戦426kg。調教師は新馬戦後に線の細さを課題に挙げていた",
+      "final": {
+        "date": "2026/12/10",
+        "course": "美浦W",
+        "time": "6F 85.1-68.2-53.0-38.1",
+        "last1f": 11.9,
+        "style": "馬なり",
+        "partner": "単走",
+        "eval": "前日の雨で重い馬場の中、大きなストライドで軽快に走った。輸送を控えて単走でサラッと終えた内容"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "黒岩師は輸送を控えているので単走で軽めにとどめたと説明し、気持ちが乗り過ぎず心身のバランスがいい、2歳牝馬にしてはかなりの体力があると評価。火曜の坂路後には担当助手もすごく順調と話していた。",
+      "body_weight_note": "調教後馬体重442kg(12/10美浦計量、前走比+6)。前走サフラン賞436kg、新馬戦426kg。調教師は新馬戦後に線の細さを課題に挙げており、そこからの増量",
       "sources": [
         "https://news.yahoo.co.jp/articles/038341e8ecf6d24582773ce8a0c696f0204397b9",
-        "https://news.yahoo.co.jp/articles/ecc6bd9df079a7f13aea54b11ef5855efc032c28"
-      ]
+        "https://news.yahoo.co.jp/articles/ecc6bd9df079a7f13aea54b11ef5855efc032c28",
+        "https://news.yahoo.co.jp/articles/f6b189462fb4ec0c6bf22186fdd2190e38bb48e5",
+        "https://news.yahoo.co.jp/articles/a1db9be95e8d2ccbf987bb6abdd0bcf58735f233",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "収得賞金400万円で抽選対象。400万円の13頭で残り7枠を争う(JRAの出走馬決定順(11/30時点)。回避馬が出れば枠が増える)",
@@ -522,21 +570,34 @@
       "week_before": {
         "date": null,
         "course": "栗東CW",
-        "time": "7F 93.6",
+        "time": "7F 93.6 (6F 77.6)",
         "last1f": 11.9,
         "style": "直線で仕掛け",
         "partner": null,
         "eval": "横山典騎手が騎乗し、直線で仕掛けられると鋭く伸びた。予定より速い時計になった"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "昆師は近2戦はスムーズな競馬ができず不運が続いたと説明。1週前は予定より少し速くなったが騎手に任せており、状態は前走より今回の方がいいと話す。",
-      "body_weight_note": "前走アルテミスS502kg(+8)。野路菊Sは494kg(-12)。500kg前後の大型馬",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東CW",
+        "time": "6F 85.9",
+        "last1f": 11.2,
+        "style": "馬なり(上がり重点)",
+        "partner": "単走",
+        "eval": "道中はきれいな加速ラップを踏み、ラスト1Fが最速の11.2秒。キビキビした身のこなしで、1週前に速い時計を出しており臨戦態勢は整っている"
+      },
+      "trend": "上昇",
+      "grade": "A",
+      "trainer_comment": "昆助手は最終追いは馬なりで上がり重点、前向きさがあり脚の回転も素晴らしく良かったと仕上がりに手応え。昆師は1週前に予定より速い時計になったが騎手に任せており、状態は前走より今回の方がいいと話す。調教評論の井内氏は1週前CW6F77.6秒でゴール前も余裕がある動きを評価し、最上位のS評価。",
+      "body_weight_note": "調教後馬体重504kg(12/10栗東計量、前走比+2)。前走アルテミスS502kg、野路菊Sは494kg。500kg前後の大型馬",
       "sources": [
         "https://umanity.jp/racedata/race_newsdet.php?nid=11883442",
-        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
-      ]
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/",
+        "https://news.yahoo.co.jp/articles/31113e446619e955ac1e5e2054042ce6eddbdd1d",
+        "https://news.yahoo.co.jp/articles/3cb8eb83dc9548ed150ea60cfa6fee7bd63fbc0a",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "収得賞金400万円で抽選対象。400万円の13頭で残り7枠を争う(JRAの出走馬決定順(11/30時点)。回避馬が出れば枠が増える)",

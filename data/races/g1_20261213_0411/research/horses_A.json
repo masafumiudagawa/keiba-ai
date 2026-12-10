@@ -79,15 +79,28 @@
         "partner": "年長オープン馬チュウワクリスエスを追走し、1馬身遅れ",
         "eval": "直線で伸び脚を見せ、ゴール後も脚色は衰えず。6F時計は控えめで、終いを伸ばす内容"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "栗田師は1週前追い切りについて、折り合いが良く、最後の苦しいところからしっかり脚を使ったと満足。引き続きルメール騎手とのコンビで阪神JFへ。",
-      "body_weight_note": "前走アルテミスS 470kg(+6)。新馬戦は464kg",
+      "final": {
+        "date": "2026/12/09",
+        "course": "美浦坂路",
+        "time": "4F 53.0-38.8",
+        "last1f": 12.7,
+        "style": "単走(余力残し)",
+        "partner": "単走。僚馬2頭を前に置いてペースの目安にした",
+        "eval": "雨で力の要る坂路でも力強い踏み込みで、自分のリズムを崩さず駆け上がった。初の長距離輸送を控えて負荷は控えめ、4F53秒前後という予定通りの時計"
+      },
+      "trend": "平行",
+      "grade": "A",
+      "trainer_comment": "栗田師は、1週前の美浦Wで年長オープン馬を追走し最後まで脚を使えたことに満足。最終追いは負荷をかけるより中身の確認が目的で坂路を選び、狙った時計で折り合いもばっちり、動きも良かったと評価。精神面の成長で初の関西遠征も問題ないとし、ルメール騎手が続けて乗る点も心強いと話す。調教評論の井内利彰氏も1週前の内容から瞬発力はメンバー随一とA評価。",
+      "body_weight_note": "調教後馬体重470kg(12/9美浦計量、前走比±0)。前走アルテミスS470kg、新馬戦464kg。数字は前走と同じで、体調を維持しての臨戦",
       "sources": [
         "https://www.daily.co.jp/umaya/news/2026/12/04/0021101073.shtml",
-        "https://www.jra.go.jp/keiba/g1/hjf/horse.html"
-      ]
+        "https://www.jra.go.jp/keiba/g1/hjf/horse.html",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120700.shtml",
+        "https://news.netkeiba.com/?no=351532&pid=news_view",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "鞍上はC.ルメール騎手で継続(報道で確定的)。無敗2連勝でのG1挑戦",
@@ -178,15 +191,27 @@
         "partner": "3頭併せ。フランソワーズ(2歳1勝クラス)・ミンコフスキー(2歳未勝利)を追走し約2馬身遅れ",
         "eval": "松山騎手騎乗。遅れたが、テンションを上げないよう自分のリズムを守らせた結果で、陣営は状態面の問題を否定"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "前川師は、前2頭が速すぎたので無理に追わせなかった、動きは良く追い切り後も落ち着いていると納得。初の1600m・阪神についても、デビュー時からマイルまでこなせるよう考えてきたので距離は大丈夫、右回りと坂も経験済みでこなせるとの見立て。松山騎手も負荷をかけつつ落ち着き・折り合いが良かったとコメント。",
-      "body_weight_note": "前走中京2歳S 454kg(+8)。新馬戦は446kg",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東DP(ポリトラック)",
+        "time": "6F 80.7-65.1-50.6-37.4",
+        "last1f": 11.4,
+        "style": "馬なり",
+        "partner": "フランソワーズ(2歳1勝クラス)を2馬身追走し、直線内から首差先着",
+        "eval": "松山騎手騎乗。前の馬を目標に道中は我慢させ、直線は持ったままで加速して先着。強い負荷より我慢を重視した内容で、ポリトラックのため時計は割り引きが必要だが、狙い通りの動き"
+      },
+      "trend": "上昇",
+      "grade": "A",
+      "trainer_comment": "前川師はもともとマイルの馬と見ており、気性の若さがあった分、成長を待ちながら距離を1Fずつ延ばしてきたと説明し、G1へ自信を示す。松山騎手は1週前を申し分ないと評価し、最終追いでも馬の後ろで我慢できたことと最後の脚に好感触、前走からの成長も感じているとコメント。1週前のCW併せ遅れは前の2頭が速すぎたためで、テンションを上げない調整を優先した結果。調教評論の井内氏は1週前の反応にやや鈍さを見てB評価としつつ、最終追いでは速いペースにも軽い仕掛けにも反応できたと記している。",
+      "body_weight_note": "調教後馬体重462kg(12/9栗東計量、前走比+8)。前走中京2歳S454kg、新馬戦446kg。増加は成長分とみられる(推定)",
       "sources": [
         "https://www.daily.co.jp/umaya/news/2026/12/05/0021106130.shtml",
-        "https://www.daily.co.jp/umaya/news/2026/12/03/0021097418.shtml"
-      ]
+        "https://www.daily.co.jp/umaya/news/2026/12/03/0021097418.shtml",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120702.shtml",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "鞍上は松山弘平騎手で継続(報道で確定的)。前走でフェリチタに騎乗した松山騎手はこちらを選択",
@@ -298,25 +323,39 @@
     ],
     "training": {
       "week_before": {
-        "date": "2026/12/02(推定)",
-        "course": "栗東",
-        "time": null,
-        "last1f": null,
+        "date": "2026/12/02",
+        "course": "栗東CW",
+        "time": "7F 96.1 (6F 79.3)",
+        "last1f": 11.2,
         "style": "しっかり",
-        "partner": null,
-        "eval": "時計は確認できず。放牧を挟まず在厩で乗り込み、1週前としてしっかり負荷をかけた"
+        "partner": "ベルサ(4歳1勝クラス)を4馬身追走し、1馬身先着",
+        "eval": "軽快なフットワークから、追われると迫力ある伸び。1週前としてしっかり負荷をかけ、陣営も想像以上の走りと評価"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "鈴木孝師はリフレッシュ放牧より鍛える方がいいと判断して在厩で乗り込んできたと説明。距離延長は問題なく、広いコースも合うと話す。",
-      "body_weight_note": "前走ファンタジーS 446kg(+4)。デビュー時440kgと小柄で、騎手からは非力さも指摘されていた",
+      "final": {
+        "date": "2026/12/09(推定)",
+        "course": "栗東坂路",
+        "time": "4F 56.9",
+        "last1f": 13.3,
+        "style": "馬なり",
+        "partner": "ゼルダ(1勝クラス)を追いかける形で、強めに追われた相手に2馬身先着",
+        "eval": "雨で非常に重い坂路だったが、苦にせず軽々と駆け上がった。時計は遅いが馬場を考えれば予定通りで、余裕のある動き"
+      },
+      "trend": "上昇",
+      "grade": "A",
+      "trainer_comment": "鈴木孝師は、テンションが上がるようなら短期放牧も考えていたが落ち着いていたため在厩で乗り込み、ちょうどいい調整ができたと説明。もう一段パワーアップして上積みがあるとし、距離延長や舞台も心配していない、レースが上手な馬と話す。調教評論の井内氏は1週前CWのラスト2Fの加速からマイルも長すぎないと見て、最上位のS評価。",
+      "body_weight_note": "調教後馬体重444kg(12/10栗東計量、前走比-2)。前走ファンタジーS446kg。デビュー時440kgと小柄で、騎手からは非力さも指摘されていた",
       "sources": [
         "https://www.daily.co.jp/umaya/news/2026/07/25/0020631857.shtml",
         "https://www.daily.co.jp/umaya/news/2026/10/25/0020967307.shtml",
         "https://www.sponichi.co.jp/gamble/news/2026/12/03/kiji/20261203s00004048041000c.html",
-        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
-      ]
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/",
+        "https://dir.netkeiba.com/keiba/news/news_preview.html?no=351531",
+        "https://dir.netkeiba.com/keiba/news/news_preview.html?no=350757",
+        "https://news.yahoo.co.jp/articles/abce936941c003d6316d69e016e0487ca53f048e",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "鞍上: 前走の松山騎手はジーティーマイカに騎乗するため乗り替わり。H.キング騎手の予定とされるが、報道での確認はできていない",
@@ -435,16 +474,28 @@
         "partner": "パーシャングレー(3歳1勝クラス)と併せ、半馬身遅れ",
         "eval": "北村友騎手騎乗、ブリンカー着用でしっかり負荷。遅れたが最後まで脚取りはしっかり"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "池添師は1週前の時計は十分で動きも問題ないとしつつ、集中力が散漫でハミを取ったり取らなかったりする面を指摘。1600mは少し長いかもしれず、気を抜かずに息を入れて走れるかが鍵と話す。深谷助手も幼さと集中力を課題に挙げている。",
-      "body_weight_note": "前走ファンタジーS 442kg(+8)。函館2歳Sは434kg(-8)",
+      "final": {
+        "date": "2026/12/09",
+        "course": "栗東坂路",
+        "time": "4F 56.2",
+        "last1f": 13.9,
+        "style": null,
+        "partner": "アレオクール(2歳未勝利)に追いかけてもらう形。道中で並ばれたが最後は2馬身先着",
+        "eval": "雨で極端に重い馬場のため時計は遅いが、先行意欲の強い相手より手応え良く上がり、集中力を保って走れた点は収穫"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "池添師は、気を抜く面があるので動く馬に追いかけてもらう形を取ったと説明し、異常に重い馬場の中で併走馬より手応え良く上がってきたと満足。体調面は問題なく毛づやも良いとする一方、8日の坂路調整ではもう少し集中してほしいと注文を付けており、1600mは少し長いかもしれず、気を抜かずに息を入れて走れるかが鍵との見立ては1週前から変わらない。",
+      "body_weight_note": "調教後馬体重444kg(12/10栗東計量、前走比+2)。前走ファンタジーS442kg、函館2歳Sは434kg",
       "sources": [
         "https://www.daily.co.jp/umaya/news/2026/12/05/0021106130.shtml",
         "https://www.sponichi.co.jp/gamble/news/2026/12/03/kiji/20261203s00004048041000c.html",
-        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
-      ]
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/",
+        "https://news.netkeiba.com/?no=351533&pid=news_view",
+        "https://news.yahoo.co.jp/articles/36f973da4907a572898158e0192f26d299617b58",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "鞍上は北村友一騎手の予定(新馬戦で勝利時の騎手)。前走M.デムーロ騎手から乗り替わり",
@@ -533,16 +584,28 @@
         "partner": null,
         "eval": "小林美騎手が騎乗。少し右に張る面はあるが、直線の反応は良く、やりたいことはできた内容"
       },
-      "final": null,
-      "trend": null,
-      "grade": null,
-      "trainer_comment": "小林美騎手は1週前追いで反応が良く、乗り手に自信と安心を与えてくれる馬と評価。右に張る癖は課題として挙げた。",
-      "body_weight_note": "前走アルテミスS 460kg(+8)。新馬戦は452kg",
+      "final": {
+        "date": "2026/12/09",
+        "course": "美浦坂路",
+        "time": "4F 53.3",
+        "last1f": 13.4,
+        "style": "馬なり",
+        "partner": "単走",
+        "eval": "小林美騎手騎乗。キビキビした動きでまとめたが、最後の1Fは時計を要した。新馬戦・アルテミスSの最終追いは美浦Wの併せ馬だったが、今回は輸送を考慮したとみられる坂路単走でパターンが変わった"
+      },
+      "trend": "平行",
+      "grade": "B",
+      "trainer_comment": "松永康師は走りのバランスとフットワークを乱さないことを主眼に置いたので時計は気にしていないとし、無事に終えられたことを喜ぶ。小林美騎手は無理をしている様子もなく気持ちも落ち着いており、仕上がったという手応えを語った。1週前の美浦Wで反応の良さを確認済みで、先週の段階で仕上がっているとの見方も報じられている。調教評論の井内氏は調整パターンの違いから評価しにくいとしてC評価。",
+      "body_weight_note": "調教後馬体重458kg(12/9美浦計量、前走比-2)。前走アルテミスS460kg、新馬戦452kg",
       "sources": [
         "https://db.netkeiba.com/horse/result/2024104587/",
         "https://www.sponichi.co.jp/gamble/news/2026/12/04/kiji/20261203s00004048378000c.html",
-        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/"
-      ]
+        "https://www.sanspo.com/race/article/general/20261207-S2SPOUE5ZFMYHGL5N5YNG6JEVM/",
+        "https://www.daily.co.jp/umaya/news/2026/12/10/0021120692.shtml",
+        "https://news.netkeiba.com/?cid=60037&pid=column_view",
+        "https://news.netkeiba.com/?no=351601&pid=news_view"
+      ],
+      "updated_at": "2026-12-10 22:00 JST"
     },
     "notes": [
       "鞍上は小林美駒騎手の予定で、G1初騎乗(JRA馬診断)。2戦とも同騎手",
