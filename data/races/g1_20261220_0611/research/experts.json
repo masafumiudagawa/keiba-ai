@@ -1,0 +1,333 @@
+{
+ "updated_at": "2026-12-13 20:40 JST",
+ "experts": [
+  {
+   "name": "サンスポ 朝日杯FSの注目点（データ）",
+   "type": "AI/データ",
+   "published": "2026/12/13",
+   "marks": {},
+   "honmei": null,
+   "reason": "無敗馬はブラッドバローズ・ブルージェイ（ともに3戦3勝）、レッチュベルク（2戦2勝）、ボーデコール（2戦2勝）、ラスゲアード（1戦1勝）の5頭が登録し、過去10年で無敗馬は6勝。2020年から関西馬が6連勝中で、今年は関西馬12頭・関東馬7頭。京王杯2歳S勝ち馬の優勝は2010年グランプリボスが最後、サウジアラビアRC2着馬は過去6頭が出て2017年ステルヴィオの2着が最高、デイリー杯2歳S2着馬は昨年カヴァレリッツォが勝利。レッチュベルクは新潟2歳S以来中118日で、勝てば前走からの最長間隔勝利（2008年セイウンワンダーの中104日）を更新。1番人気は過去10年で1着4回・2着1回、2番人気は1着2回・2着4回。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261213-U6NNXJJZ2JD7VE5ISXNOSZDOAY/"
+  },
+  {
+   "name": "日刊スポーツ 今週の注目レース（展望）",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "主役はデビューから逃げて3連勝のブラッドバローズで、調教通りならハナに行かなくても競馬ができ、阪神芝1600mも経験済みと評価。ライバルは京王杯2歳Sを接戦で制したブルージェイで、1F延長は問題なく使った上積みも見込めるとする。レッチュベルクは4カ月ぶりでも決め手があり力差はないとし、イッペイ（未勝利をレコード勝ち→萩S連勝）、サトノハクマイ（サウジアラビアRCは直線で狭い所に入りながら首差2着）、シェフザーデ（デイリー杯は番手から伸びて2着）も上位候補に挙げる。",
+   "bets": null,
+   "source": "https://www.nikkansports.com/keiba/news/202612100000993.html"
+  },
+  {
+   "name": "日刊スポーツ コンピ分析",
+   "type": "AI/データ",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "日刊コンピ指数の過去傾向。1位か6位（または両方）が2001年以降毎年馬券に絡んでおり今年も狙い目とする。5位は過去5年すべて圏外で、1995年以降連対がなく馬連・馬単では消し候補。指数下ひと桁が「0」の馬が3頭以上いればそのうち1頭以上が3着内、1位が指数70台なら3連系の軸に向くとの法則も紹介。指数自体は前日発表のため、この時点で個別の馬名は出ていない。",
+   "bets": null,
+   "source": "https://www.nikkansports.com/keiba/news/202612100000937.html"
+  },
+  {
+   "name": "デイリースポーツ 登録馬発表",
+   "type": "新聞",
+   "published": "2026/12/06",
+   "marks": {},
+   "honmei": null,
+   "reason": "JRAが登録馬19頭を発表。無傷3連勝でデイリー杯2歳Sを制したブラッドバローズが無敗のG1制覇を目指し、同じく3連勝で京王杯2歳Sを勝ったブルージェイ、新潟2歳Sを勝ったレッチュベルクと無敗の重賞勝ち馬がそろう。武豊と新コンビのトウシンマジック、デイリー杯で1番人気2着のシェフザーデ、1800mで連勝した萩S勝ち馬イッペイ、サウジアラビアRC2着のサトノハクマイを素質馬として紹介。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/12/06/0021110637.shtml"
+  },
+  {
+   "name": "サンスポ 登録馬発表",
+   "type": "新聞",
+   "published": "2026/12/06",
+   "marks": {},
+   "honmei": null,
+   "reason": "19頭がエントリー。デイリー杯2歳S覇者で3戦3勝のブラッドバローズ、京王杯2歳Sを制し3戦無敗のブルージェイ、新潟2歳Sで無傷2連勝のレッチュベルク、同レース2着のトウシンマジックを主な登録馬として挙げる。1着賞金は8000万円。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261206-OHXKU7RS7JFDZH7YWRRMZBXNVU/"
+  },
+  {
+   "name": "サンスポ 1週前追い切り・栗東/美浦の談話",
+   "type": "新聞",
+   "published": "2026/12/09",
+   "marks": {},
+   "honmei": null,
+   "reason": "ブラッドバローズは松山騎手騎乗のCW3頭併せで6F83秒9－11秒6、重い馬場でも最後まで動けたと鞍上が合格点。イッペイはオープン馬に1馬身遅れたが、行きたがるのを抑えながら負荷をかけられたと松永幹師。シェフザーデは岩田望騎手でCW6F82秒9－11秒2の1馬身先着、野中師は上積みありと話す。カレンハウは6走目でも疲れがないと柴田師。ラスゲアードは北村友騎手がギアチェンジの上手さと1回使った上積みを強調。ディープリメンバーの四位師はデキ申し分なし、ティフォシの宮地師は重い坂路でも動けるのは能力と評価。美浦ではサトノハクマイが戸崎騎手でW6F82秒1－11秒4、馬なりで1馬身抜け出し「GⅠでも楽しみ」。ボーデコールの津村騎手はマイルも心配なしとし、右回りも問題ないと話す。ロンドンガーズはゲートの出に問題なし。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261209-32JIME5I6VO3DN5PJG4UZBR3KI/"
+  },
+  {
+   "name": "サンスポ ブルージェイ1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/09",
+   "marks": {},
+   "honmei": null,
+   "reason": "美浦Wで2馬身ほど追走し、雨で重い馬場の中6F81秒9－11秒9で内から1馬身先着。加藤征師は前回の1週前より軽く感じ、全体の負荷もかかったとし、テンションも前回より抑えが利いていると順調ぶりを強調。すごく切れる馬ではないが丈夫で疲れないのが長所で、距離は勝ち鞍のある1500mから100m延びるだけと不安視していない。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261209-JBTUP45G3ZKRDFJIHE4A56FZ2E/"
+  },
+  {
+   "name": "サンスポ レッチュベルク1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/09",
+   "marks": {},
+   "honmei": null,
+   "reason": "新潟2歳S以来となるレッチュベルクは田辺騎手騎乗で美浦W6F81秒2－11秒8、2歳オープン馬と併入。久保田師は長めから負荷をかけ、これでもう一段階状態が上がってくると期待。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261209-W7SKJNL5BRKZDB6WF37UAIMWRU/"
+  },
+  {
+   "name": "スポニチ レッチュベルク1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "Wで3馬身追走し、しまい強めで6F81秒2－11秒8の併入。久保田師はしまいにもう少しと前置きしつつ、重い馬場で全体時計は速くゴール後も長く伸ばしたので「シャキッとしてくる」と合格点。牧場からいい雰囲気のまま戻り、余裕を持って勝ってきているので楽しみと好勝負を期待。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048049000c.html"
+  },
+  {
+   "name": "スポニチ ブラッドバローズ1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "松山騎手騎乗で3馬身先行する古馬2勝クラスを追い、6F83秒9－11秒6で併入。鞍上は重い馬場でも最後まで動けたと評価し、道中我慢でき上がり3F33秒台も使えるので逃げにはこだわらないと話す。デビューからマイル戦を逃げて3連勝と底を見せていない。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048051000c.html"
+  },
+  {
+   "name": "デイリースポーツ ブラッドバローズ1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "栗東CWで3馬身先行した古馬に外から並びかけて併入。松山騎手は悪い馬場でも最後まで動いたと納得の表情で、3戦すべて逃げ切りだが「枠と並びを見て考えたい」と、逃げにはこだわらない考えを示した。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/12/10/0021120704.shtml"
+  },
+  {
+   "name": "スポニチ 1週前追い切り・追ってひと言",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "イッペイの松永幹師はマイルなら周りも速く、前ほど行きたがらないのではと見る。カレンハウの柴田師はスピードがあるぶん1600mが持つかが課題。シェフザーデの野中師は阪神の方が走りやすいと話し、ティフォシの宮地師はレースセンスが良く舞台は気にならないとする。ディープリメンバーの四位師はコース的にも楽しみ、ブルージェイの加藤征師は体重のある助手で1F11秒9なら十分と評価。ボーデコールの津村騎手は落ち着いて折り合いがついたと話し、ラスゲアードの北村友騎手は2週続けて凄く良いと好感触。ロンドンガーズの前川師は馬を怖がる面があり、マイルに延ばして逃げたいと明言。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
+  },
+  {
+   "name": "サンスポ トウシンマジック1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/10",
+   "marks": {},
+   "honmei": null,
+   "reason": "新潟2歳S2着以来のトウシンマジックは美浦Wで3馬身先行する古馬を一杯に追い、5F67秒0－11秒3で2馬身先着。秋本師は気を抜く癖があるためゴール後まで追ったとし、体重は変わらないが筋肉がつき、放牧先の北海道でも乗り込んで立ち上げはスムーズと順調ぶりを話す。レースは武豊騎手が騎乗予定。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261210-S7DWDVX4ONIR5LC5IMD44ULZ6Q/"
+  },
+  {
+   "name": "スポニチ トウシンマジック1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/11",
+   "marks": {},
+   "honmei": null,
+   "reason": "Wで3馬身追走から直線内へ入り、一杯に追われて3馬身先着と迫力ある動き。G1に初めて管理馬を送る秋本師は、やめてしまう面があるのでゴール過ぎまで追ったと説明し、十分にいい動きでもう一段階上がると好感触。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/11/kiji/20261211s00004000035000c.html"
+  },
+  {
+   "name": "デイリースポーツ トウシンマジック1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/11",
+   "marks": {},
+   "honmei": null,
+   "reason": "渋った美浦Wを内から追走し、最後1Fを強めに追われて3馬身半先着（6F85秒9－11秒3）。秋本師は約4カ月ぶりでも乗り込みは十分で、筋肉がついて馬体に張りもあると状態面に自信を見せた。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/12/11/0021125010.shtml"
+  },
+  {
+   "name": "サンスポ レッドレヴェリー1週前追い切り",
+   "type": "新聞",
+   "published": "2026/12/11",
+   "marks": {},
+   "honmei": null,
+   "reason": "カトレアS（ダート）7着のレッドレヴェリーは栗東芝コースで馬なり5F70秒7－13秒1、併せた未勝利馬にクビ差遅れ。武幸師は前走後の方が馬に張りが出て状態は良く、コース形態が合いそうなので使う、少し時計がかかれば、と話す。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261211-E5MXPD5JXROUZLIGCCMAADZJUQ/"
+  },
+  {
+   "name": "サンスポ 週刊Gallop 朝日杯FS特集の告知",
+   "type": "新聞",
+   "published": "2026/12/11",
+   "marks": {},
+   "honmei": null,
+   "reason": "マイル戦3戦3勝のブラッドバローズ、無傷3連勝中のブルージェイ、サウジアラビアRCで首差2着のサトノハクマイなど実力伯仲と紹介。誌面では血統・データの分析と予想家の予想を掲載（記事内に印はなし）。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261211-TRYONI5ERBDPNMYRK7P254ZRU4/"
+  },
+  {
+   "name": "デイリースポーツ デイリー杯2歳S勝利後の談話",
+   "type": "新聞",
+   "published": "2026/11/15",
+   "marks": {},
+   "honmei": null,
+   "reason": "ブラッドバローズはデイリー杯2歳Sで好スタートからハナに立ち、前半3F35秒5のマイペースで脚をため、3/4馬身差でしのいで無傷3連勝。陣営は戦前、決め手を生かすプランも考えていた。杉山晴師は様子を見ながら朝日杯FSになると表明し、松山騎手は「G1でも楽しみ」と話した。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/11/15/0021036062.shtml"
+  },
+  {
+   "name": "デイリースポーツ 2歳次走報（11/5）",
+   "type": "新聞",
+   "published": "2026/11/05",
+   "marks": {},
+   "honmei": null,
+   "reason": "萩Sを未勝利から連勝で制したイッペイは浜中騎手とのコンビで朝日杯FSへ。京都の未勝利戦を勝ち上がったディープリメンバーも同レースへ向かうと報じた。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml"
+  },
+  {
+   "name": "デイリースポーツ 2歳次走報（11/26）",
+   "type": "新聞",
+   "published": "2026/11/26",
+   "marks": {},
+   "honmei": null,
+   "reason": "新潟2歳S覇者レッチュベルクは21日に帰厩し、田辺騎手とのコンビで朝日杯FSへ。京王杯2歳Sを勝ったブルージェイは引き続きルメール騎手で朝日杯FSに出走すると、25日にキャロットクラブが発表。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml"
+  },
+  {
+   "name": "スポニチ ブレイクソロの次走報",
+   "type": "新聞",
+   "published": "2026/12/03",
+   "marks": {},
+   "honmei": null,
+   "reason": "ベゴニア賞2着のブレイクソロはR.キング騎手とのコンビで朝日杯FSへ。斎藤誠師は前走は負けたが競馬の内容は良かったと話す。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/03/kiji/20261203s00004048184000c.html"
+  },
+  {
+   "name": "サンスポ R.キング騎手の短期免許来日",
+   "type": "新聞",
+   "published": "2026/12/04",
+   "marks": {},
+   "honmei": null,
+   "reason": "英国出身・豪州拠点のR.キング騎手が12月に短期免許で来日予定で、朝日杯FSではブレイクソロに騎乗予定。今年1〜2月の短期免許では16勝を挙げている。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261204-MJA6GLUGC5M5NJ2FDGQRJ62464/"
+  },
+  {
+   "name": "デイリースポーツ 2歳次走報（12/4）",
+   "type": "新聞",
+   "published": "2026/12/04",
+   "marks": {},
+   "honmei": null,
+   "reason": "ベゴニア賞2着のブレイクソロは短期免許で来日予定のキング騎手で朝日杯FSへ向かうと報じた。",
+   "bets": null,
+   "source": "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml"
+  },
+  {
+   "name": "競馬ラボ 出馬表（想定騎手）",
+   "type": "AI/データ",
+   "published": "2026/12/13",
+   "marks": {},
+   "honmei": null,
+   "reason": "登録19頭の想定騎手と近走。ブラッドバローズ＝松山、ブルージェイ＝ルメール、レッチュベルク＝田辺、イッペイ＝浜中、サトノハクマイ＝戸崎、シェフザーデ＝岩田望、トウシンマジック＝武豊、ティフォシ＝M.デムーロ、ブレイクソロ＝キング、ボーデコール＝津村、ラスゲアード＝北村友、ディープリメンバー＝古川吉、カレンハウ＝松若、ロンドンガーズ＝斎藤、レゾルーティオ＝西村淳、ホウキフジ＝原、ニシノフランケン＝幸。フィリオソラーレとレッドレヴェリーは騎手未定。フルゲート18頭に19頭が登録しており、1頭は出走できない。",
+   "bets": null,
+   "source": "https://www.keibalab.jp/db/race/202612200911/"
+  }
+ ],
+ "odds": {},
+ "odds_fetched_at": null,
+ "weather": {
+  "forecast": "数値予報（Open-Meteo、12/13夜時点）では、20日（日）の阪神競馬場付近は雨で、未明から夕方まで降る予報（日降水量の予測43mm、最高気温14度前後）。週の途中も14日（月）と17日（木）に雨の予報。1週間先の予報で変わる可能性が大きく、天気は推定。",
+  "track_condition": null,
+  "note": "予報どおり当日に雨が続けば、良馬場は難しく稍重〜重まで悪化する可能性がある（推定）。馬場状態はまだ決まっていない。13日（日）の阪神JFは良馬場で1分33秒3だった。",
+  "source": "https://open-meteo.com/（阪神競馬場付近の数値予報）",
+  "updated_at": "2026-12-13 20:40 JST"
+ },
+ "pace_forecast": {
+  "leaders": [
+   "ブラッドバローズ",
+   "ロンドンガーズ",
+   "ブルージェイ",
+   "レゾルーティオ",
+   "ティフォシ",
+   "シェフザーデ"
+  ],
+  "expected_pace": "M",
+  "comment": "阪神外回り芝1600m・2歳G1・登録19頭（フルゲート18頭）。逃げ候補はデビューから3戦すべて逃げ切りのブラッドバローズだが、松山騎手は「逃げにはこだわらない」「枠と並びを見て考えたい」と話しており、控える形もありうる。ロンドンガーズの陣営はマイルに延ばして逃げたいと明言しており、もみじSを逃げ切ったスピードでハナを主張する可能性が高い（推定）。ブルージェイは京王杯2歳Sで2→1番手の積極策、レゾルーティオは未勝利を逃げ切り、ティフォシ・シェフザーデ・カレンハウ・サトノハクマイ・ディープリメンバー・ラスゲアードも好位でレースをしてきた。イッペイは未勝利で逃げたが、陣営はマイルなら前ほど行きたがらないと見ている。レッチュベルク・トウシンマジック・ボーデコールは中団、フィリオソラーレ・ブレイクソロ・ニシノフランケンは中団より後ろからになりそう。ハナを主張するのがロンドンガーズ1頭なら前半800m 46〜47秒台の平均ペース、ブラッドバローズも行けば速い流れになる（推定）。過去10年は好位から抜け出した馬が7勝しており、枠順確定後に見直す。",
+  "sources": [
+   "https://www.keibalab.jp/db/race/202612200911/",
+   "https://www.daily.co.jp/umaya/news/2026/12/10/0021120704.shtml",
+   "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048051000c.html",
+   "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html",
+   "https://www.nikkansports.com/keiba/news/202612100000993.html"
+  ]
+ },
+ "trends": [
+  "開催: 2014年から阪神芝1600m（外回り）で行われ、2024年のみ京都開催。今年は阪神に戻って2年目。",
+  "人気: 過去10年で1番人気は1着4回・2着1回・3着3回・着外2回、2番人気は1着2回・2着4回・3着1回・着外3回と上位人気が堅い。勝ち馬はすべて7番人気以内で、10番人気以下は3着2回だけ。",
+  "前走: 勝ち馬10頭中9頭が前走1着（残る1頭もデイリー杯2歳S2着）。デイリー杯2歳S組とサウジアラビアRC組が各3勝で、3着内30頭のうち14頭がこの2レースから。京王杯2歳S組は2着3回・3着1回で勝ちなし。",
+  "前走距離: 前走1600m組が8勝。1400m組は3着内7頭いるが勝ったのは2020年グレナディアガーズだけ、1800m以上組はドウデュースの1勝。",
+  "キャリア: 勝ち馬10頭中7頭がキャリア2戦。新馬勝ち直後（キャリア1戦）の馬は3着3回で勝ちなし。",
+  "枠（阪神の9回）: 1枠が1着3回・2着2回・着外10回で3着内率33.3%とトップ。6枠・7枠は未勝利、8枠は1着1回・着外20回で3着内率4.8%と外枠が苦戦。",
+  "脚質: 4コーナー4番手以内の先行馬が7勝。逃げ馬は2着1回・3着1回で勝ちなし、後方からの追込は2着2回・3着1回まで。2着には中団から差してきた馬が多い。",
+  "ペース・時計: 2019〜2023年は前半800m 45秒2〜46秒3の速い流れで、勝ち時計は1分32秒3〜1分33秒9。2025年は1分33秒2。",
+  "所属: 2020年から関西馬が6連勝中（関東馬の最後の勝利は2019年サリオス）。"
+ ],
+ "track_bias": "今週末の馬場はまだ決まっていない（未確定）。参考になる先週12/12〜13の阪神芝はいずれも良馬場。13日の阪神JF（外回り1600m）は前半800m 47.4秒・後半800m 45.9秒の落ち着いた流れで1分33秒3。1枠1番ジーティーマイカが7→7番手から上がり33.4秒で抜け出し、2着シルバーウィルは14→13番手から上がり33.1秒、3着プルヴィナルは5→5番手、逃げたルークウォームは4着と、中団からの差しが決まった。同日7R（1勝クラス、外回り1600m）は前半800m 46.2秒で1分33秒2、7→7番手の6枠12番が勝ち、15→13番手の8枠17番が上がり33.7秒で2着と外枠の差しも届いた。12日のリゲルS（外回り1600m）は前半800m 46.3秒で1分32秒4の速い時計、8→7番手の5枠10番が差し切り、2番手の馬が2着、逃げ馬は6着。先週の外回りは中団で脚をためた馬が優勢だった。今週は14日（月）・17日（木）、さらに週末にも雨の予報があり、馬場が渋れば先週の傾向から変わる可能性がある。",
+ "track_bias_sources": [
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050411",
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050407",
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050311"
+ ],
+ "sources": [
+  "https://www.sanspo.com/race/article/general/20261213-U6NNXJJZ2JD7VE5ISXNOSZDOAY/",
+  "https://www.nikkansports.com/keiba/news/202612100000993.html",
+  "https://www.nikkansports.com/keiba/news/202612100000937.html",
+  "https://www.daily.co.jp/umaya/news/2026/12/06/0021110637.shtml",
+  "https://www.sanspo.com/race/article/general/20261206-OHXKU7RS7JFDZH7YWRRMZBXNVU/",
+  "https://www.sanspo.com/race/article/general/20261209-32JIME5I6VO3DN5PJG4UZBR3KI/",
+  "https://www.sanspo.com/race/article/general/20261209-JBTUP45G3ZKRDFJIHE4A56FZ2E/",
+  "https://www.sanspo.com/race/article/general/20261209-W7SKJNL5BRKZDB6WF37UAIMWRU/",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048049000c.html",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048051000c.html",
+  "https://www.daily.co.jp/umaya/news/2026/12/10/0021120704.shtml",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html",
+  "https://www.sanspo.com/race/article/general/20261210-S7DWDVX4ONIR5LC5IMD44ULZ6Q/",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/11/kiji/20261211s00004000035000c.html",
+  "https://www.daily.co.jp/umaya/news/2026/12/11/0021125010.shtml",
+  "https://www.sanspo.com/race/article/general/20261211-E5MXPD5JXROUZLIGCCMAADZJUQ/",
+  "https://www.sanspo.com/race/article/general/20261211-TRYONI5ERBDPNMYRK7P254ZRU4/",
+  "https://www.daily.co.jp/umaya/news/2026/11/15/0021036062.shtml",
+  "https://www.daily.co.jp/umaya/news/2026/11/05/0021001066.shtml",
+  "https://www.daily.co.jp/umaya/news/2026/11/26/0021073229.shtml",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/03/kiji/20261203s00004048184000c.html",
+  "https://www.sanspo.com/race/article/general/20261204-MJA6GLUGC5M5NJ2FDGQRJ62464/",
+  "https://www.daily.co.jp/umaya/news/2026/12/04/0021101059.shtml",
+  "https://www.keibalab.jp/db/race/202612200911/",
+  "https://www.sanspo.com/race/article/general/20261213-2EHC2JNSVNESLKI4PMNI25772A/",
+  "https://www.keibalab.jp/db/race/202612200911/past.html",
+  "https://www.keibalab.jp/db/race/202512210911/past.html",
+  "https://www.keibalab.jp/db/race/201612180911/",
+  "https://www.keibalab.jp/db/race/201712170911/",
+  "https://www.keibalab.jp/db/race/201812160911/",
+  "https://www.keibalab.jp/db/race/201912150911/",
+  "https://www.keibalab.jp/db/race/202012200911/",
+  "https://www.keibalab.jp/db/race/202112190911/",
+  "https://www.keibalab.jp/db/race/202212180911/",
+  "https://www.keibalab.jp/db/race/202312170911/",
+  "https://www.keibalab.jp/db/race/202412150811/",
+  "https://www.keibalab.jp/db/race/202512210911/",
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050411",
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050407",
+  "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050311",
+  "https://open-meteo.com/"
+ ]
+}
