@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "note": "自動作成。調査メモはクラウドの Claude が追記する",
+  "races": [
+    {
+      "race_id": "202609050510",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202606050510",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202607040511",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202609050511",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    },
+    {
+      "race_id": "202606050511",
+      "horses": [],
+      "pace": "",
+      "sources": []
+    }
+  ]
+}
