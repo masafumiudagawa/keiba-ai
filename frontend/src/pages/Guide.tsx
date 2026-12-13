@@ -62,6 +62,37 @@ export default function Guide() {
         ['間隔・昇級・距離', '前走からの日数（中◯週・◯か月ぶり）、前走より格上のレースか（昇級・降級）、芝ダの替わり、距離の増減、近5走で一番速い上がり3ハロン。'],
       ]} />
 
+      <div className="card overflow-hidden">
+        <div className="px-4 py-2.5 bg-ink-950 text-white text-sm font-black">4-2. WIN5の「データ込み◯%」の中身と確からしさ</div>
+        <div className="p-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+          <p><b>計算式</b>：勝率 ∝ exp( 1.03 × log(オッズの勝率) ＋ Σ 重み × 特徴 )。オッズを土台にして、13個の特徴で少しだけ上下させる仕組みです。特徴はレース内で標準化（平均0・ばらつき1）しています。</p>
+          <table className="w-full text-[11px]">
+            <thead className="text-slate-400"><tr><th className="text-left font-normal">特徴（近5走から）</th><th className="text-right font-normal">重み</th></tr></thead>
+            <tbody className="divide-y divide-slate-100 font-mono">
+              {([['キャリア（出走数）', 0.109], ['先行力（1コーナーの位置）', 0.090], ['着差の成績（新しい走・同じ条件ほど重く）', -0.090], ['騎手（リーディング上位）', -0.062], ['枠（外ほど＋）', 0.046], ['芝ダが同じ走の最高成績', 0.036], ['先行力×前に行く馬の多さ', -0.027], ['上がり3ハロン', 0.026], ['休み明け（150日以上）', -0.026], ['同じ距離で勝ったことあり', -0.025], ['前走のクラス差', 0.021], ['近3走の人気', 0.017], ['斤量', -0.001]] as const).map(([k, w]) => (
+                <tr key={k}><td className="py-0.5 font-sans">{k}</td><td className={`text-right ${w > 0 ? 'text-emerald-700' : 'text-rose-600'}`}>{w > 0 ? '+' : ''}{w.toFixed(3)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-[11px] text-slate-500">重みが小さいのは、オッズにすでに同じ情報が入っているためです。「着差の成績」「騎手」がマイナスなのは、成績の良い馬・有名騎手の馬はオッズで買われすぎる分を、少し戻しているという意味です（能力が低いという意味ではありません）。WIN5対象の1,340レースで学習しました。</p>
+          <p><b>確からしさ（過去1,340レース・学習に使っていない回で予測して確認）</b></p>
+          <table className="w-full text-[11px]">
+            <thead className="text-slate-400"><tr><th className="text-left font-normal">表示された勝率</th><th className="text-right font-normal">頭数</th><th className="text-right font-normal">実際に勝った割合（データ込み）</th><th className="text-right font-normal">（オッズのみ）</th></tr></thead>
+            <tbody className="divide-y divide-slate-100 font-mono">
+              {[['2〜5%', '4,430', '3.5%', '3.4%'], ['5〜10%', '3,400', '7.1%', '7.2%'], ['10〜15%', '1,822', '12.0%', '11.5%'], ['15〜20%', '1,121', '18.4%', '19.2%'], ['20〜30%', '959', '24.8%', '24.8%'], ['30〜40%', '374', '31.0%', '32.5%'], ['40%以上', '223', '46.2%', '46.7%']].map(r => (
+                <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`py-0.5 ${i ? 'text-right' : 'font-sans'}`}>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className="list-disc pl-4 space-y-1">
+            <li>「20%」と出た馬は実際に約20〜25%勝っていて、<b>%の大きさそのものは信用できます</b>。ただし、オッズのみでもほぼ同じ精度です。</li>
+            <li>データ込みがオッズより3割以上高い馬（緑）：オッズ7.4%・データ込み10.1% → <b>実際8.9%</b>（257頭）。3割以上低い馬（赤）：オッズ7.2%・データ込み4.6% → <b>実際6.2%</b>（260頭）。</li>
+            <li>つまり緑・赤の<b>向きはやや当たっているが、ずれの大きさは言いすぎ</b>（本当はオッズとデータ込みの中間くらい）。頭数が少なく、偶然と区別できる差ではありません。</li>
+            <li>全体の精度（勝ち馬に付けた確率）は、オッズのみ −2.0791、データ込み −2.0806 で、<b>データ込みのほうがわずかに悪い</b>結果でした。</li>
+          </ul>
+        </div>
+      </div>
+
       <Section title="5. 成績画面" rows={[
         ['AI', 'レース前に作った「結論の資金配分プラン」をそのとおり買った場合の収支。レース後に書き換えません。'],
         ['自分', '記録した馬券（画面で入力したもの・購入済みとして保存したもの）の収支。'],
