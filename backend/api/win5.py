@@ -141,6 +141,8 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
     legs, probs, shares, fixed = [], [], [], []
     def load_leg(rid):
         """1レース分を netkeiba から取る（5レースを並行で取って待ち時間を短くする）"""
+        lab = (card.get("labels") or [""] * 5)[ids.index(rid)] if rid in ids else ""
+        venue = re.match(r"\D+", lab).group(0) if re.match(r"\D+", lab) else ""
         sh = w5.fetch_shutuba(rid)
         od = w5.fetch_odds(rid)
         odds = {h: o for h, o in od["odds"].items() if not sh["horses"].get(h, {}).get("scratched")}
@@ -153,7 +155,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
         except Exception:
             winner = None
         mp0, v = w5.race_probs(odds)                     # オッズだけの勝率（印なし）
-        info = {}
+        info, prof = {}, {}
         try:
             pa = wd.fetch_past(rid)
             for h in odds:
@@ -162,6 +164,11 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
                 info[h] = wd.score_horse(pa["horses"].get(h, {"past": []}), pa["cond"],
                                          sh["horses"].get(h, {}).get("jockey", ""), int(m.group(1)) if m else None,
                                          card.get("date") or now.strftime("%Y-%m-%d"))
+                try:
+                    prof[h] = wd.horse_profile(pa["horses"].get(h, {"past": []}), pa["cond"], venue,
+                                               card.get("date") or now.strftime("%Y-%m-%d"))
+                except Exception:
+                    prof[h] = {}
             dday = card.get("date") or now.strftime("%Y-%m-%d")
             hs_ = {h: {**pa["horses"].get(h, {"past": []}), "jockey": sh["horses"].get(h, {}).get("jockey", "")} for h in odds}
             fp, dp = wd.model_probs(mp0, hs_, pa["cond"], dday)       # 学習済みモデル（オッズ＋データ）
@@ -171,13 +178,13 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
             cond = pa["cond"]
         except Exception:
             dp, fp, cond = {}, {}, {}
-        return sh, od, odds, winner, mp0, v, info, dp, fp, cond
+        return sh, od, odds, winner, mp0, v, info, dp, fp, cond, prof
 
     with ThreadPoolExecutor(max_workers=5) as ex:
         loaded = list(ex.map(load_leg, ids))
     g1s = [_g1_overlay(rid) for rid in ids]
     for i, rid in enumerate(ids):
-        sh, od, odds, winner, mp0, v, info, dp, fp, cond = loaded[i]
+        sh, od, odds, winner, mp0, v, info, dp, fp, cond, prof = loaded[i]
         base = fp if (basis == "blend" and fp) else mp0
         p = dict(base)
         for h, m_ in mk[i].items():
@@ -204,7 +211,7 @@ def _compute(budget, marks, objective, min_er, basis, hedge, date):
                 "weight": sh["horses"].get(h, {}).get("weight", ""),
                 "odds": odds[h], "pop": pop[h], "prob": p[h], "share": v[h], "value": p[h] / max(v[h], 1e-9),
                 "market_prob": mp0[h], "data_prob": (fp or dp).get(h), "recent": info.get(h, {}).get("recent", ""),
-                "notes": info.get(h, {}).get("notes", []),
+                "notes": info.get(h, {}).get("notes", []), "profile": prof.get(h, {}),
                 "expert": _merge_g1(_find_expert(research.get(rid, {}).get("horses", []), h, sh["horses"].get(h, {}).get("name", "")),
                                     g1s[i].get(_norm_name(sh["horses"].get(h, {}).get("name", "")))), "past": info.get(h, {}).get("past", []), "mark": mk[i].get(h, ""),
             } for h in sorted(odds, key=lambda h: -p[h])],

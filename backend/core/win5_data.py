@@ -168,7 +168,55 @@ def score_horse(h: dict, cond: dict, jockey: str, weight_diff: int | None, today
         (f"{r['rank']}着" if r['rank'] else "中止・除外") + (f"({r['margin']:.1f}秒差)" if r["margin"] is not None and r["rank"] != 1 else "")
         for r in past[:3])
     return {"score": s, "notes": notes, "recent": recent,
-            "past": [{k: r[k] for k in ("date", "venue", "rank", "class_name", "surface", "distance", "pop", "margin", "last3f")} for r in past[:5]]}
+            "past": [{k: r.get(k) for k in ("date", "venue", "rank", "class_name", "surface", "distance", "field", "pop", "jockey", "margin", "last3f", "passing")} for r in past[:5]]}
+
+
+def _rec(runs: list) -> str:
+    """着順の内訳「1着-2着-3着-着外」"""
+    rk = [r["rank"] for r in runs]
+    return f"{rk.count(1)}-{rk.count(2)}-{rk.count(3)}-{sum(1 for x in rk if x is None or x > 3)}"
+
+
+def horse_profile(h: dict, cond: dict, venue: str, today: str) -> dict:
+    """WIN5画面の判断材料。近5走（出馬表の過去走欄）だけから作る：
+    脚質（1コーナーの位置の平均）、今回と同じ芝ダ・距離帯・競馬場での成績、前走からの間隔、距離・クラスの変化"""
+    past = h.get("past", [])[:5]
+    out: dict = {"kg": h.get("kg"), "runs": len(past)}
+    pos = [(r["passing"][0] - 1) / max(r["field"] - 1, 1) for r in past if r.get("passing") and r.get("field")]
+    if pos:
+        m = sum(pos) / len(pos)
+        out["style"] = "逃げ" if m < 0.1 else "先行" if m < 0.35 else "差し" if m < 0.7 else "追込"
+        out["pos_avg"] = round(m, 2)
+        out["led"] = sum(1 for r in past if r.get("passing") and r["passing"][0] == 1)
+    if not past:
+        return out
+    sf, dist = cond.get("surface"), cond.get("distance") or 0
+    same_sf = [r for r in past if r["surface"] == sf]
+    same_d = [r for r in same_sf if dist and r["distance"] and abs(r["distance"] - dist) <= 200]
+    same_v = [r for r in past if venue and r["venue"].startswith(venue)]
+    out["rec_surface"] = {"n": len(same_sf), "rec": _rec(same_sf)} if same_sf else None
+    out["rec_dist"] = {"n": len(same_d), "rec": _rec(same_d)} if same_d else None
+    out["rec_venue"] = {"n": len(same_v), "rec": _rec(same_v)} if same_v else None
+    out["rec_all"] = _rec(past)
+    try:
+        out["gap_days"] = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(past[0]["date"], "%Y-%m-%d")).days
+    except ValueError:
+        pass
+    last = past[0]
+    if last.get("distance") and dist:
+        out["dist_change"] = dist - last["distance"]
+    if last.get("surface") and sf and last["surface"] != sf:
+        out["surface_change"] = f"{last['surface']}→{sf}"
+    lv_last, lv_now = _class_level(last.get("class_name", "")), cond.get("level")
+    if lv_now is not None and last.get("class_name"):
+        out["class_change"] = "昇級" if lv_now > lv_last + 0.4 else "降級" if lv_now < lv_last - 0.4 else "同格"
+    f3 = [r["last3f"] for r in past if r.get("last3f")]
+    if f3:
+        out["best3f"] = min(f3)
+    mg = [(-r["margin"] if r["rank"] == 1 else r["margin"]) for r in past[:3] if r.get("margin") is not None and r["rank"]]
+    if mg:
+        out["margin_avg3"] = round(sum(mg) / len(mg), 2)
+    return out
 
 
 def _soft(scores: dict, k: float) -> dict:
