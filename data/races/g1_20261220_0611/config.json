@@ -1,0 +1,44 @@
+{
+  "id": "g1_20261220_0611",
+  "auto": true,
+  "grade": "G1",
+  "trends": {
+    "age_bias": {
+      "2": 15,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "style_bias": {
+      "nige": 5,
+      "senko": 6,
+      "sashi": 6,
+      "oikomi": 3
+    },
+    "gate_bias": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "gate_bias_note": "調査中",
+    "pace_tendency": "balanced"
+  },
+  "race_type": "jra",
+  "name": "朝日杯FS",
+  "date": "2026-12-20",
+  "venue": "阪神",
+  "netkeiba_race_id": "202609050611",
+  "distance": 1600,
+  "surface": "芝",
+  "course_type": "右・外回り",
+  "post_time": "15:40",
+  "field_size": 18
+}
