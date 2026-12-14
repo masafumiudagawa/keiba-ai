@@ -1,6 +1,58 @@
 {
- "updated_at": "2026-12-13 20:40 JST",
+ "updated_at": "2026-12-14 20:40 JST",
  "experts": [
+  {
+   "name": "サンスポ 1週前 関係者談話",
+   "type": "新聞",
+   "published": "2026/12/14",
+   "marks": {},
+   "honmei": null,
+   "reason": "18頭の陣営談話。ブラッドバローズの松山騎手は逃げにこだわらず、フルゲートなので枠と並びを見て決めたいと話す。ブルージェイの加藤征師はスピードと小回りの利く脚を評価しつつ、距離は「あと100メートルなら」と1600mにやや慎重。カレンハウの柴田師はスピードはメンバー上位で距離が鍵、シェフザーデの野中師は前走の坂の下りでバランスを崩したとし阪神の方が走りやすいと見る。レッチュベルクの久保田師は初の右回りも気にしていないと話し、サトノハクマイの戸崎騎手はテンションが上がっていない点を好材料に挙げた。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/"
+  },
+  {
+   "name": "サンスポ レース展望",
+   "type": "新聞",
+   "published": "2026/12/14",
+   "marks": {},
+   "honmei": null,
+   "reason": "無敗の重賞馬3頭が中心。ブラッドバローズは3戦とも逃げながら道中でためが利き、控える競馬もできそうと評価する一方、馬群に入ったときは未知とする。ブルージェイはクローバー賞で控える競馬ができており初マイルもこなせそう、ひと叩きで上向き。レッチュベルクは流れが速くなったときが課題だが、瞬発力勝負ならまとめて負かす場面もあると見る。トウシンマジックは仕掛けひとつで逆転も。シェフザーデ・イッペイ・サトノハクマイ・カレンハウ・ボーデコールが続く。",
+   "bets": null,
+   "source": "https://www.sanspo.com/race/article/general/20261214-ELJFTOAM4FMZTJQAZQ2Z7TU36I/"
+  },
+  {
+   "name": "スポニチ G1データ王",
+   "type": "AI/データ",
+   "published": "2026/12/14",
+   "marks": {
+    "レッチュベルク": "◎"
+   },
+   "honmei": "レッチュベルク",
+   "reason": "過去10年の傾向から実績・キャリア・前走ステップ・前走人気・前走4角位置の5項目（各20点）で採点。キャリア2戦（今回3戦目）が1着7回と好成績、前走4角2〜4番手が1着7回で、4角先頭は勝ちなし。最高はレッチュベルク95点、シェフザーデ90点、ブルージェイとトウシンマジックが80点。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/14/kiji/20261214s00004048023000c.html"
+  },
+  {
+   "name": "スポニチ 朝日杯FS展望",
+   "type": "新聞",
+   "published": "2026/12/13",
+   "marks": {},
+   "honmei": null,
+   "reason": "経験とレース内容から主役はブラッドバローズ。3連勝はスピードの違いでハナに立っただけで、控えても問題ないとの見方。レッチュベルクは上がり32.8秒の決め手、ブルージェイは1F延長が課題だがクローバー賞の内容なら対応可能とする。サトノハクマイ、トウシンマジック、ボーデコールが続く。",
+   "bets": null,
+   "source": "https://www.sponichi.co.jp/gamble/news/2026/12/13/kiji/20261213s00004048329000c.html"
+  },
+  {
+   "name": "騎手の負傷情報",
+   "type": "新聞",
+   "published": "2026/12/13",
+   "marks": {},
+   "honmei": null,
+   "reason": "レッチュベルクに騎乗予定の田辺騎手が、12/13中山のカペラSで他馬の斜行の影響を受けて落馬し、右肩と右足を負傷したとJRAが発表。朝日杯FSの騎乗可否は12/14時点で未発表。",
+   "bets": null,
+   "source": "https://news.netkeiba.com/?no=352020&pid=news_view"
+  },
   {
    "name": "サンスポ 朝日杯FSの注目点（データ）",
    "type": "AI/データ",
@@ -245,11 +297,11 @@
  "odds": {},
  "odds_fetched_at": null,
  "weather": {
-  "forecast": "数値予報（Open-Meteo、12/13夜時点）では、20日（日）の阪神競馬場付近は雨で、未明から夕方まで降る予報（日降水量の予測43mm、最高気温14度前後）。週の途中も14日（月）と17日（木）に雨の予報。1週間先の予報で変わる可能性が大きく、天気は推定。",
+  "forecast": "数値予報（Open-Meteo、12/14夜時点）では、20日（日）の阪神競馬場付近は雨で、日降水量の予測は約36mm（降水確率95%）、最高気温8度前後と冷え込む予報。前日19日（土）も小雨（約2mm）、17日（木）にも雨（約8mm）の予報。6日先の予報で変わる可能性が大きく、天気は推定。",
   "track_condition": null,
   "note": "予報どおり当日に雨が続けば、良馬場は難しく稍重〜重まで悪化する可能性がある（推定）。馬場状態はまだ決まっていない。13日（日）の阪神JFは良馬場で1分33秒3だった。",
   "source": "https://open-meteo.com/（阪神競馬場付近の数値予報）",
-  "updated_at": "2026-12-13 20:40 JST"
+  "updated_at": "2026-12-14 20:40 JST"
  },
  "pace_forecast": {
   "leaders": [
@@ -328,6 +380,11 @@
   "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050411",
   "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050407",
   "https://www.daily.co.jp/umaya/race/result.shtml?race_id=202609050311",
-  "https://open-meteo.com/"
+  "https://open-meteo.com/",
+  "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
+  "https://www.sanspo.com/race/article/general/20261214-ELJFTOAM4FMZTJQAZQ2Z7TU36I/",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/14/kiji/20261214s00004048023000c.html",
+  "https://www.sponichi.co.jp/gamble/news/2026/12/13/kiji/20261213s00004048329000c.html",
+  "https://news.netkeiba.com/?no=352020&pid=news_view"
  ]
 }

@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-12 20:08",
+  "checked_at": "2026-12-14 20:08",
   "g1": [
     {
-      "id": "g1_20261213_0411",
-      "name": "阪神JF",
-      "date": "2026-12-13",
+      "id": "g1_20261220_0611",
+      "name": "朝日杯FS",
+      "date": "2026-12-20",
       "post_time": "15:40",
-      "netkeiba_race_id": "202609050411",
-      "entries": 18,
-      "draw_fixed": true,
+      "netkeiba_race_id": "202609050611",
+      "entries": 19,
+      "draw_fixed": false,
       "research": {
         "horses_": true,
         "experts": true,
@@ -17,19 +17,7 @@
       }
     }
   ],
-  "win5": [
-    {
-      "date": "2026-12-12",
-      "race_ids": [
-        "202606050310",
-        "202607040310",
-        "202609050311",
-        "202606050311",
-        "202607040311"
-      ],
-      "researched_legs": 5
-    }
-  ],
-  "fetched_ok": 7,
+  "win5": [],
+  "fetched_ok": 6,
   "fetch_failed": 4
 }
