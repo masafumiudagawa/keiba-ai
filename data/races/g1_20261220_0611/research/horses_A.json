@@ -106,16 +106,28 @@
     "partner": "3頭併せ。3歳2勝クラスのロイドウェバーを追いかけて併入",
     "eval": "重い馬場で全体時計は目立たないが、終いの反応は上々と伝えられた。松山騎手が騎乗"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "1週前に騎乗した松山騎手は、道中のリズムが良く、緩い馬場でも最後までしっかり動けていたと好感触。脚質については逃げにこだわらず、枠順と他馬の出方を見て決めると話している。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": "4F 56.1",
+    "last1f": 12.7,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "4F56秒1-40秒5-26秒2-12秒7(日刊は4F56秒7と報道)。外ラチ寄りをスムーズに加速し、荒れた馬場でも低い重心で加速ラップ。1週前にCWの3頭併せでしっかり追っており、今週は調整程度。"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "杉山晴師は4戦目なのでやり過ぎないようにしたと説明し、馬場が悪く負荷は抑えたが、終いは「ケロッとしていた」と状態の良さを強調。「十分に仕上がっている」「時計は目立たなくても動きは良かった」と自信を見せる。1週前に騎乗した松山騎手は緩い馬場でも最後までしっかり動けたと好感触で、脚質は逃げにこだわらず枠順と並びを見て決める方針。田中助手もハナにはこだわらないとしている。",
    "body_weight_note": "前走デイリー杯は462kg(+4)。新馬460kg→野路菊S458kg(連闘)→462kgと大きな変動なし",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/10/0021120704.shtml",
-    "https://tospo-keiba.jp/breaking_news/78724"
+    "https://tospo-keiba.jp/breaking_news/78724",
+    "https://www.sanspo.com/race/article/general/20261216-OZB4H5Q5N5IK3NQNYMOBU3XR24/",
+    "https://www.chunichi.co.jp/article/1354079",
+    "https://news.yahoo.co.jp/articles/03984b829d6a792b014cf56d4d507544fa869bd5",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/15/kiji/20261214s00004048322000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は松山弘平騎手で継続の見込み(1週前追い切りにも騎乗)",
@@ -234,17 +246,28 @@
     "partner": "2歳未勝利レッドマウロアと併せて、直線内から1馬身先着",
     "eval": "折り合いがつき、ゴール前で追われると反応良く伸びたと報じられた"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "加藤征師は今のところ順調とし、前走時より落ち着いている点を歓迎。体が軽く感じられ、何より丈夫で疲れを見せないと評価している。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦W",
+    "time": "6F 83.8",
+    "last1f": 12.0,
+    "style": "馬なり",
+    "partner": "未勝利レッドマウロアを2馬身追走し、直線並びかけて併入",
+    "eval": "6F83秒8(5F68秒4-53秒2-38秒4)-12秒0。道中どんどん加速し、ラスト1Fは鞍上が抑えて余力残しのフィニッシュ。1週前に6F81秒9で負荷をかけており、最終は仕上げの確認。"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "加藤征師はラスト1Fはあえてセーブしたとし、レース前に消耗させない狙いを説明。前走からの大きな変化はないが、使うごとに落ち着きが増している点を何より評価。静かな気性で輸送の心配はなく、多少の道悪はむしろ歓迎との見方。1週前の時点でも、丈夫で疲れを見せない点を強調していた。",
    "body_weight_note": "3戦すべて460kgで、体重の増減なし",
    "sources": [
     "https://www.chunichi.co.jp/article/1351127",
     "https://umanity.jp/racedata/race_newsdet.php?nid=11883866",
-    "https://tospo-keiba.jp/breaking_news/78735"
+    "https://tospo-keiba.jp/breaking_news/78735",
+    "https://www.sanspo.com/race/article/general/20261216-JLBBR6Z3UJJMRNTFCQB5KWYYDQ/",
+    "https://www.chunichi.co.jp/article/1354084",
+    "https://news.yahoo.co.jp/articles/3c305270fa558aef44435a32e479eb9fa6875cb8"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は前走に続きC.ルメール騎手(報道)",
@@ -336,15 +359,28 @@
     "partner": "2歳未勝利スナークルーベンスを5馬身追走し、内から1馬身先着",
     "eval": "重馬場を苦にせず、ラスト1F 11.2秒は当日の上位で、上位の中では6F時計も最速と報じられた。岩田望騎手が騎乗"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "1週前に騎乗した岩田望騎手は、新馬戦の内容の強さに触れ、まだ幼さは残るが持っているものはありそうと素質を評価。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": "4F 55.1",
+    "last1f": 12.5,
+    "style": "馬なり(推定)",
+    "partner": "単走",
+    "eval": "4F55秒1-40秒7-25秒0-12秒5。指示どおりの時計で、リズム良くスピードに乗る鋭い脚さばき。テンションも上がっておらず、サンスポは状態面は前走以上と評価。1週前にCWで負荷をかけ、今週は整える程度。"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "野中師は1週前のCWで心臓はできており、今週は坂路4F55秒前後の予定どおりと満足。獣医からも心肺機能の高さを評価されたという。まだ粗削りだが走りのバランスに成長を感じ、体幹が強く阪神の坂は合いそうと期待。小林助手は使いつつ体調が上向き、テンションも許容範囲とし、前重心で京都の下りに乗り切れなかった前走からコース替わりはプラスとみている。",
    "body_weight_note": "新馬・デイリー杯ともに454kgで増減なし",
    "sources": [
-    "https://news.yahoo.co.jp/articles/cb45c8ff9006e14ac5b1b727e0e9e3f4dd33488f"
+    "https://news.yahoo.co.jp/articles/cb45c8ff9006e14ac5b1b727e0e9e3f4dd33488f",
+    "https://www.sanspo.com/race/article/general/20261216-TZXALGZKLNKERIR7XRLUIGJ35A/",
+    "https://news.yahoo.co.jp/articles/89ef9f8c0be839ef01fcfa11612564df4c60041d",
+    "https://news.yahoo.co.jp/articles/b877470e106d588a4bbb4781547d2f56791e227f",
+    "https://news.yahoo.co.jp/articles/68169de1142ba3e03cda588c2d8d82edf2862bf9",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/15/kiji/20261214s00004048320000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は新馬戦で勝たせた岩田望来騎手に戻る見込み(1週前追い切りに騎乗、報道)",
@@ -434,16 +470,28 @@
     "partner": "2歳オープンのキャピタルストーンを3馬身追走し、直線内から併入(先着と伝えた媒体もある)",
     "eval": "速めのラップを刻み、しまい強めに追われて上々の全体時計。田辺騎手が騎乗"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "久保田師は最後の伸びにもう少し欲しい面はあるとしつつ、全体時計の速さを評価し、これでシャキッとしてくるのではと1週前として合格点。ゴール後も1〜2コーナーまで走り続けた点を成長と捉え、牧場から良い雰囲気で戻り、右回りの追い切りでも左右差は感じないと話している。",
-   "body_weight_note": "新馬・新潟2歳Sともに478kg",
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦W",
+    "time": "6F 84.7",
+    "last1f": 11.8,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "6F84秒7-68秒3-52秒9-38秒0-11秒8。馬場の大外を回って単走で加速。輸送を考慮して抑えめの内容ながら、自ら前に出ようとする気配があり終いもしっかり。"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "久保田師は気持ちが乗ってきたので単走にしたとし、「十分な動き」と評価。夏より馬がしっかりし、調教を重ねるごとに落ち着きが出て心身のバランスが整ってきたと成長を実感。当日は多少のプラス体重になりそうで、右回りは未経験なだけ、輸送も新潟で問題なかったと不安を否定。田辺騎手の落馬負傷で坂井騎手に乗り替わり、坂井騎手の騎乗はレース当日が初めてになる。",
+   "body_weight_note": "新馬・新潟2歳Sともに478kg。陣営は当日多少のプラス体重を見込む",
    "sources": [
     "https://www.chunichi.co.jp/article/1351128",
-    "https://tospo-keiba.jp/breaking_news/78725"
+    "https://tospo-keiba.jp/breaking_news/78725",
+    "https://www.sanspo.com/race/article/general/20261216-YXXSZ4N75NOITOOZJJKMTONFLY/",
+    "https://www.daily.co.jp/umaya/news/2026/12/16/0021140021.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048314000c.html",
+    "https://news.yahoo.co.jp/articles/7018d985b27ea15db29440198a7d65e8deaf5bca"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は坂井瑠星騎手に乗り替わり。予定していた田辺騎手が12/13のカペラSで落馬し、鎖骨骨折と久保田師が明かした（12/15）。坂井騎手は最終追い切りに乗れず、レース当日が初騎乗になる見込み",
@@ -525,7 +573,27 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": "2026/12/09",
+    "course": "美浦W",
+    "time": "7F 95.2",
+    "last1f": 11.7,
+    "style": "強め(ゴール前仕掛け)",
+    "partner": "単走",
+    "eval": "重馬場で7F95秒2-6F80秒2-3F37秒1-11秒7。2週前(W6F85秒8-11秒9)から全体時計を大きく短縮し、長めから終いの反応を確かめる内容。終いの反応にやや物足りなさを指摘する声もある"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "朝日杯FSは回避し、12/19中山のひいらぎ賞(1勝クラス・芝1600m)に向かう方向と報じられており、朝日杯FSへ向けた最終追い切りの報道はない。陣営は前走で課題となった折り合い面を重視し、自分のリズムで走らせることを優先して調整している。",
+   "body_weight_note": "前走サウジアラビアRCは休み明けで496kg(+12)。太め残りとされ、絞れてくるかが焦点",
+   "sources": [
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11884013",
+    "https://news.yahoo.co.jp/articles/cf8f25cc8c7dd8ce107819854537e29bf296a809"
+   ],
+   "updated_at": "2026-12-16 JST"
+  },
   "notes": [
    "次走はひいらぎ賞(12/19中山・1勝クラス・芝1600m)が本線で、朝日杯FSは選択肢の一つと報じられている。朝日杯FSでの騎手は未定",
    "収得賞金400万円。登録19頭のうち400万円の馬が9頭おり、全頭が出走を表明すれば残り8枠を抽選で争う形になる(推定)",
