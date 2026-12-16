@@ -76,16 +76,30 @@
     "course": "美浦W",
     "time": "6F 82.1-36.8",
     "last1f": 11.4,
-    "style": null,
+    "style": "馬なり",
     "partner": "ジーネキング(3歳2勝クラス)を1馬身半追走し、直線は内から1馬身先着",
     "eval": "戸崎騎手が騎乗。年長の2勝クラス馬を相手に内から伸びて先着し、手応えも良好"
    },
-   "trainer_comment": "1週前追い切りに騎乗した戸崎騎手は「動きは申し分ない」と好感触。サウジアラビアロイヤルC後は放牧に出し、レースの約1か月前に帰厩させて朝日杯FSを目指す計画と斎藤誠師が話していた。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦坂路",
+    "time": "4F 52.6-38.7-25.0",
+    "last1f": 11.8,
+    "style": "馬なり",
+    "partner": "3頭併せの最後方から運び、僚馬2頭と併入(ゴール後は瞬時にかわす)",
+    "eval": "うなるような手応えで直線鋭く伸び、馬なりで4F52秒台・ラスト11秒8の好時計。師が「やりすぎなくらい」と話すほど動けており、1週前のW好内容から順調に上積み"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "斎藤誠師は最終追い切り後、手応え十分で馬なりでも時計が出ており、中間も順調で調子はさらに上向いていると強調。輸送や渋った馬場もこなせるとし、完成度の高さからG1でも楽しみと意欲。田中助手も馬体の張りの良さと完成度を評価し、1週前に騎乗した戸崎騎手も「動きは申し分ない」と好感触だった。",
+   "body_weight_note": "体重の数字は未発表。田中助手は馬体の張りが良いと話している",
    "sources": [
     "https://www.chunichi.co.jp/article/1351129",
-    "https://news.netkeiba.com/?no=346369&pid=news_view"
+    "https://news.netkeiba.com/?no=346369&pid=news_view",
+    "https://www.sanspo.com/race/article/general/20261216-QKKD3ETUONIK7NNDITMRLWZRJA/",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048308000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は戸崎圭太騎手の予定(1週前追い切りにも騎乗)。前走に続く騎乗",
@@ -177,13 +191,29 @@
     "partner": "タリエシン(6歳2勝クラス)を追走し、内から先着(着差は2馬身〜3馬身半と報道で差あり)",
     "eval": "佐々木騎手が騎乗。渋った馬場で最後は強めに追われて年長馬を突き放した。気を抜く癖があるためゴール板を過ぎても追う内容で、乗り込み量は十分"
    },
-   "trainer_comment": "開業初年度でG1初挑戦の秋本師は、いい追い切りができたとし、これでもう一段階上がってくれればと期待。筋肉がついて馬体に張りがあり、約4か月ぶりでも状態面に自信をのぞかせる。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦坂路",
+    "time": "4F 55.2-39.9-26.1",
+    "last1f": 12.7,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "輸送を考慮した控えめな内容で、直線の反応を確かめる程度。軽快にラップを刻み、促されるとスムーズに加速。1週前にWでしっかり負荷をかけており、仕上げは整った印象"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "秋本師は今週の追い切りを直線の反応を確認する程度とし、動きは良かったと納得。体重は前走と同じくらいだが体付きは良くなり、ここまで問題なく順調と話す。先週しっかり追った分気合が乗っているとし、開業初年度で初のG1挑戦に緊張しつつも、新コンビの武豊騎手に期待を寄せている。",
+   "body_weight_note": "秋本師によると体重は前走時と同程度だが、体付きは良化。筋肉がつき馬体に張りが出ている",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/11/0021125010.shtml",
     "https://news.netkeiba.com/?no=351636&pid=news_view",
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11883944"
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11883944",
+    "https://www.sanspo.com/race/article/general/20261216-MB5RG7HZAZNB5GK2OOOJZFUZTE/",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048311000c.html",
+    "https://news.yahoo.co.jp/articles/6f0081b5c26047eacc5229e45cb1e1994d997d80",
+    "https://news.yahoo.co.jp/articles/61ff455a01873d4166cbb0bf680b338d918f74de"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は武豊騎手との新コンビの予定(デイリー報道)。前2走はJ.コレット騎手",
@@ -356,12 +386,28 @@
     "partner": "ハワイアンティアレ(オープン)と併せ、1馬身遅れ",
     "eval": "重い馬場で一杯に追われて年長オープン馬に遅れたが、騎乗者は動けていて上積みもあるとの見立て"
    },
-   "trainer_comment": "松永幹師はオープン馬にやや遅れたものの、しっかり走れて動きは良かったと評価。前走は我慢して勝ったとし、マイルなら周りも速く、そこまで行きたがらないのではと距離短縮での折り合い改善に期待。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": "6F 82.8-68.2-53.5-38.3",
+    "last1f": 11.7,
+    "style": "終い軽く仕掛け",
+    "partner": "ドラゴン(古馬3勝クラス)を3〜5馬身先行し併入",
+    "eval": "先行して後ろから来る相手にしっかり反応し、ラスト1Fで並ばれてから少し仕掛けられて併入。中日スポーツは7F99秒4と報道。ラスト1Fは見出しで11秒5とする報道もあるが本文表記は11秒7。重い馬場で遅れた1週前からは良化"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "松永幹師は予定通りの追い切りができ、後ろからの相手にもしっかり反応したと評価。大きく変わった感じはないものの一戦ごとに力をつけているとし、1週前はもうひとつだったがこのひと追いで変わってきそうとの見立て。マイル起用は騎手の進言もありワンターンのコース形態を重視したもので、流れる方が競馬はしやすいと期待。",
+   "body_weight_note": "松永幹師によると馬体重の数字は大きく変わっていないが、使いながら力をつけている",
    "sources": [
     "https://news.netkeiba.com/?no=351514&pid=news_view",
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11884147"
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11884147",
+    "https://www.sanspo.com/race/article/general/20261216-P3SEZ5GIYBNZ3BKAUPLDNE7IBQ/",
+    "https://news.yahoo.co.jp/articles/371945890b8540dc1ef23d60fa5e8b66bd2e23d4",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048305000c.html",
+    "https://www.daily.co.jp/umaya/news/2026/12/16/0021140019.shtml"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は浜中俊騎手の予定(デイリー報道)。新馬戦以外の5戦で手綱を取っている",
@@ -531,12 +577,26 @@
     "partner": null,
     "eval": "馬なりで6F79秒台の好時計。最後は強めに動けて、使い込んでいる割に疲れは見られないとの陣営評価"
    },
-   "trainer_comment": "柴田師はしっかり動けていて良かったとし、6戦目になるが疲れもなく、気持ちのフレッシュさも保てていると状態の良さを強調。一方で1600mの距離が持つかどうかは課題との趣旨も話している。",
+   "final": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "最終追い切りの時計・内容は確認できず。15日(火)は坂路でキャンター調整(4F65秒2・ラスト15秒0)を行ったと報じられており、最終追いは16日以降に実施の見込み(推定)"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "柴田卓師は1週前のCW6F79秒台について、無理をせずに良い時計が出てしっかり負荷をかけられたと評価。6戦目でも疲れはなく気持ちの新鮮さも保てており、レースを多く経験したことがプラスになっていると話す。陣営は良い状態をキープできているとする一方、1600mの距離が持つかは課題との認識。",
+   "body_weight_note": null,
    "sources": [
     "https://news.yahoo.co.jp/articles/296d520a9248463b370a5afeaad79d7fd312c5f5",
-    "https://news.netkeiba.com/?no=351514&pid=news_view"
+    "https://news.netkeiba.com/?no=351514&pid=news_view",
+    "https://www.radionikkei.jp/keiba_article/news/post_39306.html",
+    "https://tospo-keiba.jp/breaking_news/78958"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は未確定。前走の松山騎手はブラッドバローズに騎乗予定(1週前追い切りに騎乗)のため乗り替わりになる見込み(推定)",
@@ -626,13 +686,29 @@
     "partner": null,
     "eval": "直線で追われてラスト11秒3の鋭い伸び。JRAの馬診断でも目立つ動きと評価"
    },
-   "trainer_comment": "騎乗した津村騎手は、落ち着いたまま無駄に力まず折り合いがつき、最後の反応も良く、うまく調整できていると評価。柄崎師は10月の勝利後、マイルでも楽しみとして朝日杯FSを目標にしてきた。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦W",
+    "time": "6F 82.8-37.8",
+    "last1f": 11.8,
+    "style": "馬なり",
+    "partner": "カフェラジェム(3歳1勝クラス)を約9馬身追走し、内から同入(3頭併せとする報道もあり)",
+    "eval": "最後方でじっくり折り合い、直線は馬なりのまま内を通って併入。追えばまだ伸びる余力を残した内容。1週前のW追い、13日(日)の坂路4F54秒5-11秒5と負荷をかけてきており、仕上がりは良好"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "柄崎師は最終追い切りを「申し分ない動き」とし、折り合いも我慢も利いていたと評価。前走のスローペースで折り合えたことと今回の落ち着きぶりから精神面の成長を感じており、初のマイルも前走の走りからいけると手応え。初の関西輸送も新潟遠征や牧場との往復で経験があり気にしていないとし、ここを目標に順調にきたと仕上がりに自信。1週前に騎乗した津村騎手も最後の反応の良さを評価していた。",
+   "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=351514&pid=news_view",
     "https://www.jra.go.jp/keiba/g1/afs/horse.html",
-    "https://www.daily.co.jp/umaya/news/2026/10/24/0020962261.shtml"
+    "https://www.daily.co.jp/umaya/news/2026/10/24/0020962261.shtml",
+    "https://www.chunichi.co.jp/article/1354056",
+    "https://news.yahoo.co.jp/articles/9e1424399819f9873bc674888ed80bfc366ee760",
+    "https://www.sanspo.com/race/article/general/20261216-PG43HKBWPJN2VEGMLAR7NJJZQE/",
+    "https://www.daily.co.jp/umaya/news/2026/12/16/0021140023.shtml"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は津村明秀騎手で継続(柄崎師が発表)。2戦とも同騎手",
