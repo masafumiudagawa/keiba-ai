@@ -69,14 +69,39 @@
    }
   ],
   "training": {
-   "trainer_comment": "斎藤誠師は、前走のベゴニア賞は出し抜けを食った形の2着と振り返り、大型馬ながら小回りの利く脚も使える点を評価している。",
+   "week_before": {
+    "date": "2026/12/09",
+    "course": "美浦坂路（重）",
+    "time": "4F 56.6",
+    "last1f": 12.9,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "重い馬場で軽めの単走。全体は控えめで、ラスト1Fで加速した内容（時計は一部報道ベースのため推定）"
+   },
+   "final": {
+    "date": "2026/12/16",
+    "course": "美浦坂路",
+    "time": "4F 54.3",
+    "last1f": 12.2,
+    "style": "馬なり",
+    "partner": "フレキシブル（古馬2勝クラス）を2馬身半追走して併入",
+    "eval": "新コンビの横山武騎手が騎乗。軽快な脚取りで馬なりのまま54秒3-12秒2、古馬相手に楽々と併入。癖のなさと最後の反応の良さを鞍上が評価"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "キング騎手が騎乗できなくなり横山武騎手との新コンビに（斎藤誠師）。最終追いに乗った横山武騎手は、想像以上に体が大きく乗りやすい、癖がなくコントロールしやすい、最後の反応も良く「何も言うことない」と好感触で、折り合い面も問題なしとした。1週前時点で斎藤誠師は、前走ベゴニア賞は出し抜けを食った形の2着で、脚元が良くなりウッドで追えるようになって状態が上向いたと話し、大型馬ながら小回りの利く脚も使える点を評価。",
+   "body_weight_note": "大型馬。横山武騎手は「想像以上に体が大きい」とコメント",
    "sources": [
-    "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/"
+    "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
+    "https://www.sanspo.com/race/article/general/20261216-PVFZG6KQZ5PNPD4HV4HP5JTKBA/",
+    "https://www.nikkansports.com/keiba/news/202612160000929.html",
+    "https://www.daily.co.jp/umaya/navi/2026/12/14/0021136212.shtml",
+    "https://www.next-group.co.jp/https:/www.next-group.co.jp/blog/%E6%9C%9D%E6%97%A5%E6%9D%AFfs2026%EF%BD%9C1%E9%80%B1%E5%89%8D%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E5%85%A819%E9%A0%AD%E5%BE%B9%E5%BA%95%E5%88%86%E6%9E%90%EF%BC%81%E6%B3%A8%E7%9B%AE%E3%81%AE2%E9%A0%AD/"
    ],
-   "updated_at": "2026-12-14 20:40 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
-   "鞍上はレイチェル・キング騎手の予定(短期免許は12/12〜12/22)。2戦騎乗した斎藤新騎手から乗り替わり",
+   "鞍上は横山武騎手（予定していたR.キング騎手が騎乗できなくなり変更）。2戦騎乗した斎藤新騎手から乗り替わり",
    "ローテ: ベゴニア賞から中2週。関西への長距離輸送と右回りはいずれも初めて",
    "血統: 父コントレイル×母ミスドバウィ(父Dubawi)。母は同じ斎藤誠厩舎で4勝、兄ソウテンもオープン入り。血統を知る厩舎が高く評価しているとJRAの馬紹介でも触れられている",
    "馬体重560kgの大型馬。2戦とも東京の芝1600mで、阪神外回りの直線の長さには対応できそう(推定)。急坂は未経験",
@@ -135,11 +160,27 @@
     "partner": null,
     "eval": "北村友騎手が騎乗。6Fは控えめでラスト1Fを11秒台にまとめた内容"
    },
-   "trainer_comment": null,
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": "5F 69.0",
+    "last1f": 11.9,
+    "style": null,
+    "partner": "併せ馬",
+    "eval": "北村友騎手が騎乗。ゴール前で気合を付けられると鋭く伸び、5F69秒0-11秒9。2週前・1週前に続きしまいの反応が良い"
+   },
+   "trend": "平行（好調キープ）",
+   "grade": "B",
+   "trainer_comment": "長谷川師は最終追い後、視線に余裕があり余分なところがとれた、メンタル面も変わらず良い雰囲気と説明。フィジカルには幼さが残り成長の余地もあるが、所々でセンスの良さを見せており「2戦目でのG1、十分楽しみ」とコメント。新馬戦は2番手から上がり最速の脚で「テン良し、中良し、しまい良し」、ポエティックフレア産駒ながら切れがあり阪神外回りも問題ないと評価。1週前に騎乗した北村友騎手は、活気があってギアチェンジが上手、先週・今週と引き続き凄くいいと話した。",
+   "body_weight_note": "新馬戦を使って体が締まってきた（長谷川師）",
    "sources": [
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882"
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882",
+    "https://www.nikkansports.com/keiba/news/202612160000931.html",
+    "https://www.nikkansports.com/keiba/news/202612150002079.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048312000c.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は北村友一騎手で継続の予定",
@@ -226,11 +267,16 @@
     "partner": "単走",
     "eval": "馬なりの単走でも6F82秒台。負荷は軽めで、軽く整えた内容"
    },
-   "trainer_comment": "四位師はサラッと単走で済ませたと説明。",
+   "final": null,
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "四位師は1週前（CW単走馬なり6F82秒6）について、単走で済ませたが調教で動く馬で状態は凄くいい、しまいはしっかりしておりコース的にも楽しみと話した。",
+   "body_weight_note": null,
    "sources": [
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882"
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は古川吉洋騎手の予定(2戦とも騎乗)",
@@ -371,11 +417,28 @@
    }
   ],
   "training": {
-   "trainer_comment": "前川師は、左回りの前走（京王杯2歳S）は右にモタれ気味だったとし、右回りに戻るのはプラスと見ている。",
+   "week_before": {
+    "date": "2026/12/09（推定）",
+    "course": "栗東Eコース（ダート）",
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "出遅れ癖の確認を兼ねてゲートから発進し、ペースを緩めてしまいだけ伸ばす内容"
+   },
+   "final": null,
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "前川師は、京王杯2歳S（8着）は発馬で内の馬を怖がり外へ逃げて力を出し切れなかったとし、少し右に張る癖があるので右回りの方が無難と歓迎。逃げた2戦は2戦2勝で「逃げた方がいい」と明言し、マイルは少し長いとしつつも距離延長で逃げたい考え。平井助手は放牧でリラックスし「一発を狙える状態」、両サイドに馬がいれば枠はどこでもよく、スピードがあるのでできれば良い馬場でと話した。",
+   "body_weight_note": "馬体重はあまり変わらないが、前走後の短期放牧で体は良くなっている（前川師）",
    "sources": [
-    "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/"
+    "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048307000c.html",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/15/kiji/20261214s00004048326000c.html",
+    "https://www.daily.co.jp/umaya/navi/2026/12/14/0021136212.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-14 20:40 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上は斎藤新騎手が想定されている(競馬ラボの想定)。過去4戦は松山・北村友・松山・三浦騎手",
@@ -492,14 +555,19 @@
     "time": "4F 55.9",
     "last1f": 13.3,
     "style": null,
-    "partner": null,
+    "partner": "ゲットザピーク（2歳未勝利）を1.3秒追走し、アタマ～クビ差遅れ",
     "eval": "重い馬場の坂路で時計は平凡だが、陣営は動きを評価"
    },
-   "trainer_comment": "宮地師は、坂路でよく動く馬ではないが、重い馬場でもこれだけ動けるのは能力があるからと話した。",
+   "final": null,
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "宮地師は1週前について、坂路でよく動く馬ではなく馬場も重かったが、その中でこれだけ動けるのは能力と評価。レースセンスが良く舞台は気にしないとしつつ、体はまだ緩くこれから良くなる馬とも話した。",
+   "body_weight_note": "体はまだ緩さが残る（宮地師、1週前時点）",
    "sources": [
-    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882"
+    "https://umanity.jp/racedata/race_newsdet.php?nid=11883882",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-13 JST"
+   "updated_at": "2026-12-16 JST"
   },
   "notes": [
    "鞍上はM.デムーロ騎手で継続の見込み(3戦とも騎乗)",
