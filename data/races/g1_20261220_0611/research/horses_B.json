@@ -577,18 +577,32 @@
     "partner": null,
     "eval": "馬なりで6F79秒台の好時計。最後は強めに動けて、使い込んでいる割に疲れは見られないとの陣営評価"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": null,
+    "last1f": null,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "Bコースを1周してから坂路を馬なりで単走。しまいをサッと伸ばす程度の確認で、ピッチ走法らしく回転の速い脚さばきは健在。時計は目立たないが、1週前にCW6F79秒台でしっかり負荷をかけており、仕上がりは悪くない"
+   },
    "trend": "平行",
    "grade": "B",
-   "trainer_comment": "柴田卓師は1週前のCW6F79秒台について、無理をせずに良い時計が出てしっかり負荷をかけられたと評価。6戦目でも疲れはなく気持ちの新鮮さも保てており、レースを多く経験したことがプラスになっていると話す。陣営は良い状態をキープできているとする一方、1600mの距離が持つかは課題との認識。",
+   "trainer_comment": "柴田卓師は最終追い切りについて、Bコースで体をほぐしてから坂路を単走・馬なりで上がり、リラックスと最終確認が目的だったと説明。コンスタントに使って心身とも成長しているとし、1週前のCW6F79秒台も無理なく良い時計が出たと評価する。体形はスピード型で、マイルへの距離延長に向けて前走からCWを長めに乗るなど実戦を想定したメニューを取り入れたと対策を明かした。カギは距離と多頭数で、5枠9番については内を立ち回りたいが雨予報もあり、やってみないと分からないとしている。",
    "body_weight_note": null,
    "sources": [
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048011000c.html",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://news.yahoo.co.jp/articles/296d520a9248463b370a5afeaad79d7fd312c5f5",
     "https://news.netkeiba.com/?no=351514&pid=news_view",
     "https://www.radionikkei.jp/keiba_article/news/post_39306.html",
     "https://tospo-keiba.jp/breaking_news/78958"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は未確定。前走の松山騎手はブラッドバローズに騎乗予定(1週前追い切りに騎乗)のため乗り替わりになる見込み(推定)",

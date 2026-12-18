@@ -267,16 +267,29 @@
     "partner": "単走",
     "eval": "馬なりの単走でも6F82秒台。負荷は軽めで、軽く整えた内容"
    },
-   "final": null,
-   "trend": "平行",
-   "grade": "C",
-   "trainer_comment": "四位師は1週前（CW単走馬なり6F82秒6）について、単走で済ませたが調教で動く馬で状態は凄くいい、しまいはしっかりしておりコース的にも楽しみと話した。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": null,
+    "last1f": null,
+    "style": "軽め",
+    "partner": "単走",
+    "eval": "4Fからテンションを上げない程度の単走でサラッと。直線入り口は抑え気味だったが、手綱を少し緩めるとスムーズに加速し、ゴール前の動きは1週前より良く見えた。調教駆けする馬なので、あえてセーブした調整"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "四位師は最終追い切りを半マイルからサラッと済ませたと説明。調教ではいくらでも動く馬なのでセーブ気味に調整したといい、心肺機能もすごくいい感じで、夏より体つきも良くなったと話す。メンバーは強いが分からない部分もあり、楽しみの方が大きいと前向き。大外の8枠18番には「仕方ないね」としつつ、雰囲気もコンディションも良いと期待を込めた。",
    "body_weight_note": null,
    "sources": [
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://umanity.jp/racedata/race_newsdet.php?nid=11883882",
     "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は古川吉洋騎手の予定(2戦とも騎乗)",
@@ -424,21 +437,35 @@
     "last1f": null,
     "style": null,
     "partner": null,
-    "eval": "出遅れ癖の確認を兼ねてゲートから発進し、ペースを緩めてしまいだけ伸ばす内容"
+    "eval": "出遅れ癖の確認を兼ねてゲートから発進し、1マイルを追う内容。ペースを緩めてしまいだけ伸ばし、余力を残して併走相手を突き放した"
    },
-   "final": null,
-   "trend": "平行",
-   "grade": "C",
-   "trainer_comment": "前川師は、京王杯2歳S（8着）は発馬で内の馬を怖がり外へ逃げて力を出し切れなかったとし、少し右に張る癖があるので右回りの方が無難と歓迎。逃げた2戦は2戦2勝で「逃げた方がいい」と明言し、マイルは少し長いとしつつも距離延長で逃げたい考え。平井助手は放牧でリラックスし「一発を狙える状態」、両サイドに馬がいれば枠はどこでもよく、スピードがあるのでできれば良い馬場でと話した。",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": "4F 51.9",
+    "last1f": 11.7,
+    "style": "馬なり",
+    "partner": "3頭併せで、先行した僚馬2頭を直線で内から抜き去る",
+    "eval": "4Fからリズム重視の3頭併せ。追いかけた分だけ途中のラップは速くなったが、馬なりのまま内から僚馬2頭を抜き去り4F51秒9・ラスト11秒7。隣の馬が口向きの悪さを見せた際に内へ逃げる怖がりな面を見せたものの、それ以外はスムーズで動きは軽快"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "前川師は最終追い切りについて、やりすぎないのがテーマで、追いかけた分ラップは速くなったが動きは良かったと満足。馬はしっかりしてきて状態は良く、課題は初めてのマイルで「微妙に距離が長い」点とする。京王杯2歳S（8着）は発馬で内の馬を怖がり外へ逃げたため力を出せず、逃げた2戦は2戦2勝なのでマイルでも逃げたい考え。外に膨れる面があるため3枠6番は「悪くない」と歓迎した。平井助手も放牧で体が良くなり「一発を狙える状態」と話している。",
    "body_weight_note": "馬体重はあまり変わらないが、前走後の短期放牧で体は良くなっている（前川師）",
    "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048038000c.html",
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-CRI7VGNRLZJUPDXHCFKZOBQUEQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
     "https://www.sponichi.co.jp/gamble/news/2026/12/16/kiji/20261215s00004048307000c.html",
     "https://www.sponichi.co.jp/gamble/news/2026/12/15/kiji/20261214s00004048326000c.html",
     "https://www.daily.co.jp/umaya/navi/2026/12/14/0021136212.shtml",
     "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は斎藤新騎手が想定されている(競馬ラボの想定)。過去4戦は松山・北村友・松山・三浦騎手",
@@ -558,16 +585,29 @@
     "partner": "ゲットザピーク（2歳未勝利）を1.3秒追走し、アタマ～クビ差遅れ",
     "eval": "重い馬場の坂路で時計は平凡だが、陣営は動きを評価"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": "僚馬との併せ馬（本番騎乗のM.デムーロ騎手が騎乗）",
+    "eval": "疲れを残さない程度の内容で、鞍上に感触をつかませた。フォームの見栄えは1週前より良くなったが、追い出してからの反応は渋めで、重い坂路でも鋭く反応した前走時と比べると物足りない"
+   },
    "trend": "平行",
    "grade": "C",
-   "trainer_comment": "宮地師は1週前について、坂路でよく動く馬ではなく馬場も重かったが、その中でこれだけ動けるのは能力と評価。レースセンスが良く舞台は気にしないとしつつ、体はまだ緩くこれから良くなる馬とも話した。",
+   "trainer_comment": "宮地師は最終追い切りを疲れを残さない程度にとどめ、M.デムーロ騎手に感触をつかんでもらったと説明。馬は良くなってきていて力を出せる仕上がりと話す。1週前は重い坂路で動けたことを能力と評価し、レースセンスが良いので舞台は問わないとする一方、体はまだ緩くこれから良くなる馬とも。4枠7番には「並びはいい」とし、普通に走れれば面白いと話している。",
    "body_weight_note": "体はまだ緩さが残る（宮地師、1週前時点）",
    "sources": [
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://umanity.jp/racedata/race_newsdet.php?nid=11883882",
     "https://www.sponichi.co.jp/gamble/news/2026/12/10/kiji/20261210s00004048052000c.html"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上はM.デムーロ騎手で継続の見込み(3戦とも騎乗)",

@@ -134,17 +134,32 @@
     "partner": "コスモクラウン(2歳未勝利)を0.5秒追走し内から併入",
     "eval": "馬なりのまま終いは11秒6までしっかり加速。全体時計は控えめだが脚取りに余裕があった"
    },
-   "final": null,
-   "trend": "平行",
-   "grade": "C",
-   "trainer_comment": "北出師は現状はマイルが合うイメージで、しまいはいい脚を使うと話している。前走の百日草特別は後方待機からスローで届かず5着で、初のマイルで流れに乗れるかがカギ(評価は",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": null,
+    "last1f": 11.2,
+    "style": "強め(推定)",
+    "partner": "アワジシマ(2歳未勝利)を4馬身追走し、直線は外から並びかけて4馬身先着",
+    "eval": "幸騎手が騎乗。しまいをビシッと追われ、直線のラップは11秒7-11秒2の好時計で相手を一気に突き放した。1週前に見せた行きたがる面も今回は出ず、柔らかいフットワークで長く脚を使えそうな動き"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "北出師は最終追い切りについて、併せた馬を目標にしまいをビシッとやってもらったと説明。1週前は行きたがる面があったが、今回はハミをかむところもなく良かったと満足げ。来週のホープフルSにも登録はあるが、現状は1600mくらいが合うとの見立てで、しまいはいい脚を使うと話す。1枠1番については、ゲートは速くなく二の脚もないので枠は気にしていなかったと對馬厩務員。",
    "body_weight_note": null,
    "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048016000c.html",
+    "https://news.netkeiba.com/?cid=60075&pid=column_view",
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
     "https://www.next-group.co.jp/https:/www.next-group.co.jp/blog/%E6%9C%9D%E6%97%A5%E6%9D%AFfs2026%EF%BD%9C1%E9%80%B1%E5%89%8D%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E5%85%A819%E9%A0%AD%E5%BE%B9%E5%BA%95%E5%88%86%E6%9E%90%EF%BC%81%E6%B3%A8%E7%9B%AE%E3%81%AE2%E9%A0%AD/",
     "https://www.keiba-jiku2.net/asahi-hai-futurity-stakes-2026-yosou/"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は報道ベースで未定。これまで亀田温心(2戦)、幸英明、横山武史が騎乗",
@@ -227,22 +242,36 @@
    "week_before": {
     "date": "2026/12/11",
     "course": "栗東坂路",
-    "time": "4F 70.5 (推定: 4F表記)",
+    "time": "4F 70.5(推定)",
     "last1f": 17.0,
     "style": "軽め",
     "partner": null,
     "eval": "中1週のため1週前は軽めの調整にとどめた。2週前(12/2)は栗東坂路4F53秒3・ラスト12秒7"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": null,
+    "last1f": null,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "中1週のため外ラチ沿いを1F15秒ペースでサッと上がるごく軽めの内容。脚さばきや気持ちの面に問題は見られないが、時計からは状態を判断しにくい"
+   },
    "trend": "平行",
    "grade": "C",
-   "trainer_comment": "高野師は中1週でも元気で、底を見せていない魅力で挑戦すると話している。ブリンカー着用後の変化と元気の良さに陣営は期待を寄せる(評価は",
+   "trainer_comment": "高野師は中1週なので軽めにやったと説明し、元気なことを確認できて出走できる状態、体調はいいと話す。新馬戦15着は動けていなかったこともあるが主因はメンタルとみており、ブリンカーを着けた前走で一変したのは効果があったと分析。それなりに力はあるので、いかに競馬に気を向かせるかがポイントとしている。7枠15番は「ジョッキーに任せるだけ」。",
    "body_weight_note": null,
    "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048021000c.html",
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
     "https://www.next-group.co.jp/https:/www.next-group.co.jp/blog/%E6%9C%9D%E6%97%A5%E6%9D%AFfs2026%EF%BD%9C1%E9%80%B1%E5%89%8D%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E5%85%A819%E9%A0%AD%E5%BE%B9%E5%BA%95%E5%88%86%E6%9E%90%EF%BC%81%E6%B3%A8%E7%9B%AE%E3%81%AE2%E9%A0%AD/"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は原優介騎手の想定。新馬戦はC.ルメール、未勝利勝ちは原優介",
@@ -359,19 +388,33 @@
     "partner": "ピカラ(古馬2勝クラス)を3馬身追走し2馬身先着",
     "eval": "西村淳騎手が騎乗。ゴールまでしっかり追われて古馬に先着し、1週前としては負荷・時計とも上々の内容"
    },
-   "final": null,
-   "trend": "上昇",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東坂路",
+    "time": "4F 56.3",
+    "last1f": 13.5,
+    "style": null,
+    "partner": "単走",
+    "eval": "1週前に古馬相手のCWでしっかり負荷をかけたため、今週はしまいだけ気を抜かせない程度で余力十分。手前を替えるのに手間取り、しまいは外へ流れるなどふらつく面もあった"
+   },
+   "trend": "平行",
    "grade": "B",
-   "trainer_comment": "坂口師は1週前を「しっかりやるスタイル」で行い動きは良かったとし、マイルは許容範囲でどんな競馬もできそうと自在性を評価。騎乗した西村淳騎手もデビュー前とは「全然違う」と成長を認めた。久保助手は心肺機能と体力、操縦性の高さを挙げ、約5カ月ぶりでも輸送のあった前走より上積みがありそうと話している(評価は",
+   "trainer_comment": "坂口師は最終追い切りについて、時計は必要ないと考えてしまいだけ気を抜かせないようにやったと説明。先週でいい感じに仕上がっており、集中力があって良かったと順調ぶりを強調する。予定していたサウジアラビアRCを態勢が整わず見送ったが「その影響はない」とし、レースセンスがありどんな競馬もできると自在性を評価。1週前に騎乗した西村淳騎手もデビュー前から大きく成長したと話している。",
    "body_weight_note": null,
    "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004000028000c.html",
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
     "https://www.chunichi.co.jp/article/1351586",
     "https://news.yahoo.co.jp/articles/7039c18c7380009cedd89317bdc4ad83065e702c",
     "https://news.yahoo.co.jp/articles/f3344c2443422a05796fd9b3f2e788dbb201101d",
     "https://www.nikkansports.com/keiba/news/202612140002163.html"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は報道ベースで未定。3戦とも違う騎手(西村淳也、北村友一、斎藤新)",
@@ -517,17 +560,31 @@
     "partner": "デュアルサイン(未勝利)と併せてクビ差遅れ",
     "eval": "ダートから芝に戻すにあたり、芝コースで併せ馬。時計は控えめ"
    },
-   "final": null,
-   "trend": "平行",
+   "final": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": "エデンヴァレー(2歳未勝利)と併せて1馬身先着",
+    "eval": "初コンビの吉村騎手が騎乗し、相手を寄せつけず先着。東京遠征明けなので強い負荷はかけていない。前向きさはあるが、ハミに頼った前のめりの走りで、芝G1に向けてはもう少し伸びやかさが欲しい"
+   },
+   "trend": "上昇",
    "grade": "C",
-   "trainer_comment": "武幸四郎師は1週前の芝コース併せ馬を「良かった」とし、前走後のほうが馬体に張りが出て状態は良いと話す。コース形態が合うとみて、少し時計のかかる馬場になれば、と期待している(評価は",
+   "trainer_comment": "武幸四郎師は東京遠征の後なので強い追い切りは必要ないと説明し、前走時より馬体に張りが出て見た目は良くなっていると評価。器用さがあまりないので阪神外回りのコース形態は合いそうだとし、新馬戦以来の芝については「やってみないとわからない」とも話す。8枠16番には、とにかく伸び伸び走らせたい、使うごとに良くなっていると期待している。",
    "body_weight_note": "前走カトレアS454kg(+2)、未勝利勝ち時452kg",
    "sources": [
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048034000c.html",
+    "https://news.netkeiba.com/?no=352377&pid=news_view",
+    "https://race.netkeiba.com/race/oikiri.html?race_id=202609050611",
+    "https://www.sanspo.com/race/article/general/20261218-3JYOCY4ASNBVJHNF6ZZJUUPXAQ/",
+    "https://www.sanspo.com/race/article/general/20261218-ZEK3WY2DJFMYRDO6O2POWRNQOQ/",
+    "https://news.netkeiba.com/?no=352433&pid=news_view",
     "https://umanity.jp/racedata/race_newsdet.php?nid=11884045",
     "https://www.sanspo.com/race/article/general/20261214-72LMAL2GARL43DJYEM3RQLQIQY/",
     "https://news.yahoo.co.jp/articles/45683562287e698c43036058cafde22b0881b72d"
    ],
-   "updated_at": "2026-12-16 JST"
+   "updated_at": "2026-12-18 JST"
   },
   "notes": [
    "鞍上は報道ベースで未定。前走はT.マーカンド、未勝利勝ちは鮫島克駿",
