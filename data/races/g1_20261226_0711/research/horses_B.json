@@ -1,0 +1,591 @@
+{
+ "キャピタルストーン": {
+  "profile": {
+   "sire": "サートゥルナーリア",
+   "dam_sire": "ディープインパクト",
+   "dam": "エバーミランダ",
+   "trainer": "久保田貴士 (美浦)",
+   "owner": "宇田豊",
+   "breeder": "社台ファーム",
+   "career": "通算 4戦2勝 (主な勝ち鞍: 2026アイビーS)。1着2回・2着2回・3着0回・着外0回、収得賞金1200万円",
+   "running_style": "先行",
+   "nakayama2000_record": "中山芝2000mは未出走。中山は芝1800mの未勝利戦(重馬場)で1戦1勝。芝2000mは未経験で、4戦すべて芝1800m(東京2回・福島1回・中山1回)。右回りは1着1回・2着1回",
+   "sources": [
+    "https://db.netkeiba.com/horse/2024105780/",
+    "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105780/57",
+    "https://www.jra.go.jp/keiba/tokubetsu/pdf/2026/hopeful.pdf",
+    "https://www.daily.co.jp/umaya/news/2026/11/28/0021082518.shtml"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/10/17",
+    "race_name": "アイビーS",
+    "grade": "L",
+    "venue": "東京",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 12,
+    "finish": 1,
+    "popularity": 11,
+    "jockey": "大野拓弥",
+    "time": "1:47.7",
+    "margin": "0.0",
+    "passing": "2-3-3",
+    "last3f": 33.8,
+    "last3f_rank": 4,
+    "pace": "S",
+    "pace_detail": "前半600m 35.8秒・1000m通過61.3秒、後半600m 34.0秒。ラップ12.7-11.3-11.8-12.5-13.0-12.4-11.6-11.1-11.3で、中盤に13.0秒まで緩む",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "11番人気の低評価。好位3番手で直線を向き、残り400mを過ぎて先頭に立つと、大外から上がり33.0秒で迫った1番人気コラリオンをクビ差しのいだ。中盤が緩んで前が有利な流れを生かした面はあるが、好位から長くしぶとく脚を使えた。コラリオンはのちに東スポ杯2歳Sで3着(オンユアマークスと0.3秒差)。",
+    "jockey_comment": "大野騎手は返し馬からすごく弾んでいたと振り返り、まだまだ伸びしろがありそうな走りと成長に期待した。",
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202604060920261017/13",
+     "https://www.daily.co.jp/umaya/news/2026/10/18/0020940607.shtml"
+    ]
+   },
+   {
+    "date": "2026/09/22",
+    "race_name": "2歳未勝利",
+    "grade": "未勝利",
+    "venue": "中山",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "重",
+    "field_size": 10,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "大野拓弥",
+    "time": "1:49.6",
+    "margin": "0.0",
+    "passing": "3-3-3-3",
+    "last3f": 37.0,
+    "last3f_rank": 1,
+    "pace": "H",
+    "pace_detail": "前半600m 36.4秒・1000m通過60.1秒、後半600m 37.5秒(重馬場)。ラップ12.2-12.4-11.8-11.7-12.0-12.0-12.0-12.4-13.1で、重馬場としては速い流れが続き最後の1Fは13.1秒かかった",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位3番手を追走し、直線で逃げ粘るドナリー(3kg軽い53kg)をアタマ差捕らえた。重馬場で前半から締まった流れの中、上がり最速の37.0秒。中山の急坂を重馬場で克服した点は今回に向けて好材料。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006202604070420260922/2B"
+    ]
+   },
+   {
+    "date": "2026/07/11",
+    "race_name": "2歳未勝利",
+    "grade": "未勝利",
+    "venue": "福島",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 14,
+    "finish": 2,
+    "popularity": 3,
+    "jockey": "大野拓弥",
+    "time": "1:47.8",
+    "margin": "0.2",
+    "passing": "2-4-4-2",
+    "last3f": 35.6,
+    "last3f_rank": 4,
+    "pace": "H",
+    "pace_detail": "前半600m 35.2秒・1000m通過59.9秒、後半600m 35.6秒",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位で運び、4コーナー2番手から粘ったが、1番人気レオンティウスに1馬身(0.2秒)差の2着。前半が速い流れを前で受けて残った内容で、着順通りの評価。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1003202602050320260711/43"
+    ]
+   },
+   {
+    "date": "2026/06/21",
+    "race_name": "2歳新馬",
+    "grade": "新馬",
+    "venue": "東京",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "稍重",
+    "field_size": 13,
+    "finish": 2,
+    "popularity": 5,
+    "jockey": "大野拓弥",
+    "time": "1:50.7",
+    "margin": "0.2",
+    "passing": "2-3-4",
+    "last3f": 34.0,
+    "last3f_rank": 3,
+    "pace": "S",
+    "pace_detail": "前半1000m 64.1秒のスロー、後半600m 34.1秒",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位から運んだが、スローで逃げたアヴィアトーレを捕まえられず1馬身1/4(0.2秒)差の2着。逃げ馬有利の展開で、5番人気としては上々。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202603060520260621/C4"
+    ]
+   }
+  ],
+  "training": {},
+  "notes": [
+   "鞍上は大野拓弥騎手で継続予定(デビューから4戦すべて騎乗)",
+   "ローテ: アイビーSから約2か月の間隔",
+   "コース: メンバーの中では数少ない中山芝の勝ち星(重馬場の1800m)があり、急坂への対応は確認済み。好位で運べる先行力は小回りの中山内回り向き(推定)",
+   "距離: 2000mは初めて。4戦すべて1800mで連対しており、安定感が武器",
+   "馬体: 430〜438kgと小柄。多頭数のG1で揉まれた時の対応が課題(推定)。5月9日生まれの遅生まれで、まだ成長の余地がある",
+   "血統: 父サートゥルナーリアはホープフルS・皐月賞と中山芝2000mのG1を2勝。母父ディープインパクト",
+   "出走順位: 収得賞金1200万円で出走馬決定順4位。出走は確実"
+  ],
+  "updated_at": "2026-12-19 JST"
+ },
+ "サトノセブンス": {
+  "profile": {
+   "sire": "キタサンブラック",
+   "dam_sire": "オルフェーヴル",
+   "dam": "クロンヌデトワール",
+   "trainer": "矢作芳人 (栗東)",
+   "owner": "里見治",
+   "breeder": "矢野牧場",
+   "career": "通算 2戦1勝 (主な勝ち鞍: 2026年12月 中京の2歳未勝利)。1着1回・2着0回・3着1回・着外0回、収得賞金400万円",
+   "running_style": "差し",
+   "nakayama2000_record": "中山芝2000mは未出走(中山コース自体が初めて)。芝2000mは中京の未勝利戦で1戦1勝(左回り)",
+   "sources": [
+    "https://db.netkeiba.com/horse/2024105106/",
+    "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105106/63",
+    "https://www.jra.go.jp/keiba/tokubetsu/pdf/2026/hopeful.pdf"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/12/05",
+    "race_name": "2歳未勝利",
+    "grade": "未勝利",
+    "venue": "中京",
+    "distance": 2000,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 18,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "田口貫太",
+    "time": "2:01.1",
+    "margin": "-0.2",
+    "passing": "8-8-7-8",
+    "last3f": 34.3,
+    "last3f_rank": 1,
+    "pace": "M",
+    "pace_detail": "前半600m 35.8秒・1000m通過60.9秒、後半600m 35.1秒。ラップ12.6-10.4-12.8-12.7-12.4-12.6-12.5-12.1-11.6-11.4で、終盤にかけて加速",
+    "trouble": "なし(大外寄りの15番枠)",
+    "content_grade": 0,
+    "content_comment": "18頭立ての外枠から中団8番手を追走し、直線は上がり最速34.3秒で抜け出して2着プリームスリールに1馬身1/4(0.2秒)差。多頭数・2000mで中団から差し切った順当な勝ち方で、2戦目での上積みを示した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1007202604010520261205/B6"
+    ]
+   },
+   {
+    "date": "2026/11/22",
+    "race_name": "2歳新馬",
+    "grade": "新馬",
+    "venue": "京都",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 12,
+    "finish": 3,
+    "popularity": 3,
+    "jockey": "坂井瑠星",
+    "time": "1:48.5",
+    "margin": "0.7",
+    "passing": "6-5",
+    "last3f": 34.2,
+    "last3f_rank": 3,
+    "pace": "M",
+    "pace_detail": "前半600m 35.6秒・1000m通過61.1秒、後半600m 34.2秒(外回り)。ラスト3F 12.0-11.0-11.2",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "中団6番手から運んだが、逃げたアルデオリエンスと2着フィネスブレードに離され、0.7秒差の3着。デビュー戦としては及第点で、着順通りの内容。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1008202605060520261122/72"
+    ]
+   }
+  ],
+  "training": {},
+  "notes": [
+   "登録時点の想定騎手は坂井瑠星騎手(新馬戦で騎乗)",
+   "ローテ: 12/5の未勝利勝ちから中2週と間隔が詰まる。キャリア2戦でのG1挑戦",
+   "距離: 2000mの未勝利を差し切っており距離は問題なさそう。右回り・中山は初めて",
+   "血統: 父キタサンブラック×母父オルフェーヴル。2024年セレクトセールで8800万円",
+   "出走順位: 収得賞金400万円で出走馬決定順8位タイ。400万円の13頭で残り11枠を争うため、回避馬が2頭以上出なければ抽選の対象。同じ矢作厩舎のサンライズレガシーも登録"
+  ],
+  "updated_at": "2026-12-19 JST"
+ },
+ "サンライズレガシー": {
+  "profile": {
+   "sire": "コントレイル",
+   "dam_sire": "Istan",
+   "dam": "ストリートバンド",
+   "trainer": "矢作芳人 (栗東)",
+   "owner": "ライフハウス",
+   "breeder": "レイクヴィラファーム",
+   "career": "通算 1戦1勝 (主な勝ち鞍: 2026年12月 阪神の2歳新馬(ダート1800m))。1着1回・2着0回・3着0回・着外0回、収得賞金400万円",
+   "running_style": "先行",
+   "nakayama2000_record": "中山芝2000mは未出走。芝のレース自体が初めてで、唯一の出走は阪神ダート1800m(不良)",
+   "sources": [
+    "https://db.netkeiba.com/horse/2024107155/",
+    "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024107155/1E",
+    "https://www.jra.go.jp/keiba/tokubetsu/pdf/2026/hopeful.pdf"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/12/06",
+    "race_name": "2歳新馬",
+    "grade": "新馬",
+    "venue": "阪神",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 12,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "北村友一",
+    "time": "1:51.4",
+    "margin": "-0.7",
+    "passing": "4-3-3-3",
+    "last3f": 36.8,
+    "last3f_rank": 1,
+    "pace": "H",
+    "pace_detail": "前半600m 36.4秒・1000m通過61.8秒、後半600m 37.2秒(不良馬場)。ラップ12.9-10.9-12.6-12.8-12.6-12.4-12.2-12.5-12.5",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "好位3番手から直線で力強く抜け出し、逃げたラッシャーに4馬身(0.7秒)差の完勝。上がり36.8秒は最速。不良の締まったダートで時計が出やすい条件ではあったが、勝ち時計1:51.4は新馬戦として優秀とされる。芝での走りは未知数。",
+    "jockey_comment": "北村友騎手は調教で元気が良過ぎて精神面を心配していたが、上手に走って強い内容だったと評価。もう少し落ち着きが出てほしいと成長も求めた。",
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1009202605020620261206/60",
+     "https://www.daily.co.jp/umaya/news/2026/12/07/0021110705.shtml"
+    ]
+   }
+  ],
+  "training": {},
+  "notes": [
+   "ローテ: 12/6のダート新馬勝ちから中2週。キャリア1戦・初芝でのG1挑戦となり、条件は大きく変わる",
+   "適性: 父コントレイルはホープフルS・皐月賞の勝ち馬で芝向きの血統だが、本馬はダートでデビュー。芝への対応は走ってみないと分からない(推定)。気性面の若さも陣営が課題に挙げる",
+   "血統: 父コントレイル×母父Istan。2025年セレクトセールで1億3750万円",
+   "出走順位: 収得賞金400万円で出走馬決定順8位タイ。400万円の13頭で残り11枠を争うため、回避馬が2頭以上出なければ抽選の対象。同じ矢作厩舎のサトノセブンスも登録"
+  ],
+  "updated_at": "2026-12-19 JST"
+ },
+ "シャディアラ": {
+  "profile": {
+   "sire": "シルバーステート",
+   "dam_sire": "Lonhro",
+   "dam": "シュネーバル",
+   "trainer": "森秀行 (栗東)",
+   "owner": "吉田勝利",
+   "breeder": "北星村田牧場",
+   "career": "通算 6戦1勝 (すべて地方・門別のダート。主な勝ち鞍: 2026年7月 JRA認定アタックチャレンジ)。1着1回・2着0回・3着1回・着外4回、12月5日付でJRAへ転入。収得賞金120万円",
+   "running_style": null,
+   "nakayama2000_record": "中山芝2000mは未出走。JRAでの出走経験も芝の出走経験もなく、6戦すべて門別のダート(1100〜1700m)",
+   "sources": [
+    "https://db.netkeiba.com/horse/2024105536/",
+    "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57",
+    "https://www.jra.go.jp/keiba/tokubetsu/pdf/2026/hopeful.pdf"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/10/22",
+    "race_name": "ブロッサムカップ",
+    "grade": "地方重賞",
+    "venue": "門別",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 12,
+    "finish": 5,
+    "popularity": 3,
+    "jockey": "小野楓馬",
+    "time": "1:53.3",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "3番人気で5着。勝ち馬シリントーンとの着差は不明。北海道の2歳牝馬重賞で掲示板は確保した。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   },
+   {
+    "date": "2026/09/17",
+    "race_name": "フローラルカップ",
+    "grade": "地方重賞",
+    "venue": "門別",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 14,
+    "finish": 7,
+    "popularity": 11,
+    "jockey": "小野楓馬",
+    "time": "1:46.2",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "11番人気で7着。勝ち馬はカズドリーム。人気以上には走ったが上位とは差があったとみられる(推定)。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   },
+   {
+    "date": "2026/08/20",
+    "race_name": "ブリーダーズゴールドジュニアカップ",
+    "grade": "JpnIII",
+    "venue": "門別",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 10,
+    "finish": 9,
+    "popularity": 6,
+    "jockey": "亀井洋司",
+    "time": "1:52.6",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "6番人気で9着。ダートグレード競走で大敗。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   },
+   {
+    "date": "2026/07/30",
+    "race_name": "JRA認定競走ウィナーズチャレンジ",
+    "grade": "地方一般",
+    "venue": "門別",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 10,
+    "finish": 4,
+    "popularity": 7,
+    "jockey": "亀井洋司",
+    "time": "1:51.8",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "7番人気で4着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   },
+   {
+    "date": "2026/07/16",
+    "race_name": "JRA認定競走アタックチャレンジ(未勝利)",
+    "grade": "地方一般",
+    "venue": "門別",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 9,
+    "finish": 1,
+    "popularity": 6,
+    "jockey": "岩橋勇二",
+    "time": "1:52.3",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "6番人気で勝利。2着はライヴユアドリーム。初勝利。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   },
+   {
+    "date": "2026/06/25",
+    "race_name": "JRA認定競走フレッシュチャレンジ(新馬)",
+    "grade": "地方一般",
+    "venue": "門別",
+    "distance": 1100,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 3,
+    "popularity": 8,
+    "jockey": "藤田凌駕",
+    "time": "1:09.6",
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "8番人気で3着のデビュー戦。",
+    "jockey_comment": null,
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024105536/57"
+    ]
+   }
+  ],
+  "training": {},
+  "notes": [
+   "出走順位: 収得賞金120万円で21頭中21位(出走馬決定順の最下位)。フルゲート18頭のため、上位から3頭以上の回避がない限り出走できず、除外の可能性が極めて高い",
+   "経歴: ホッカイドウ競馬(門別)でデビューしダートのみ6戦1勝。12月5日付でJRAの森秀行厩舎へ転入し、JRA初出走・初芝・牝馬での牡馬相手のG1挑戦となる。登録の時点で唯一の牝馬",
+   "適性: 父シルバーステートは芝の中距離で産駒を多く出す種牡馬で、芝替わりで変わる可能性はゼロではないが、ダートの地方重賞でも上位と差があり、能力面では厳しい(推定)",
+   "馬体: 地方時代は510〜516kgの大型馬"
+  ],
+  "updated_at": "2026-12-19 JST"
+ },
+ "ショウナンガレオン": {
+  "profile": {
+   "sire": "Flightline",
+   "dam_sire": "Full Mast",
+   "dam": "タングリトナ",
+   "trainer": "加藤士津八 (美浦)",
+   "owner": "国本哲秀",
+   "breeder": "ノーザンファーム",
+   "career": "通算 3戦2勝 (主な勝ち鞍: 2026札幌2歳S)。1着2回・2着1回・3着0回・着外0回、収得賞金2800万円",
+   "running_style": "先行",
+   "nakayama2000_record": "中山芝2000mは未出走(中山コース自体が初めて)。芝2000mも未経験で、3戦すべて芝1800m(函館・札幌・東京)。右回りは2戦2勝",
+   "sources": [
+    "https://db.netkeiba.com/horse/2024106438/",
+    "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102024106438/FB",
+    "https://www.jra.go.jp/keiba/tokubetsu/pdf/2026/hopeful.pdf",
+    "https://www.daily.co.jp/umaya/news/2026/12/13/0021133859.shtml",
+    "https://www.daily.co.jp/umaya/news/2026/11/28/0021082518.shtml"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/11/23",
+    "race_name": "東京スポーツ杯2歳S",
+    "grade": "G2",
+    "venue": "東京",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 12,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "鮫島克駿",
+    "time": "1:47.1",
+    "margin": "0.0",
+    "passing": "7-8-8",
+    "last3f": 32.6,
+    "last3f_rank": 2,
+    "pace": "S",
+    "pace_detail": "前半1000m 61.3秒、後半600m 33.2秒。ラップ12.9-11.0-12.1-12.5-12.8-12.6-11.3-10.9-11.0で、中盤が緩みラスト3Fが速い瞬発力勝負",
+    "trouble": "なし。直線で先に抜け出したところを、真後ろからマークしていたオンユアマークスに外から差された",
+    "content_grade": 0,
+    "content_comment": "これまでの先行策から一転、中団8番手で折り合いに専念。直線は外から上がり32.6秒(2位)で伸びて先頭に立ったが、ゴール寸前で武豊騎手のオンユアマークスにハナ差差された。3着コラリオンには0.3秒差をつけており、上位2頭の力は抜けていた。初の長距離輸送・左回り・瞬発力勝負でも崩れず、負けて強しに近いが、勝ち馬に目標にされた分の惜敗で着順相応の評価。",
+    "jockey_comment": "鮫島駿騎手は折り合いの心配がなく、初の東京と輸送もこなしてくれたと評価。切れには自信があり前を見ながら追い出したが、タイミングひとつの差だったと悔しがり、勝たせてあげられず申し訳ないと話した。加藤士師は問題なければホープフルSへと明言した。",
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202605061120261123/CF",
+     "https://tospo-keiba.jp/breaking_news/78077",
+     "https://www.chunichi.co.jp/article/1343623",
+     "https://www.daily.co.jp/umaya/news/2026/11/24/0021066335.shtml"
+    ]
+   },
+   {
+    "date": "2026/09/05",
+    "race_name": "札幌2歳S",
+    "grade": "G3",
+    "venue": "札幌",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "稍重",
+    "field_size": 9,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "鮫島克駿",
+    "time": "1:50.3",
+    "margin": "-1.0",
+    "passing": "2-2-2-2",
+    "last3f": 35.9,
+    "last3f_rank": 1,
+    "pace": "M",
+    "pace_detail": "前半600m 37.3秒・1000m通過61.8秒、後半600m 36.3秒(稍重)。ラップ12.9-12.3-12.1-11.9-12.6-12.2-12.2-11.8-12.3",
+    "trouble": "道中は行きたがる面を見せ、物見もした(鮫島駿騎手談)",
+    "content_grade": 0,
+    "content_comment": "好スタートから内の2番手。道中は行きたがるのをなだめ、4コーナーで進出すると馬場の真ん中を持ったまま抜け出し、2着コスモハナミズキに6馬身(1.0秒)差の圧勝。上がり35.9秒はメンバー唯一の35秒台。単勝1.1倍に応えた完勝だが、9頭立てで2着以下との力差が大きいメンバーだった点は差し引いて見る必要がある。",
+    "jockey_comment": "鮫島駿騎手は2番手に収まった時に負けないと思ったと振り返り、馬に余裕があり過ぎて物見をした感じと説明。大きいところを狙える馬と期待を語った。",
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1001202602051120260905/27",
+     "https://www.daily.co.jp/umaya/news/2026/09/05/0020786204.shtml",
+     "https://www.daily.co.jp/umaya/news/2026/09/03/0020776484.shtml"
+    ]
+   },
+   {
+    "date": "2026/07/05",
+    "race_name": "2歳新馬",
+    "grade": "新馬",
+    "venue": "函館",
+    "distance": 1800,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 5,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "鮫島克駿",
+    "time": "1:47.6",
+    "margin": "-0.4",
+    "passing": "3-3-2-2",
+    "last3f": 34.5,
+    "last3f_rank": 1,
+    "pace": "M",
+    "pace_detail": "前半600m 36.2秒・1000m通過60.4秒、後半600m 34.9秒。ラップ12.6-11.7-11.9-11.9-12.3-12.3-11.9-11.6-11.4と終盤も加速",
+    "trouble": "なし",
+    "content_grade": 0,
+    "content_comment": "5頭立ての好位で折り合い、直線はステッキを使わずに逃げたダノンキューブを2馬身半(0.4秒)かわした。勝ち時計1:47.6は函館芝1800mの2歳コースレコードを0.5秒更新。少頭数ながら終いまで加速するラップで、時計の価値は高い。",
+    "jockey_comment": "鮫島駿騎手は内枠でやりたいことはすべてやれた、スターになる素質があると絶賛。加藤士師はどんな競馬でも勝てたと評価した。",
+    "sources": [
+     "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1002202601080520260705/25",
+     "https://www.daily.co.jp/umaya/news/2026/07/06/0020556140.shtml"
+    ]
+   }
+  ],
+  "training": {},
+  "notes": [
+   "鞍上は鮫島克駿騎手で継続予定(デビューから3戦すべて騎乗)",
+   "ローテ: 東スポ杯2歳Sから中4週。札幌2歳S後に陣営は東スポ杯→ホープフルSのローテを決めていた",
+   "脚質: 新馬・札幌2歳Sは2番手からの先行、東スポ杯は中団から差す形と、位置取りに幅がある。中山内回りで前につけられれば有利に運べる(推定)。札幌2歳Sでは行きたがる面があり、2000mへの延長で折り合いが鍵",
+   "距離: 2000mは初めて。新馬戦は終いまで加速するラップでレコード、札幌は稍重で6馬身差と、スピードと持続力を両方見せている",
+   "血統: 父Flightlineは米国でG1を4勝し6戦無敗で引退した名馬で、本馬は初年度産駒(日本での産駒初重賞勝ち)。母父Full Mast。父は米国のダート中距離馬で、芝2000mと中山の急坂への対応は実績で判断するしかない(推定)。2024年セレクトセールで2億3100万円",
+   "出走順位: 収得賞金2800万円で出走馬決定順1位。出走は確実"
+  ],
+  "updated_at": "2026-12-19 JST"
+ }
+}
