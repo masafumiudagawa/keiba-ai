@@ -110,6 +110,83 @@ def _find_expert(rows: list, no: str, name: str):
     nn = _norm_name(name)
     return next((x for x in rows if nn and _norm_name(x.get("name", "")) == nn), None)
 
+# ---------------------------------------------------------------- 自分の買い目（端末をまたいで共有）
+# スマホで決めた買い目をPCでも見られるよう、サーバーに日付ごとに保存する。
+# Render の無料プランはデプロイのたびにファイルが消えるので、
+#  ・画面側は手元（localStorage）にも持っていて、サーバーに無ければ送り直す（どちらかの端末を開けば復活）
+#  ・環境変数 GITHUB_TOKEN（と GITHUB_REPO）があれば、GitHub にも保存してデプロイ後も残す
+MINE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "win5", "mine")
+
+
+def _mine_path(date: str) -> str:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or ""):
+        raise HTTPException(400, "date は YYYY-MM-DD")
+    return os.path.join(MINE_DIR, f"{date}.json")
+
+
+def _mine_read(date: str):
+    try:
+        with open(_mine_path(date), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _push_github(date: str, body: dict):
+    """GITHUB_TOKEN があるときだけ、data/win5/mine/<日付>.json を GitHub に保存（[skip render] でデプロイしない）"""
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        return
+    import base64
+    import requests
+    repo = os.environ.get("GITHUB_REPO", "masafumiudagawa/keiba-ai")
+    url = f"https://api.github.com/repos/{repo}/contents/data/win5/mine/{date}.json"
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+    try:
+        cur = requests.get(url, headers=h, timeout=10)
+        sha = cur.json().get("sha") if cur.status_code == 200 else None
+        data = {"message": f"[skip render] WIN5 {date}: 自分の買い目を同期",
+                "content": base64.b64encode(json.dumps(body, ensure_ascii=False, indent=1).encode("utf-8")).decode()}
+        if sha:
+            data["sha"] = sha
+        requests.put(url, headers=h, json=data, timeout=10)
+    except Exception:
+        pass
+
+
+@router.get("/win5/mine")
+def get_mine(date: str):
+    return {"date": date, "stored": _mine_read(date)}
+
+
+@router.post("/win5/mine")
+def post_mine(body: dict):
+    """body = {date, mine: {picks, bought, saved_at} | null, updated_at: ミリ秒}。新しいほうだけ残す"""
+    date = str(body.get("date", ""))
+    p = _mine_path(date)
+    mine = body.get("mine")
+    if mine is not None:
+        picks = mine.get("picks")
+        if not (isinstance(picks, list) and len(picks) == 5 and all(isinstance(x, list) for x in picks)):
+            raise HTTPException(400, "picks は5レース分のリスト")
+        mine = {"picks": [[int(n) for n in x][:30] for x in picks], "bought": bool(mine.get("bought")),
+                "saved_at": str(mine.get("saved_at", ""))[:40]}
+    try:
+        ts = int(body.get("updated_at") or 0)
+    except (TypeError, ValueError):
+        ts = 0
+    cur = _mine_read(date)
+    if cur and int(cur.get("updated_at") or 0) > ts:
+        return {"date": date, "stored": cur, "kept": "server"}
+    rec = {"mine": mine, "updated_at": ts}
+    os.makedirs(MINE_DIR, exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False)
+    import threading
+    threading.Thread(target=_push_github, args=(date, rec), daemon=True).start()
+    return {"date": date, "stored": rec, "kept": "client"}
+
+
 @router.get("/win5")
 def get_win5(budget: int = 30000, marks: str = "", objective: str = "profit", min_er: float = 1.0, basis: str = "market", hedge: int = 0, date: str = ""):
     # 同じ条件の計算結果は2分使い回す（Render は計算が遅く、切り替えのたびに十数秒かかるため）

@@ -136,15 +136,46 @@ export default function Win5() {
   const [copied, setCopied] = useState(false)
   const [memoOpen, setMemoOpen] = useState(false)
   const [busy, setBusy] = useState(false)
-  // 自分の買い目（日付ごとに保存。オッズやレース結果で勝手に変わらない）
+  // 自分の買い目（日付ごとに保存。オッズやレース結果で勝手に変わらない）。
+  // サーバーにも保存して、スマホで決めた買い目をPCでも見られるようにする（新しく保存したほうが勝つ）
+  const [synced, setSynced] = useState('')
+  const postMine = (d: string, m: Mine | null, ts: number) =>
+    fetch('/api/win5/mine', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: d, mine: m, updated_at: ts }) })
+      .then(r => { if (r.ok) setSynced(new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })) }).catch(() => {})
   useEffect(() => {
     if (!day) return
     let m = ls.get<Mine | null>(`mine-${day}`, null)
     const old = ls.get<{ date: string; picks: number[][] } | null>('bought', null)
     if (!m && old && old.date === day) m = { picks: old.picks, bought: true, saved_at: '' }
     setMineState(m)
+    setSynced('')
+    let alive = true
+    const sync = () => fetch(`/api/win5/mine?date=${day}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+      if (!alive || !j) return
+      const st = j.stored as { mine: Mine | null; updated_at: number } | null
+      const lts = ls.get<number>(`mine-ts-${day}`, 0)
+      const lm = ls.get<Mine | null>(`mine-${day}`, null) ?? m
+      if (st && st.updated_at > lts) {          // 別の端末で新しく保存された → こちらに反映
+        ls.set(`mine-${day}`, st.mine); ls.set(`mine-ts-${day}`, st.updated_at); setMineState(st.mine)
+        setSynced(new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }))
+      } else if ((!st && lm) || (st && st.updated_at < lts)) {
+        postMine(day, lm, lts)                    // サーバーに無い・古い → 手元の分を送り直す
+      } else {
+        setSynced(new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }))
+      }
+    }).catch(() => {})
+    sync()
+    const iv = setInterval(sync, 30 * 1000)
+    const onVis = () => { if (document.visibilityState === 'visible') sync() }
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('focus', onVis)
+    return () => { alive = false; clearInterval(iv); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('focus', onVis) }
   }, [day])
-  const saveMine = (m: Mine | null) => { setMineState(m); ls.set(`mine-${day}`, m) }
+  const saveMine = (m: Mine | null) => {
+    const ts = Date.now()
+    setMineState(m); ls.set(`mine-${day}`, m); ls.set(`mine-ts-${day}`, ts)
+    postMine(day, m, ts)
+  }
 
   useEffect(() => { const iv = setInterval(() => setTick(x => x + 1), 3 * 60 * 1000); return () => clearInterval(iv) }, [])
   const marksParam = Object.entries(marks).map(([k, v]) => `${k}:${v}`).join(',')
@@ -312,7 +343,7 @@ export default function Win5() {
       <div className={`card overflow-hidden ring-2 ${boughtToday ? (dead ? 'ring-rose-300' : 'ring-emerald-300') : 'ring-brand-200'}`}>
         <div className="px-4 py-2.5 bg-brand-600 text-white flex items-center justify-between gap-2">
           <span className="text-sm font-black">自分の買い目{boughtToday ? '（購入済み・固定）' : myPicks ? '（編集中）' : ''}</span>
-          {mineEff?.saved_at && <span className="text-[10px] text-white/70">{mineEff.saved_at}{mine ? ' 保存' : ''}</span>}
+          <span className="text-[10px] text-white/70 text-right">{mineEff?.saved_at ? `${mineEff.saved_at}${mine ? ' 保存' : ''}` : ''}{synced && <span className="block">スマホ・PCで共有中（{synced} 確認）</span>}</span>
         </div>
         {!myPicks ? (
           <div className="p-4 space-y-2">
