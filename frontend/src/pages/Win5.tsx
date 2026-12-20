@@ -155,7 +155,8 @@ export default function Win5() {
       const st = j.stored as { mine: Mine | null; updated_at: number } | null
       const lts = ls.get<number>(`mine-ts-${day}`, 0)
       const lm = ls.get<Mine | null>(`mine-${day}`, null) ?? m
-      if (st && st.updated_at > lts) {          // 別の端末で新しく保存された → こちらに反映
+      // 別の端末で新しく保存された、またはこの端末の分が同期前の古い保存（時刻なし）→ サーバーの分に合わせる
+      if (st && (st.updated_at > lts || (lts === 0 && JSON.stringify(st.mine) !== JSON.stringify(lm)))) {
         ls.set(`mine-${day}`, st.mine); ls.set(`mine-ts-${day}`, st.updated_at); setMineState(st.mine)
         setSynced(new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }))
       } else if ((!st && lm) || (st && st.updated_at < lts)) {
