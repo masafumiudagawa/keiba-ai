@@ -1,21 +1,6 @@
 {
-  "checked_at": "2026-12-20 20:06",
+  "checked_at": "2026-12-21 09:01",
   "g1": [
-    {
-      "id": "g1_20261220_0611",
-      "name": "朝日杯FS",
-      "date": "2026-12-20",
-      "post_time": "15:40",
-      "netkeiba_race_id": "202609050611",
-      "entries": 18,
-      "draw_fixed": true,
-      "research": {
-        "horses_": true,
-        "experts": true,
-        "reviews": true,
-        "weights": false
-      }
-    },
     {
       "id": "g1_20261226_0711",
       "name": "ホープフルS",
@@ -40,9 +25,9 @@
       "entries": 21,
       "draw_fixed": false,
       "research": {
-        "horses_": false,
-        "experts": false,
-        "reviews": false,
+        "horses_": true,
+        "experts": true,
+        "reviews": true,
         "weights": false
       }
     }
@@ -51,11 +36,11 @@
     {
       "date": "2026-12-19",
       "race_ids": [
-        "202606050610",
-        "202609050610",
-        "202607040611",
-        "202606050611",
-        "202609050611"
+        "202609050510",
+        "202606050510",
+        "202607040511",
+        "202609050511",
+        "202606050511"
       ],
       "researched_legs": 5
     },
@@ -71,6 +56,6 @@
       "researched_legs": 5
     }
   ],
-  "fetched_ok": 13,
+  "fetched_ok": 12,
   "fetch_failed": 0
 }
