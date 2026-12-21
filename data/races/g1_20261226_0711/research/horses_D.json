@@ -75,7 +75,28 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": "2026/12/17",
+    "course": "栗東CW",
+    "time": "6F 82.5",
+    "last1f": 11.4,
+    "style": null,
+    "partner": "バッデレイト（5歳オープン）と併せて2馬身先着",
+    "eval": "北村友騎手が騎乗。道中は手綱を抑え、直線で一気に抜け出した。雨で重い馬場を苦にしなかった"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "上村師は道中に遊ぶぐらいの余裕があり、前走もかわされてから差し返そうとしたと評価。若さはあるが力はあり、一度使って良くなっていると話した（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352447&pid=news_view",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048037000c.html",
+    "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: 京都2歳S(11/28)から中3週。新馬戦の後は札幌2歳Sへ向かう予定と報じられたが使わず、4カ月の休み明けで京都2歳Sに出走していた",
    "上村調教師は1週前の段階で順調、北村友騎手の感触も良かったと話している",
@@ -367,7 +388,25 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": "負荷をかける追い切り",
+    "partner": null,
+    "eval": "室井師は時計的にも良く、最後までしっかり走ったと評価"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "室井師は1週前なので負荷をかける意図で追ったと話した（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: ベゴニア賞(11/30)から中3週。マイルから一気の距離延長で、2000mと中山はどちらも初めて",
    "これまで3戦とも三浦皇成騎手が騎乗",
@@ -476,7 +515,17 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": null,
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "浜田厩舎は瞬発力勝負より地力勝負が合い、今の中山の馬場はぴったりとみている。相手は強くなるが大きな差はないと一発を狙う（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://www.daily.co.jp/umaya/news/2026/12/19/0021152309.shtml"
+   ]
+  },
   "notes": [
    "ローテ: 京都2歳S(11/28)から中3週。3戦とも西村淳也騎手が騎乗",
    "先行力があり、重馬場の新馬戦を逃げ切り。スローの瞬発力勝負(紫菊賞)では見劣り、ハイペース(京都2歳S)では粘りを見せた。上がりのかかる持久戦向き(推定)",

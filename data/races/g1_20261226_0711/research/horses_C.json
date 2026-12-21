@@ -74,7 +74,28 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": "2026/12/16",
+    "course": "美浦W",
+    "time": "6F 83.0",
+    "last1f": 11.2,
+    "style": null,
+    "partner": "3頭併せ。オストラヴァ（4歳3勝クラス）に半馬身、ディヴァインスター（4歳3勝クラス）に約3馬身先着",
+    "eval": "伊藤工騎手が騎乗。しっかりした動きで、陣営は順調と評価"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "林師は牧場からいい状態で戻り、一戦ごとに成長していると話した。芙蓉Sからの間隔は前向きにとらえ、中山芝2000mの経験もあるので心配はないとしている（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352308&pid=news_view",
+    "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: 芙蓉S(9/26)から3カ月の休み明け。ルメール騎手とのコンビ継続でホープフルSへ向かうと報じられた",
    "中山芝2000mは芙蓉Sで経験済みで勝利。ただし重馬場で時計は2分5秒2と遅く、良馬場の速い時計での対応は未知数。鞍上は良馬場の方が合うと見ている",
@@ -157,7 +178,28 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": "美浦W",
+    "time": "6F 85.9",
+    "last1f": 11.6,
+    "style": "馬なり",
+    "partner": "3頭併せの真ん中で先着",
+    "eval": "余裕のある動き"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "鹿戸師は夏より馬体が15〜16kg増えて身が入ったと話し、1F延びても問題なく、北海道で戦った相手を考えればやれても不思議はないとみている（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
+    "https://news.netkeiba.com/?no=352339&pid=news_view",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: コスモス賞(8/15)から4カ月余りの休み明け。札幌2歳Sは使わず成長を待った",
    "鹿戸調教師は中山2000mは問題ないと話し、一戦ごとに力をつけていると評価(11月下旬のオーナーのイベントにて)",
@@ -267,7 +309,27 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": "栗東坂路",
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": null,
+    "eval": "高野師は時計は十分で、動きの質が良いと評価。坂路の状態を考えればよく動けていたとした"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "高野師は前走より良くなっており、トレセンに戻るたびに成長を感じると話した。馬体にメリハリが出て、初の中山も問題ないとみている（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352339&pid=news_view",
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://www.daily.co.jp/umaya/news/2026/12/19/0021152309.shtml"
+   ]
+  },
   "notes": [
    "ローテ: 京都2歳S(11/28)から中3週。3戦とも芝2000mで、距離経験は豊富",
    "血統: 父エピファネイア×母ショウナンパンドラ(秋華賞・ジャパンC勝ち)、母父ディープインパクト。高野調教師は顔立ちや雰囲気が母譲りと話している",
@@ -323,7 +385,28 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": "2026/12/17",
+    "course": "栗東CW",
+    "time": "7F 99.1（6F 82.3）",
+    "last1f": 11.2,
+    "style": null,
+    "partner": "3頭併せの真ん中。内のアドマイヤテラ（5歳オープン）、外のベトルス（5歳3勝クラス）に先着して最先着",
+    "eval": "C.デムーロ騎手が騎乗。直線でフォームを崩さずに伸び、騎手は「動きはいい」と好感触"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "友道師は瞬発力を感じる動きで、2000mは問題ないとみる一方、頭数が一気に増える点を課題に挙げた。来週は整える程度の予定（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352422&pid=news_view",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048038000c.html",
+    "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: 新馬戦(11/14)から中5週で、キャリア1戦でのG1挑戦。C.デムーロ騎手とのコンビ継続",
    "友道調教師は初の中山だが、騎手が引き続き乗れるのは良いと話した",
@@ -376,7 +459,27 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": "栗東",
+    "time": "6F 80.3",
+    "last1f": 11.5,
+    "style": null,
+    "partner": "3頭併せで最先着",
+    "eval": "岩田望騎手が騎乗。予定どおりの負荷をかけた"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "福永師は初戦より動きが良くなり、操作性が高く切れも出てきたと話した（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
+    "https://news.netkeiba.com/?no=352339&pid=news_view",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "ローテ: 新馬戦(10/25)から中8週で、キャリア1戦でのG1挑戦。距離は1800mから延長",
    "血統: 父コントレイル(2019年ホープフルS・三冠馬)×母カレドニアロード(BCジュベナイルフィリーズ勝ち)、母父Quality Road。全姉にグラシアムヘール。2024年セレクトセール当歳で3億3000万円",

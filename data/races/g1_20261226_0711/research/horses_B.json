@@ -128,7 +128,27 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": "美浦",
+    "time": "6F 83.0",
+    "last1f": 11.4,
+    "style": null,
+    "partner": null,
+    "eval": "大野騎手が騎乗。しっかり追われて反応が良く、前走より体の使い方がうまくなった"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "大野騎手は前走より一段上の印象と話した（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
+    "https://news.netkeiba.com/?no=352339&pid=news_view",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "鞍上は大野拓弥騎手で継続予定(デビューから4戦すべて騎乗)",
    "ローテ: アイビーSから約2か月の間隔",
@@ -213,7 +233,26 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": null,
+    "course": null,
+    "time": null,
+    "last1f": null,
+    "style": null,
+    "partner": "併せ馬",
+    "eval": "矢作師は併せ馬の中で一つ抜けた動きだったと評価"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "矢作師は完成度はまだ途上で、今回は試金石と話した（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/"
+   ]
+  },
   "notes": [
    "登録時点の想定騎手は坂井瑠星騎手(新馬戦で騎乗)",
    "ローテ: 12/5の未勝利勝ちから中2週と間隔が詰まる。キャリア2戦でのG1挑戦",
@@ -577,7 +616,28 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": {
+    "date": "2026/12/17",
+    "course": "美浦W",
+    "time": "5F 66.8",
+    "last1f": 11.2,
+    "style": "馬なり",
+    "partner": "コスモキュランダ（古馬オープン、有馬記念に出走予定）と併せ。2馬身ほど先行し、強めに追われる相手と併入",
+    "eval": "4コーナーで内から並ばれても我慢させ、最後まで持ったままの手応え"
+   },
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "加藤士師は先行させて我慢させる思い通りの調整ができ、順調で状態は問題ないと話した。前走で東京でもやれ、乗り方次第で勝てると分かったとし、右回りは北海道で結果が出ているので中山はいいとみている（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.netkeiba.com/?no=352404&pid=news_view",
+    "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048035000c.html",
+    "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
+    "https://news.netkeiba.com/?no=352904&pid=news_view"
+   ]
+  },
   "notes": [
    "鞍上は鮫島克駿騎手で継続予定(デビューから3戦すべて騎乗)",
    "ローテ: 東スポ杯2歳Sから中4週。札幌2歳S後に陣営は東スポ杯→ホープフルSのローテを決めていた",
