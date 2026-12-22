@@ -130,23 +130,24 @@
   ],
   "training": {
    "week_before": {
-    "date": null,
-    "course": "美浦",
+    "date": "2026/12/16",
+    "course": "美浦W",
     "time": "6F 83.0",
     "last1f": 11.4,
-    "style": null,
-    "partner": null,
+    "style": "馬なり",
+    "partner": "古馬2勝クラスを追いかけて先着",
     "eval": "大野騎手が騎乗。しっかり追われて反応が良く、前走より体の使い方がうまくなった"
    },
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "大野騎手は前走より一段上の印象と話した（報道）。",
+   "trainer_comment": "大野騎手は1週前に自ら騎乗し、しっかりやって動きも良く、アイビーSの時より体の使い方がうまくなって一段上がった感じと話した。フットワークが軽く時計の速い馬場が合うタイプで、荒れた馬場はやや気にしつつも、馬込みは苦にせず、距離延長とコース替わりにも自信を見せている（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://news.netkeiba.com/?no=352339&pid=news_view",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=352949&pid=news_view"
    ]
   },
   "notes": [
@@ -629,13 +630,15 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "加藤士師は先行させて我慢させる思い通りの調整ができ、順調で状態は問題ないと話した。前走で東京でもやれ、乗り方次第で勝てると分かったとし、右回りは北海道で結果が出ているので中山はいいとみている（報道）。",
+   "trainer_comment": "加藤士師は、1週前のコスモキュランダとの併せ馬は鼻面を併せたままの形にしたかったと説明。前走は着順こそ残念だったが、東京の瞬発力勝負にも対応でき、展開次第で勝ち馬を逆転できる手応えを得たと話す。北海道での内容から中山は合い、2000mへの延長も追走が楽になるので歓迎としている。22日は美浦坂路を62.8秒・終い14.4秒で上がり、伊藤助手は毛づやが一気に良くなったと体調に手応え。走りすぎる面があるため、やりすぎずに精神面に配慮しながら丁寧に仕上げている（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352404&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048035000c.html",
     "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=352965&pid=news_view",
+    "https://news.netkeiba.com/?no=353044&pid=news_view"
    ]
   },
   "notes": [
@@ -644,7 +647,8 @@
    "脚質: 新馬・札幌2歳Sは2番手からの先行、東スポ杯は中団から差す形と、位置取りに幅がある。中山内回りで前につけられれば有利に運べる(推定)。札幌2歳Sでは行きたがる面があり、2000mへの延長で折り合いが鍵",
    "距離: 2000mは初めて。新馬戦は終いまで加速するラップでレコード、札幌は稍重で6馬身差と、スピードと持続力を両方見せている",
    "血統: 父Flightlineは米国でG1を4勝し6戦無敗で引退した名馬で、本馬は初年度産駒(日本での産駒初重賞勝ち)。母父Full Mast。父は米国のダート中距離馬で、芝2000mと中山の急坂への対応は実績で判断するしかない(推定)。2024年セレクトセールで2億3100万円",
-   "出走順位: 収得賞金2800万円で出走馬決定順1位。出走は確実"
+   "出走順位: 収得賞金2800万円で出走馬決定順1位。出走は確実",
+   "調整: 中間はしつけも含めて丁寧に進め、走りすぎる面をセーブする方針。陣営は今回だけでなく来春の大舞台も見据えている"
   ],
   "updated_at": "2026-12-19 JST"
  }

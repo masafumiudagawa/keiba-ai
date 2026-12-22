@@ -191,13 +191,14 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "鹿戸師は夏より馬体が15〜16kg増えて身が入ったと話し、1F延びても問題なく、北海道で戦った相手を考えればやれても不思議はないとみている（報道）。",
-   "body_weight_note": null,
+   "trainer_comment": "鹿戸師は休養で筋肉量が増え、体重も15〜20kgほど増えたと話す。相手は強くなるが条件は合っており、折り合いがつくので1F延びても問題なく、順調に来ているので力を出せても不思議はないとみる。22日は美浦坂路を63.3秒・終い15.2秒で調整した（報道）。",
+   "body_weight_note": "鹿戸師はレースでは前走から10kgくらい増える見込みと話している（前走コスモス賞は6kg増）",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://news.netkeiba.com/?no=352339&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=353030&pid=news_view"
    ]
   },
   "notes": [
@@ -398,13 +399,14 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "友道師は瞬発力を感じる動きで、2000mは問題ないとみる一方、頭数が一気に増える点を課題に挙げた。来週は整える程度の予定（報道）。",
+   "trainer_comment": "友道師は1週前について、瞬発力を感じる動きで2000mは問題ないとみる一方、頭数が一気に増える点を課題に挙げ、今週は整える程度の予定。大江助手はフットワークの良さと速いところでの余裕に素質の高さを感じると話し、体にハリが出て精神面も新馬戦の時より良くなったとして、クラシックに乗せたいと期待している（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352422&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048038000c.html",
     "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=352940&pid=news_view"
    ]
   },
   "notes": [
@@ -462,22 +464,23 @@
   "training": {
    "week_before": {
     "date": null,
-    "course": "栗東",
+    "course": "栗東CW",
     "time": "6F 80.3",
     "last1f": 11.5,
-    "style": null,
+    "style": "びっしり追う",
     "partner": "3頭併せで最先着",
     "eval": "岩田望騎手が騎乗。予定どおりの負荷をかけた"
    },
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "福永師は初戦より動きが良くなり、操作性が高く切れも出てきたと話した（報道）。",
+   "trainer_comment": "福永師は初戦より動きが良くなり、操作性が高く切れも出てきたと話した。中西助手は、操縦性があってしまいもいい脚を使えるレースセンスの高い馬と評価し、土台がしっかりしてきて新馬戦の時より具合はいいと話す（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://news.netkeiba.com/?no=352339&pid=news_view",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=352966&pid=news_view"
    ]
   },
   "notes": [

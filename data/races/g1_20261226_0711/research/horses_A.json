@@ -119,12 +119,13 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "三樹師は1週前なのでしっかり動かした（解き放った）と話し、前走の1600mでしまいに切れた内容から2000mにも対応できるとみている（報道）。",
+   "trainer_comment": "三樹師は1週前なのでしっかり動かした（解き放った）と話した。もともと春の皐月賞を目標に描いており、前走の1600mでしまいに切れた内容から2000mにも対応できるとみて、この距離で一線級と戦っておきたいという。乗りやすく立ち回りもうまいセンスのある馬と評価する一方、小回りの中山では前走と同じ運び方だと届かない可能性もあると話す。特別なことはせず、ベストを出せる状態に整えることに集中するとしている（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://www.sanspo.com/race/article/general/20261217-63M2L7TXUFNHZKH3VSVHIMPE2Q/",
     "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048038000c.html",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.netkeiba.com/?no=352945&pid=news_view"
    ]
   },
   "notes": [
@@ -503,7 +504,17 @@
     ]
    }
   ],
-  "training": {},
+  "training": {
+   "week_before": null,
+   "final": null,
+   "trend": null,
+   "grade": null,
+   "trainer_comment": "田中博師は、体力があるので中山最終週の馬場は合いそうと話し、2歳同士なら力負けしないと期待している。22日は坂路を軽く上がって調整し、追い切りは23日の予定（報道）。",
+   "body_weight_note": null,
+   "sources": [
+    "https://news.yahoo.co.jp/articles/a9b3f7f5b0618b5a934e71d683acceb0d79df335"
+   ]
+  },
   "notes": [
    "騎手はA.プーシャン騎手の予定(前走の未勝利勝ちで騎乗)。短期免許の外国人騎手",
    "ローテ: 11/15の未勝利勝ちから中5週。1勝馬でG1初挑戦",
@@ -630,14 +641,15 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "松永幹師は追走の息が合わずちぐはぐな内容だったとしつつ、全体時計は出ていて能力はあると評価。中山なのでスタートが鍵で、来年のためにもいい競馬をしてほしいと話した（報道）。",
+   "trainer_comment": "松永幹師は、1週前は追走の息が合わずちぐはぐな内容だったが、全体時計は出ていて能力はあると評価。22日は栗東坂路を64.7秒・終い15.6秒のキャンターで軽快に上がり、大きく変わったところはないが体調はいいと話した。前走は府中の長い直線が合っていたとみており、今回は中山への舞台替わりと多頭数がカギとしつつ、そこは武豊騎手に任せるという姿勢（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352302&pid=news_view",
     "https://news.netkeiba.com/?no=352339&pid=news_view",
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://news.netkeiba.com/?no=352904&pid=news_view",
-    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html"
+    "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
+    "https://news.netkeiba.com/?no=353036&pid=news_view"
    ]
   },
   "notes": [
