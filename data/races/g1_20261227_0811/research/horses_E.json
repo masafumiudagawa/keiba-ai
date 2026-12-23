@@ -333,13 +333,15 @@
    "final": null,
    "trend": null,
    "grade": null,
-   "trainer_comment": "手塚師は1週前の時点で状態の良さに自信を見せた。ルメール騎手は距離はすごくいい、右回りも気にしないと話し、手塚師とともに今回がベストコンディションになるとの見立て。ジャパンCは4kg増の重め残りが響いたとの見方。",
+   "trainer_comment": "最終追い切りはいつもの水曜ではなく、12/24（木）に行う予定。コース入りでイレ込む面があるため周りに馬が少ない日を選んだもので、木曜追いは天皇賞・秋を勝った時以来。課題の右回りへの対策として、左側だけにチークピースを着けて追い切るという。12/22は美浦の坂路で4F 64秒3・ラスト15秒3の調整。手塚師は秋のG1・3戦目でも疲れはなく、天皇賞・秋は直線で進路を失って走り切れていなかったので今回は2戦目のようなもの、馬の雰囲気はいいと話す。ジャパンCで見せた先行力やコーナリング、背腰の成長も評価し、中山はプラスとは言えないが状態はいい、上位とも差はないとの見立て。ルメール騎手は距離はすごくいい、右回りも気にしないと話している。",
    "body_weight_note": "ジャパンCは478kg（4kg増）。12/21の馬体診断（評価A）は伸びやかな体形で毛ヅヤが良く、使った疲れは見えないとの評価",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/18/0021147501.shtml",
     "https://www.daily.co.jp/umaya/news/2026/12/13/0021132736.shtml",
     "https://www.daily.co.jp/umaya/news/2026/12/22/0021160079.shtml",
-    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158154.shtml"
+    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158154.shtml",
+    "https://news.netkeiba.com/?no=353032&pid=news_view",
+    "https://www.daily.co.jp/umaya/navi/2026/12/21/0021159736.shtml"
    ]
   },
   "notes": [
@@ -519,15 +521,26 @@
     "partner": "単走",
     "eval": "石橋師はイメージ通りとしつつ、宝塚記念の時ほどではなく完調手前の評価"
    },
-   "final": null,
+   "final": {
+    "date": "2026/12/23",
+    "course": "栗東CW",
+    "time": "6F 82.9-5F 66.8-4F 51.7-3F 36.7",
+    "last1f": 11.5,
+    "style": "馬なり（太宰騎手騎乗、武豊騎手が見守る）",
+    "partner": "単走",
+    "eval": "出だしから行きっぷりが良く、1週前より速い時計の指示どおり6F82秒9・ラスト11秒5。最後に少し頭が上がりかけたが修正が利いた。凱旋門賞遠征明けで11着だったジャパンCより明らかに上向き。ただ1週前に陣営が宝塚記念時には及ばないと話しており、ベストの時ほどとは言い切れないためB"
+   },
    "trend": "上昇",
-   "grade": null,
-   "trainer_comment": "上籠助手は12/20の調整後、放牧後に背中や腰回りが充実して短期間で戻ってくれた、ジャパンCよりは上向いているはずと話す。昨年の有馬記念より自分を抑える力がかなりついたとし、あとは武豊騎手に任せるという。1週前は石橋師がイメージ通りとしつつ、宝塚記念の時ほどではないと話した。",
+   "grade": "B",
+   "trainer_comment": "石橋師は最終追い切りで時計は先週より速くてもいいと指示したと説明し、ジャパンCは疲れもあったのだろう、良くなっているのは間違いないと笑顔。昨年は精神面でも若かったが今は落ち着いており、馬体も回復してジャパンCより上向いているとみる。1週前の時点では、めちゃくちゃ良かった宝塚記念と比べると物足りなさはあるが調整は順調と話していた。上籠助手も放牧後に背中や腰回りが充実し、自分を抑える力がついたと話す。",
    "body_weight_note": "ジャパンCは500kg（増減なし）。12/21の馬体診断は評価B",
    "sources": [
     "https://tospo-keiba.jp/breaking_news/79043",
     "https://news.netkeiba.com/?no=352831&pid=news_view",
-    "https://www.daily.co.jp/umaya/horsecheck/P20261221MS20124.shtml"
+    "https://www.daily.co.jp/umaya/horsecheck/P20261221MS20124.shtml",
+    "https://www.sanspo.com/race/article/general/20261223-THQGM4DHM5LO3KHJLRDB3C6CSQ/",
+    "https://www.nikkansports.com/keiba/news/202612230000652.html",
+    "https://www.daily.co.jp/umaya/navi/2026/12/21/0021159736.shtml"
    ]
   },
   "notes": [
@@ -704,15 +717,27 @@
     "partner": "同厩2頭の外を先行し、直線で内の馬と併入（3頭併せ）",
     "eval": "ラスト3F 37.8秒。鞍上がほとんど動かずに抜群の切れ"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "太田助手は前走前と変わらず状態良好で疲れもないが、気が立っているので慎重に上げていく、さらに状態を上げたいと話した（報道）",
+   "final": {
+    "date": "2026/12/23",
+    "course": "美浦W",
+    "time": "6F 80.8-5F 65.8-4F 51.6-3F 37.6",
+    "last1f": 11.3,
+    "style": "馬なり（岩田望騎手騎乗）",
+    "partner": "ブルーベリーフィズ（古馬2勝クラス）を1馬身追走し、直線で内から抜き去って4馬身先着",
+    "eval": "馬なりのまま直線で一気に突き放し、6F80秒8・ラスト11秒3の好時計。1週前の3頭併せに続いて動きは鋭く、5歳末のラストランでも衰えは見えない。最終追い切りの内容は出走馬の中でも上位とみてA"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "木村師は共同会見で、天皇賞・秋はいい頑張りを見せてくれたとし、その後も大きなトラブルはないと説明。最終追い切りは道中のペースをリードホースに作ってもらい直線は馬なりで、「まだ頑張るのか」と感じるほどの動きだったと話した。ゲートはテンションが爆発するかしないかのぎりぎりの所にあり、境界線を越えないよう努めているという。一方で、馬場が悪いと着順が良くないのは現実で、良馬場の方が力を出しやすいと認め、先週の中山の馬場はきついとも話した。岩田望騎手は前走はまだ上のギアがあると感じたが、今回は状態の良さを感じる、操縦性が良く本当にまじめな馬で勝てるように乗りたいと意欲。",
    "body_weight_note": "天皇賞・秋は494kg（4kg増）。12/21の馬体診断は評価B（胸前とトモに厚みがあり毛ヅヤも冴えるが、全盛期の迫力には及ばない。仕上がりに不安はない）",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/10/0021120682.shtml",
     "https://tospo-keiba.jp/breaking_news/79010",
-    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158156.shtml"
+    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158156.shtml",
+    "https://www.sanspo.com/race/article/general/20261223-L77JA3OAX5MG7FVAT7QRNTSBN4/",
+    "https://www.sanspo.com/race/article/general/20261223-FIHEPJCOTRLYVFA2QF5NBK66UI/",
+    "https://www.sanspo.com/race/article/general/20261223-DSQUIA5N2NNIXGHKOHAFGKF56U/",
+    "https://www.nikkansports.com/keiba/news/202612230000199.html"
    ]
   },
   "notes": [
@@ -890,16 +915,27 @@
     "partner": "ミュージシャン（4歳3勝クラス）に1馬身先着",
     "eval": "ラスト3F 36.1秒。松山騎手が騎乗し、時計が優秀で余力もあったと評価"
    },
-   "final": null,
-   "trend": "上昇",
-   "grade": null,
-   "trainer_comment": "杉山晴師は1週前の時点で気になるところはなく、課題は気持ちの面だけと話した。菊花賞の出遅れを受け、ゲートは前扉・後ろ扉の両方から出す練習を取り入れた。房野助手は仕上がりに不安はなく、前走は気持ちが前に出ていたが今は落ち着いて普段も乗りやすいと話し、12/22朝も変わりなく順調で何の不安もないとした。鍵はゲートだが、騎手は練習では問題ないと話しているという。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "栗東CW",
+    "time": "4F 53.1-3F 38.0（日刊スポーツは4F 53.8）",
+    "last1f": 11.8,
+    "style": "馬なり（手綱を抱えたまま）",
+    "partner": "単走",
+    "eval": "いつもの半マイル追いだが、これまで伸ばしていたラスト100mも抱えたままにとどめ、気持ちを優先した軽い仕上げ。気負いは見られず雰囲気は良好。1週前のCW 6F 80秒9で体はできており仕上がりに不安はないが、最大の課題であるゲートと気性は追い切りでは測れないためB"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "杉山晴師は菊花賞の敗戦を踏まえて調教を少しアレンジし、最終追い切りはメンタル面への配慮から手綱を抱えたままにしたと説明、いい追い切りができたと納得の様子。メンタルにプラスに働けばとしている。松山騎手は共同会見で、菊花賞は少しイレ込みつつも状態は良く、出遅れでうまく導けなかったと振り返った。体つきがしっかりして以前の緩さはなくなったと成長を感じており、ゲートは前扉から出す練習なども加えて調教師と試行錯誤してきたという。中山は合っているが、向こう正面発走の特殊なコースでスタートが大事とみる。初の古馬相手に挑戦者のつもりで臨む。",
    "body_weight_note": "菊花賞は514kg（4kg減）。12/21の馬体診断は評価A（厚い筋肉で毛ヅヤ・張りが良く、長距離戦の反動なし）",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143578.shtml",
     "https://www.daily.co.jp/umaya/news/2026/12/21/0021156553.shtml",
     "https://www.chunichi.co.jp/article/1356737",
-    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158152.shtml"
+    "https://www.daily.co.jp/umaya/horsecheck/2026/12/21/0021158152.shtml",
+    "https://www.sanspo.com/race/article/general/20261223-QZPJDNUAQNJQVIEDJPMLEJE6LY/",
+    "https://www.sanspo.com/race/article/general/20261223-N5IBCVSMRFJMHN22A5MY5YL57I/",
+    "https://www.nikkansports.com/keiba/news/202612230000570.html"
    ]
   },
   "notes": [

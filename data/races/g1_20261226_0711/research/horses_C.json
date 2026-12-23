@@ -84,16 +84,25 @@
     "partner": "3頭併せ。オストラヴァ（4歳3勝クラス）に半馬身、ディヴァインスター（4歳3勝クラス）に約3馬身先着",
     "eval": "伊藤工騎手が騎乗。しっかりした動きで、陣営は順調と評価"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "林師は牧場からいい状態で戻り、一戦ごとに成長していると話した。芙蓉Sからの間隔は前向きにとらえ、中山芝2000mの経験もあるので心配はないとしている（報道）。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "美浦W",
+    "time": "6F 83.3",
+    "last1f": 11.3,
+    "style": "馬なり",
+    "partner": "オストラヴァ（古馬3勝クラス）と併せ馬。追走して内に入り、直線は馬なりのままクビ差先着",
+    "eval": "伊藤工騎手が騎乗。1週前（6F 83.0・終い11.2）と同水準の時計を馬なりで出し、古馬3勝クラス相手に先着。状態は維持"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "林師は最終追い切りについて、相手が動く馬だった中でいい動きだったと評価し、大きな課題はないと話した。牧場からいい状態で戻り、一戦ごとに成長しているとみており、芙蓉Sからの間隔も前向きにとらえ、中山芝2000mの経験もあるので心配はないとしている（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352308&pid=news_view",
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
-    "https://news.netkeiba.com/?no=352904&pid=news_view"
+    "https://news.netkeiba.com/?no=352904&pid=news_view",
+    "https://news.yahoo.co.jp/articles/dd347c276b1574d4816bff8b05a465aa3936af19"
    ]
   },
   "notes": [
@@ -180,7 +189,7 @@
   ],
   "training": {
    "week_before": {
-    "date": null,
+    "date": "2026/12/16",
     "course": "美浦W",
     "time": "6F 85.9",
     "last1f": 11.6,
@@ -188,17 +197,26 @@
     "partner": "3頭併せの真ん中で先着",
     "eval": "余裕のある動き"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "鹿戸師は休養で筋肉量が増え、体重も15〜20kgほど増えたと話す。相手は強くなるが条件は合っており、折り合いがつくので1F延びても問題なく、順調に来ているので力を出せても不思議はないとみる。22日は美浦坂路を63.3秒・終い15.2秒で調整した（報道）。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "美浦W",
+    "time": "6F 84.6",
+    "last1f": 11.6,
+    "style": null,
+    "partner": "併せ馬で先着",
+    "eval": "しまいで併走馬を離すとスッと反応。1週前（6F 85.9・終い11.6）より全体時計を詰め、4カ月ぶりでも態勢は整った様子"
+   },
+   "trend": "上昇",
+   "grade": "B",
+   "trainer_comment": "鹿戸師は最終追い切りについて、余裕があり、しまいに併走馬を離すとスッと反応したと話し、これで態勢は整ったとした。休養で筋肉量が増え、体重も15〜20kgほど増えたとし、相手は強いがこの馬なりにいい感じで来ていて、どれだけやれるか楽しみと期待する。折り合いがつくので1F延びても問題ないとみている（報道）。",
    "body_weight_note": "鹿戸師はレースでは前走から10kgくらい増える見込みと話している（前走コスモス賞は6kg増）",
    "sources": [
     "https://www.daily.co.jp/umaya/news/2026/12/17/0021143566.shtml",
     "https://news.netkeiba.com/?no=352339&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/17/kiji/20261217s00004048043000c.html",
     "https://news.netkeiba.com/?no=352904&pid=news_view",
-    "https://news.netkeiba.com/?no=353030&pid=news_view"
+    "https://news.netkeiba.com/?no=353030&pid=news_view",
+    "https://www.nikkansports.com/keiba/news/202612230000562.html"
    ]
   },
   "notes": [
@@ -312,13 +330,13 @@
   ],
   "training": {
    "week_before": {
-    "date": null,
+    "date": "2026/12/16",
     "course": "栗東坂路",
-    "time": null,
-    "last1f": null,
+    "time": "4F 54.9",
+    "last1f": 13.0,
     "style": null,
-    "partner": null,
-    "eval": "高野師は時計は十分で、動きの質が良いと評価。坂路の状態を考えればよく動けていたとした"
+    "partner": "単走",
+    "eval": "重心がぶれず、パワフルな脚さばきで駆け上がった。しまいは気合をつけられた。高野師は時計は目立たなくても動きの質が良いと評価"
    },
    "final": null,
    "trend": null,
@@ -328,7 +346,8 @@
    "sources": [
     "https://news.netkeiba.com/?no=352339&pid=news_view",
     "https://news.netkeiba.com/?no=352904&pid=news_view",
-    "https://www.daily.co.jp/umaya/news/2026/12/19/0021152309.shtml"
+    "https://www.daily.co.jp/umaya/news/2026/12/19/0021152309.shtml",
+    "https://news.netkeiba.com/?no=352305&pid=news_view"
    ]
   },
   "notes": [
@@ -396,17 +415,27 @@
     "partner": "3頭併せの真ん中。内のアドマイヤテラ（5歳オープン）、外のベトルス（5歳3勝クラス）に先着して最先着",
     "eval": "C.デムーロ騎手が騎乗。直線でフォームを崩さずに伸び、騎手は「動きはいい」と好感触"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "友道師は1週前について、瞬発力を感じる動きで2000mは問題ないとみる一方、頭数が一気に増える点を課題に挙げ、今週は整える程度の予定。大江助手はフットワークの良さと速いところでの余裕に素質の高さを感じると話し、体にハリが出て精神面も新馬戦の時より良くなったとして、クラシックに乗せたいと期待している（報道）。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "栗東坂路",
+    "time": "4F 53.6",
+    "last1f": 13.0,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "フットワークがしっかりして真っすぐ駆け上がり、フォームのバランスも良かった。1週前にCWの3頭併せで有馬記念出走予定のアドマイヤテラを突き放して負荷をかけ、当週は予定どおり整える調整"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "友道師は最終追い切りについて、馬なりでサッと流したがリズムよく上がっていたと評価。前向きさが出てきてどこまでやれるか楽しみとする一方、新馬戦から一気に頭数が増える点を課題に挙げる。1週前はC.デムーロ騎手が4コーナーの反応の良さを伝えていた。大江助手はフットワークの良さと速いところでの余裕に素質の高さを感じると話し、体にハリが出て精神面も新馬戦の時より良くなったとして、クラシックに乗せたいと期待している（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352422&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048038000c.html",
     "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
     "https://news.netkeiba.com/?no=352904&pid=news_view",
-    "https://news.netkeiba.com/?no=352940&pid=news_view"
+    "https://news.netkeiba.com/?no=352940&pid=news_view",
+    "https://news.netkeiba.com/?no=353124&pid=news_view",
+    "https://news.netkeiba.com/?no=352445&pid=news_view"
    ]
   },
   "notes": [

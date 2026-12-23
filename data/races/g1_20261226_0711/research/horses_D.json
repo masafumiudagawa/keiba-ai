@@ -85,17 +85,26 @@
     "partner": "バッデレイト（5歳オープン）と併せて2馬身先着",
     "eval": "北村友騎手が騎乗。道中は手綱を抑え、直線で一気に抜け出した。雨で重い馬場を苦にしなかった"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "上村師は1週前について、道中に遊ぶぐらいの余裕があったと評価し、一度使って良くなっていると話した。22日は全休明けで栗東坂路を62.2秒・終い14.8秒と軽めに上がった。柴原助手は、新馬勝ちの時点では半信半疑だったが前走で改めて走ると感じたと話し、使ったことで体が絞れて動きも軽くなったと上積みを実感している。一方で、まだ本気で走っておらず、メンタル面の成長が課題とも話す（報道）。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "栗東CW",
+    "time": "6F 81.8",
+    "last1f": 11.5,
+    "style": null,
+    "partner": "併せ馬。追走して先着",
+    "eval": "6F 81.8秒の好時計で、追走から先着。1週前（6F 82.5・終い11.4、2馬身先着）に続いてしっかり負荷をかけ、時計も上積みした"
+   },
+   "trend": "上昇",
+   "grade": "A",
+   "trainer_comment": "上村師は前走の京都2歳Sについて、手応えは十分だったが余裕があり過ぎて最後に遊んでしまった分の2着とみており、幼さが残るので真面目に走り切れるかが大事と話した。1週前は道中に遊ぶぐらいの余裕があったと評価し、一度使って良くなっているとしている。柴原助手は、使ったことで体が絞れて動きも軽くなったと上積みを実感する一方、まだ本気で走っておらず、メンタル面の成長が課題とも話す（報道）。",
    "body_weight_note": null,
    "sources": [
     "https://news.netkeiba.com/?no=352447&pid=news_view",
     "https://www.sponichi.co.jp/gamble/news/2026/12/18/kiji/20261218s00004048037000c.html",
     "https://www.sanspo.com/race/article/general/20261218-L6EMGCJ4ZNNILEUZGFNZOQ2WAU/",
     "https://news.netkeiba.com/?no=352904&pid=news_view",
-    "https://news.netkeiba.com/?no=353042&pid=news_view"
+    "https://news.netkeiba.com/?no=353042&pid=news_view",
+    "https://news.yahoo.co.jp/articles/affb82f20255bc4f6e6ee6eb59d89806aca1875d"
    ]
   },
   "notes": [
@@ -285,13 +294,23 @@
   ],
   "training": {
    "week_before": null,
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "22日は栗東坂路を単走で4F 54.1秒・終い13.5秒。重い馬場でも力強く駆け上がった。高島助手は、3戦使って体はできているので調整程度にとどめたと話し、中1週でも体調に問題はないと出走を決めた。新馬戦で見せた鋭い決め手があり、このメンバーでも差はないと思うと話している（報道）。",
+   "final": {
+    "date": "2026/12/22",
+    "course": "栗東坂路",
+    "time": "4F 54.1",
+    "last1f": 13.5,
+    "style": "余力残し",
+    "partner": "単走",
+    "eval": "エリカ賞から中1週のため火曜に軽めの調整。重い馬場でも硬さなく力強く駆け上がり、余力は十分"
+   },
+   "trend": "平行",
+   "grade": "C",
+   "trainer_comment": "高島助手は、3戦使って体はできているので調整程度にとどめたと話し、中1週でも体調に問題はないと出走を決めた。新馬戦で見せた鋭い決め手があり、器用さはないがこのメンバーでも差はないと思うと話す。吉田師はうまく展開がかみ合えばと期待している（報道）。",
    "body_weight_note": null,
    "sources": [
-    "https://www.chunichi.co.jp/article/1356747"
+    "https://www.chunichi.co.jp/article/1356747",
+    "https://news.netkeiba.com/?no=353046&pid=news_view",
+    "https://news.netkeiba.com/?no=353057&pid=news_view"
    ]
   },
   "notes": [
