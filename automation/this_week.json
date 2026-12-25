@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24 09:01",
+  "checked_at": "2026-12-25 09:01",
   "g1": [
     {
       "id": "g1_20261226_0711",
@@ -7,8 +7,8 @@
       "date": "2026-12-26",
       "post_time": "15:45",
       "netkeiba_race_id": "202606050711",
-      "entries": 21,
-      "draw_fixed": false,
+      "entries": 17,
+      "draw_fixed": true,
       "research": {
         "horses_": true,
         "experts": true,
@@ -22,8 +22,8 @@
       "date": "2026-12-27",
       "post_time": "15:40",
       "netkeiba_race_id": "202606050811",
-      "entries": 21,
-      "draw_fixed": false,
+      "entries": 16,
+      "draw_fixed": true,
       "research": {
         "horses_": true,
         "experts": true,
