@@ -725,14 +725,23 @@
     "partner": null,
     "eval": "6F 77.7秒と全体時計は速いが、道中で引っ掛かって終いは12.7秒かかった。山口助手は気配はいいと評価"
    },
-   "final": null,
-   "trend": null,
-   "grade": null,
-   "trainer_comment": "山口助手は動きは良く順調に来ていると話し、中山2500mも合い、ゲートを決めれば期待できるとみる。1週前に引っ掛かったため週末は控えめにし、12/20は坂路で4F 67.4秒の軽め。乗った感じは大丈夫で、大阪杯の頃よりノドの調子も良いという。",
+   "final": {
+    "date": "2026/12/23",
+    "course": "栗東CW",
+    "time": "6F 86.4-3F 38.4",
+    "last1f": 11.8,
+    "style": "強め",
+    "partner": null,
+    "eval": "1週前に引っ掛かったため全体は控えめにし、終いだけ伸ばす内容。ラスト1F 11.8秒"
+   },
+   "trend": "平行",
+   "grade": "B",
+   "trainer_comment": "山口助手は気配はいい、前走は田口騎手がうまく乗ってくれてこの馬らしい競馬ができたと話し、中山2500mも合うのでゲートさえ決めてくれればと期待する。1週前（6F 77.7秒）は道中で引っ掛かって終いが12.7秒かかったため週末は控えめにし、12/20は坂路で4F 67.4秒の軽め。大阪杯の頃よりノドの調子も良いという。",
    "sources": [
     "https://news.netkeiba.com/?no=352442&pid=news_view",
     "https://news.netkeiba.com/?no=352883&pid=news_view",
-    "https://news.yahoo.co.jp/articles/bbbe4f244bd01dd06a7180600584078ca34c22ba"
+    "https://news.yahoo.co.jp/articles/bbbe4f244bd01dd06a7180600584078ca34c22ba",
+    "https://www.keibanomiryoku.com/article/arima-kinen-2026-work-out.html"
    ]
   },
   "notes": [
