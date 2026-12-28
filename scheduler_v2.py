@@ -104,6 +104,15 @@ def update_weather(race: dict):
         elif precip >= 3: condition = "稍重"
         elif precip >= 1 and prob >= 60: condition = "稍重"
         else: condition = "良"
+        # 予報は当日の雨しか見ない。当日に雨がなければ、数日前の雨の残りまで調べた調査側の見立てを使う
+        if precip < 3:
+            try:
+                with open(os.path.join(RACES_DIR, race_id, "research", "experts.json"), encoding="utf-8") as f:
+                    t = (json.load(f).get("weather") or {}).get("track_condition")
+                if t in ("良", "稍重", "重", "不良"):
+                    condition = t
+            except (OSError, ValueError):
+                pass
         try:
             with open(os.path.join(RACES_DIR, race_id, "research", "track.json"), encoding="utf-8") as f:
                 off = json.load(f)
