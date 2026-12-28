@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28 13:45 JST",
+ "updated_at": "2026-12-28 20:30 JST",
  "experts": [
   {
    "name": "ペナルティ・ヒデ",
@@ -1753,10 +1753,10 @@
  "odds_fetched_at": null,
  "weather": {
   "forecast": "29日（火）の大井は晴れで、雨の心配はない。発走の15時40分ごろは気温11度前後、北寄りの弱い風の見込み。",
-  "track_condition": "重",
-  "note": "24日に約19mm、25日に約16mmの雨が降り、28日の発表は不良。26日以降は雨がなく晴れているが、冬は乾きが遅く、29日は重か不良のままと推定。昨年も重馬場で勝ち時計は2分4秒3だった。当日は発表馬場に自動で置き換わる。",
+  "track_condition": "不良",
+  "note": "24日に約19mm、25日に約16mmの雨が降り、28日は晴れても一日中不良の発表だった。冬は乾きが遅く、29日も重か不良で始まると推定。昨年も重馬場で勝ち時計は2分4秒3だった。当日は発表馬場に自動で置き換わる。",
   "source": "https://open-meteo.com/、https://nar.netkeiba.com/race/shutuba.html?race_id=202644122802",
-  "updated_at": "2026-12-28 13:45 JST"
+  "updated_at": "2026-12-28 20:30 JST"
  },
  "pace_forecast": {
   "leaders": [
@@ -1765,12 +1765,12 @@
    "フォーエバーヤング"
   ],
   "expected_pace": "H",
-  "comment": "逃げ候補は⑥フィンガーと⑫イッテラッシャイ。同じ大井2000mのジャパンダートクラシックでは2頭が前半3F34.0秒で競り合い、9着と16着に沈んだ。今回は⑥が内で、羽田盃・東京ダービーを逃げ切った戸崎騎手に戻るため、⑥が先手を取る可能性が高い。⑫は控えるか競るかで流れが変わる。⑤フォーエバーヤング・⑧アウトレンジ・⑭メルカントゥールが好位、⑦セラフィックコール・⑪ディクテオンが中団、③ホウオウルーレットが後方。前半3F35秒台のやや速い流れとみる（推定）。昨年は前半3F35.4秒・後半3F38.8秒で、8番手のディクテオンが差し切った。",
+  "comment": "逃げ候補は⑥フィンガーと⑫イッテラッシャイ。同じ大井2000mのジャパンダートクラシックでは2頭が前半3F34.0秒で競り合い、9着と16着に沈んだ。今回は⑥が内で、羽田盃・東京ダービーを逃げ切った戸崎騎手に戻るため、⑥が先手を取る可能性が高い。⑫は控えるか競るかで流れが変わる。⑤フォーエバーヤング・⑧アウトレンジ・⑭メルカントゥールが好位、⑦セラフィックコール・⑪ディクテオンが中団、③ホウオウルーレットが後方。前半3F35秒台のやや速い流れとみる（推定）。昨年は前半3F35.4秒・後半3F38.8秒で、8番手のディクテオンが差し切った。ただし28日の大井は不良馬場で逃げ・先行馬の粘り込みが続いており、前が競り合わなければ好位の馬がそのまま残る形になりやすい（推定）。",
   "sources": [
    "https://db.netkeiba.com/race/202644100711/",
    "https://db.netkeiba.com/race/202544122909/"
   ],
-  "updated_at": "2026-12-28 13:45 JST"
+  "updated_at": "2026-12-28 20:30 JST"
  },
  "trends": [
   "コース: 大井ダート2000mは外回り。最初のコーナーまで約500m、直線は386mと地方では長く、差しも届く。",
@@ -1781,9 +1781,16 @@
   "脚質: 4コーナー2〜4番手の馬が1着5回・2着4回・3着5回・着外16回（3着内率46.7%）で最も良く、5〜8番手が1着4回・2着5回・3着4回・着外27回（32.5%）。逃げ切りは2017年コパノリッキーの1回だけで、9番手以下は1着0回・2着0回・3着1回・着外57回。直線は386mあり、4コーナーで中団より前にいて長く脚を使える馬が勝つ（独自集計）",
   "所属: 過去10年の3着内率はJRA所属馬37.7%、地方所属馬5.8%。地方馬の勝ちは昨年のディクテオンだけ。"
  ],
- "track_bias": "28日の大井は不良の発表。24〜25日の雨が残り、砂が締まって時計は出やすい（推定）。28日のレース結果はまだ出ておらず、内外や脚質の偏りは分からない。前開催の結果もここには反映していない。",
+ "track_bias": "28日の大井は晴れでも不良の発表で、24〜25日の雨が残っている。8Rまでの8レースは、4コーナー先頭の馬が6勝し、残る2勝も4コーナー2番手と5〜7番手から。差して勝った馬はほとんどおらず、前に行った馬がそのまま粘る決着が続いた。勝ち馬の枠は内から外まで散らばり、内外の差ははっきりしない。時計は速く、C2クラスのダート1600mが1分42秒8（逃げ切り）。砂が締まって前が止まりにくい馬場で、29日も同じ傾向なら先行馬に有利、後方から差す馬には厳しい（推定）。",
  "track_bias_sources": [
-  "https://nar.netkeiba.com/race/shutuba.html?race_id=202644122802"
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122801",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122802",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122803",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122804",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122805",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122806",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122807",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122808"
  ],
  "sources": [
   "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/",
@@ -1795,6 +1802,7 @@
   "https://news.yahoo.co.jp/articles/ae80fbb6ad82213c5f706d04520661f963704612",
   "https://news.yahoo.co.jp/articles/6e65ebb37e315353511069ea3f24361a0ec791e1",
   "https://news.netkeiba.com/?pid=news_view&no=353842",
-  "https://nar.netkeiba.com/race/shutuba.html?race_id=202644122909"
+  "https://nar.netkeiba.com/race/shutuba.html?race_id=202644122909",
+  "https://nar.netkeiba.com/race/result.html?race_id=202644122801"
  ]
 }
