@@ -9,6 +9,7 @@ usage: python scripts/build_race_from_research.py japan_cup_2026
   weather.csv         experts.json の weather
   entries.csv         sire / dam_sire / 前走 を補完（行・枠順はそのまま）
 """
+import json
 import os
 import sys
 from datetime import datetime
@@ -100,8 +101,10 @@ def main(race_id: str):
 
     w = experts.get("weather") or {}
     if w:
+        with open(os.path.join(race_dir, "config.json"), encoding="utf-8") as f:
+            venue = json.load(f).get("venue", "")
         pd.DataFrame([{
-            "location": "東京", "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "location": venue, "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "race_date": "", "forecast": w.get("forecast"),
             "predicted_track_condition": w.get("track_condition") or "良",
         }]).to_csv(os.path.join(race_dir, "weather.csv"), index=False, encoding="utf-8-sig")

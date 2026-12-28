@@ -3,7 +3,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 TYPES = {"Tansho": "単勝", "Fukusho": "複勝", "Wakuren": "枠連", "Umaren": "馬連", "Wide": "ワイド", "Umatan": "馬単", "Fuku3": "3連複", "Tan3": "3連単"}
 def T(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.replace("&nbsp;", " "))).strip()
 def fetch_payouts(rid):
-    h = requests.get(f"https://race.netkeiba.com/race/result.html?race_id={rid}", headers=UA, timeout=20).content.decode("utf-8", "replace")
+    h = requests.get(f"https://{'nar' if int(str(rid)[4:6]) > 10 else 'race'}.netkeiba.com/race/result.html?race_id={rid}", headers=UA, timeout=20).content.decode("utf-8", "replace")
     h = re.sub(r"\s+", " ", h)
     out = {}
     for cls, name in TYPES.items():

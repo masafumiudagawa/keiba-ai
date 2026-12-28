@@ -24,8 +24,14 @@ def _T(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.replace("&nbsp;", " "))).strip()
 
 
+def netkeiba_host(rid: str) -> str:
+    """race_id の5〜6桁目が場コード。01〜10 が中央、それ以外（大井 44 など）は地方のページにある"""
+    code = str(rid)[4:6]
+    return "nar.netkeiba.com" if code.isdigit() and int(code) > 10 else "race.netkeiba.com"
+
+
 def fetch_payouts(rid: str) -> dict | None:
-    h = requests.get(f"https://race.netkeiba.com/race/result.html?race_id={rid}", headers=UA, timeout=20).content.decode("utf-8", "replace")
+    h = requests.get(f"https://{netkeiba_host(rid)}/race/result.html?race_id={rid}", headers=UA, timeout=20).content.decode("utf-8", "replace")
     h = re.sub(r"\s+", " ", h)
     out = {}
     for cls, name in TYPES.items():
@@ -53,6 +59,12 @@ def fetch_payouts(rid: str) -> dict | None:
         od = re.search(r'class="Odds_Ninki">\s*([\d.]+)', r)
         if no and od:
             win_odds.setdefault(no.group(1), float(od.group(1)))
+    if not win_odds:   # 地方の結果ページは行の作りが違う
+        for r in re.findall(r"<tr ?>(.*?)</tr>", h):
+            no = re.search(r'<td class="Num Waku"> <div>\s*(\d+)', r)
+            od = re.search(r'<td class="Odds Txt_R"> <span[^>]*>\s*([\d,.]+)', r)
+            if no and od:
+                win_odds.setdefault(no.group(1), float(od.group(1).replace(",", "")))
     return {"payouts": out, "order": order, "win_odds": win_odds, "fetched_at": time.strftime("%Y-%m-%d %H:%M")}
 
 

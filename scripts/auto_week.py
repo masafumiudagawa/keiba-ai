@@ -247,6 +247,26 @@ def ensure_g1(g: dict) -> dict:
             "research": {k: any(f.startswith(k) for f in rs) for k in ("horses_", "experts", "reviews", "weights")}}
 
 
+def regional_g1(today, days: int, seen: set) -> list[dict]:
+    """中央の一覧に出ない地方の G1（東京大賞典など）。手で作った data/races/g1_*/ のうち今日〜days 日先のものを足す"""
+    out = []
+    for name in sorted(os.listdir(RACES)):
+        cp = os.path.join(RACES, name, "config.json")
+        if name in seen or not name.startswith("g1_") or not os.path.exists(cp):
+            continue
+        cfg = json.load(open(cp, encoding="utf-8"))
+        rid = str(cfg.get("netkeiba_race_id") or "")
+        if not (rid[4:6].isdigit() and int(rid[4:6]) > 10):
+            continue
+        if not today.isoformat() <= cfg.get("date", "") <= (today + timedelta(days=days)).isoformat():
+            continue
+        rs = os.listdir(os.path.join(RACES, name, "research"))
+        out.append({"id": name, "name": cfg["name"], "date": cfg["date"], "post_time": cfg.get("post_time"),
+                    "netkeiba_race_id": rid, "regional": True, "entries": cfg.get("field_size"), "draw_fixed": True,
+                    "research": {k: any(f.startswith(k) for f in rs) for k in ("horses_", "experts", "reviews", "weights")}})
+    return out
+
+
 def ensure_win5() -> list[dict]:
     out = []
     for c in find_win5():
@@ -275,6 +295,7 @@ def main():
                 g1s.append(ensure_g1(g))
             except Exception as e:  # noqa: BLE001
                 g1s.append({"race_id": g["race_id"], "error": str(e)})
+    g1s += regional_g1(today, a.days, {g.get("id") for g in g1s})
     w5 = ensure_win5()
     st = {"checked_at": now_jst().strftime("%Y-%m-%d %H:%M"), "g1": g1s, "win5": w5,
           "fetched_ok": OK[0], "fetch_failed": len(FAILS)}

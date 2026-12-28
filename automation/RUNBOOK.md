@@ -30,6 +30,11 @@ cat automation/this_week.json    # 今週の G1・WIN5 と、調査ファイル�
 `auto_week.py` が終了コード 2 で止まり `fetch_error` が出たら、netkeiba に接続できていない（ブロックかネットワーク制限）。そのときは `this_week.json` だけはコミットせず元に戻し、**調査は止めずに続ける**。対象は既にある `data/races/g1_*/config.json`（日付が今日〜7日先）と `data/win5/<date>.json` から判断し、情報は JRA・スポーツ紙（サンスポ・日刊・スポニチ・デイリー）・WebSearch で集める。最後の報告に「netkeiba 不通」と書く。
 
 `this_week.json` の `g1[].research` が false の項目、`win5[]`（土日2回の週は2件）の `researched_legs` が 5 未満なら、下のフェーズに沿って埋める。
+**地方の G1（東京大賞典など）**: `this_week.json` の `g1[]` に `"regional": true` で出る。JRA の G1 と同じフェーズ（前日夜・当日朝・当日直前・レース後の記録）で更新する。違う点は次のとおり。
+- 出馬表・発表馬場・馬体重・払戻のページは `https://nar.netkeiba.com/race/shutuba.html?race_id=<id>`（結果は `result.html`）。`auto_week.py` は出馬表を更新しないので、取消・乗り替わりはこのページで確かめ、`entries.csv` と `reviews.json` を手で直す。
+- 含水率・クッション値の発表は無い。その日の同じ競馬場の前のレース結果から、時計・脚質・内外の傾向を `track_bias` に書く。
+- 新しい地方の G1 は自動では見つからない。`data/races/g1_20261229_2909/` を手本にフォルダを作る。
+
 G1 も WIN5 も無い週は、何もせず終了してよい（`automation/this_week.json` の更新だけコミット）。
 
 ## フェーズ（ルーティンは毎日動く。プロンプトに書かれたフェーズを、レース日までの日数で判断して実行。祝日の月曜開催などもあるので曜日ではなく日付で考える）

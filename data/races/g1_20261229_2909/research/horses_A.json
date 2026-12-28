@@ -1,0 +1,885 @@
+{
+ "リベイクフルシティ": {
+  "profile": {
+   "sire": "マジェスティックウォリアー",
+   "dam": "ラッキーバトル",
+   "dam_sire": "バトルプラン",
+   "trainer": "宗形竹見 (大井)",
+   "owner": null,
+   "breeder": null,
+   "career": "通算35戦10勝。1着10回・2着4回・3着0回・着外21回",
+   "running_style": "先行",
+   "course_record": "大井ダート2000mは1着0回・2着0回・3着0回・着外4回。大井全体では1着8回・2着4回・3着0回・着外19回。重・不良のダートは1着3回・2着1回・3着0回・着外5回。",
+   "sources": [
+    "https://db.netkeiba.com/horse/2020102226/"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/12/02",
+    "race_name": "勝島王冠",
+    "grade": "重賞",
+    "venue": "大井",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 5,
+    "popularity": 3,
+    "jockey": "和田譲治",
+    "time": "1:53.8",
+    "margin": "1.2",
+    "passing": "6→6→5→6番手",
+    "last3f": 38.1,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "前半3F37.5秒・後半3F37.3秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "6→6→5→6番手で運び、1.2秒差の5着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202644120211/"
+    ]
+   },
+   {
+    "date": "2026/09/16",
+    "race_name": "東京記念",
+    "grade": "重賞",
+    "venue": "大井",
+    "distance": 2400,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 11,
+    "finish": 2,
+    "popularity": 3,
+    "jockey": "和田譲治",
+    "time": "2:36.4",
+    "margin": "0.7",
+    "passing": "3→2→2→1番手",
+    "last3f": 39.5,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "前半3F39.2秒・後半3F39.0秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "大井2400mで早めに先頭に立ったが、セラフィックコールに0.7秒離された2着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202644091611/"
+    ]
+   },
+   {
+    "date": "2026/08/26",
+    "race_name": "フリオーソレジェンドカップ",
+    "grade": "重賞",
+    "venue": "船橋",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 13,
+    "finish": 1,
+    "popularity": 4,
+    "jockey": "和田譲治",
+    "time": "1:53.3",
+    "margin": "-0.3",
+    "passing": "10→9→10→8番手",
+    "last3f": 38.7,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F35.3秒・後半3F40.2秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "10→9→10→8番手で運び、勝利。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643082611/"
+    ]
+   },
+   {
+    "date": "2026/05/20",
+    "race_name": "大井記念",
+    "grade": "重賞",
+    "venue": "大井",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 16,
+    "finish": 5,
+    "popularity": 2,
+    "jockey": "和田譲治",
+    "time": "2:06.0",
+    "margin": "1.8",
+    "passing": "8→8→7→7番手",
+    "last3f": 39.1,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F36.2秒・後半3F39.2秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "8→8→7→7番手で運び、1.8秒差の5着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202644052011/"
+    ]
+   },
+   {
+    "date": "2026/04/16",
+    "race_name": "ブリリアントカップ",
+    "grade": "重賞",
+    "venue": "大井",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 16,
+    "finish": 1,
+    "popularity": 6,
+    "jockey": "和田譲治",
+    "time": "1:52.6",
+    "margin": "-0.9",
+    "passing": "6→7→7→5番手",
+    "last3f": 38.0,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "前半3F36.8秒・後半3F38.8秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "6→7→7→5番手で運び、勝利。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202644041611/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/12/16",
+    "course": "大井・外回り",
+    "time": "5F 68.5-3F 37.6",
+    "last1f": null,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": null
+   },
+   "final": {
+    "date": "2026/12/25",
+    "course": "大井・外回り(不良)",
+    "time": "5F 67.6-3F 37.7",
+    "last1f": null,
+    "style": "馬なり",
+    "partner": "単走",
+    "eval": "無理をさせない内容で、目立つ時計ではない"
+   },
+   "trend": "平行線",
+   "grade": "B",
+   "trainer_comment": null,
+   "sources": [
+    "https://umasiru.com/archives/22912",
+    "https://rihua-keiba.com/workout/%E3%80%90%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E3%80%91%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E8%A8%BA%E6%96%AD/"
+   ]
+  },
+  "notes": []
+ },
+ "ジュンゴールド": {
+  "profile": {
+   "sire": "エピファネイア",
+   "dam": "ジュントップヒトミ",
+   "dam_sire": "ゼンノロブロイ",
+   "trainer": "水上直人 (浦和)",
+   "owner": null,
+   "breeder": null,
+   "career": "通算22戦2勝。1着2回・2着0回・3着2回・着外18回",
+   "running_style": "追込",
+   "course_record": "大井ダート2000mは初めて。大井で走るのも初めて。重・不良のダートは1着0回・2着0回・3着0回・着外1回。",
+   "sources": [
+    "https://db.netkeiba.com/horse/2021105591/"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/12/22",
+    "race_name": "師走特別",
+    "grade": "",
+    "venue": "浦和",
+    "distance": 1500,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 11,
+    "finish": 8,
+    "popularity": 9,
+    "jockey": "保園翔也",
+    "time": "1:35.3",
+    "margin": "0.8",
+    "passing": "11→10→10→7番手",
+    "last3f": 39.2,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "11→10→10→7番手で運び、0.8秒差の8着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202642122210/"
+    ]
+   },
+   {
+    "date": "2026/11/27",
+    "race_name": "信州産はちみつ賞特別",
+    "grade": "",
+    "venue": "浦和",
+    "distance": 1500,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 10,
+    "popularity": 10,
+    "jockey": "保園翔也",
+    "time": "1:37.5",
+    "margin": "2.4",
+    "passing": "10→8→3→5番手",
+    "last3f": 39.9,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "10→8→3→5番手で運び、2.4秒差の10着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202642112710/"
+    ]
+   },
+   {
+    "date": "2026/08/18",
+    "race_name": "岩手県知事杯OROカップ",
+    "grade": "重賞",
+    "venue": "盛岡",
+    "distance": 1700,
+    "surface": "芝",
+    "track": "良",
+    "field_size": 13,
+    "finish": 4,
+    "popularity": 8,
+    "jockey": "保園翔也",
+    "time": "1:44.1",
+    "margin": "0.2",
+    "passing": "9→9→8→9番手",
+    "last3f": 36.8,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "9→9→8→9番手で運び、0.2秒差の4着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202635081811/"
+    ]
+   },
+   {
+    "date": "2026/08/04",
+    "race_name": "納涼特別",
+    "grade": "",
+    "venue": "船橋",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 5,
+    "popularity": 10,
+    "jockey": "保園翔也",
+    "time": "1:44.7",
+    "margin": "1.0",
+    "passing": "7→7→6→5番手",
+    "last3f": 38.0,
+    "last3f_rank": null,
+    "pace": "S",
+    "pace_detail": "前半3F39.2秒・後半3F37.8秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "7→7→6→5番手で運び、1.0秒差の5着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643080411/"
+    ]
+   },
+   {
+    "date": "2026/07/15",
+    "race_name": "ハロー,ウラワールド",
+    "grade": "",
+    "venue": "浦和",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 7,
+    "popularity": 7,
+    "jockey": "西啓太",
+    "time": "2:10.3",
+    "margin": "2.4",
+    "passing": "7→7→6→6番手",
+    "last3f": 38.8,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "前半3F38.3秒・後半3F37.9秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "7→7→6→6番手で運び、2.4秒差の7着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202642071512/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {},
+   "final": {},
+   "trend": "",
+   "grade": "C",
+   "trainer_comment": "22日に走ったばかりの連闘で、最終追い切りは軽めの調整だけ。",
+   "sources": [
+    "https://rihua-keiba.com/workout/%E3%80%90%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E3%80%91%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E8%A8%BA%E6%96%AD/",
+    "https://umasiru.com/archives/22912"
+   ]
+  },
+  "notes": []
+ },
+ "ホウオウルーレット": {
+  "profile": {
+   "sire": "ロージズインメイ",
+   "dam": "オメガフレグランス",
+   "dam_sire": "ゴールドアリュール",
+   "trainer": "栗田徹 (美浦)",
+   "owner": null,
+   "breeder": null,
+   "career": "通算31戦8勝。1着8回・2着5回・3着0回・着外18回",
+   "running_style": "差し",
+   "course_record": "大井ダート2000mは1着0回・2着0回・3着0回・着外1回。大井全体では1着0回・2着0回・3着0回・着外1回。重・不良のダートは1着2回・2着1回・3着0回・着外3回。",
+   "sources": [
+    "https://db.netkeiba.com/horse/2019105746/"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/11/03",
+    "race_name": "JBCクラシック",
+    "grade": "JpnI",
+    "venue": "金沢",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 12,
+    "finish": 2,
+    "popularity": 3,
+    "jockey": "岩田康誠",
+    "time": "2:12.2",
+    "margin": "0.9",
+    "passing": "10→9→8→6番手",
+    "last3f": 37.4,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 1,
+    "content_comment": "後方10番手から4コーナー6番手まで上げ、メンバー最速の上がり37.4秒で2着。勝ったアウトレンジには0.9秒離された。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202646110309/"
+    ]
+   },
+   {
+    "date": "2026/09/22",
+    "race_name": "白山大賞典",
+    "grade": "JpnIII",
+    "venue": "金沢",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 12,
+    "finish": 1,
+    "popularity": 5,
+    "jockey": "岩田康誠",
+    "time": "2:13.9",
+    "margin": "-0.5",
+    "passing": "10→10→1→1番手",
+    "last3f": 38.3,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 1,
+    "content_comment": "3コーナーで一気に先頭へ動き、そのまま0.5秒差で押し切った。アウトレンジに勝ったが、斤量は1kg軽かった。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202646092211/"
+    ]
+   },
+   {
+    "date": "2026/05/04",
+    "race_name": "名古屋グランプリ",
+    "grade": "JpnII",
+    "venue": "名古屋",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 12,
+    "finish": 7,
+    "popularity": 3,
+    "jockey": "岩田康誠",
+    "time": "2:17.5",
+    "margin": "1.8",
+    "passing": "4→6→8番手",
+    "last3f": 40.0,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": -1,
+    "content_comment": "早めに動いたが伸びず、1.8秒差の7着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202648050411/"
+    ]
+   },
+   {
+    "date": "2026/04/08",
+    "race_name": "川崎記念",
+    "grade": "JpnI",
+    "venue": "川崎",
+    "distance": 2100,
+    "surface": "ダート",
+    "track": "稍重",
+    "field_size": 11,
+    "finish": 4,
+    "popularity": 7,
+    "jockey": "岩田康誠",
+    "time": "2:15.9",
+    "margin": "1.3",
+    "passing": "11→11→8→7番手",
+    "last3f": 38.5,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "最後方11番手から7番手まで上げて4着。前が残る流れで1.3秒差は届かない位置だった。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202645040811/"
+    ]
+   },
+   {
+    "date": "2025/12/29",
+    "race_name": "東京大賞典",
+    "grade": "G1",
+    "venue": "大井",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 15,
+    "finish": 5,
+    "popularity": 5,
+    "jockey": "岩田康誠",
+    "time": "2:05.7",
+    "margin": "1.4",
+    "passing": "10→9→8→7番手",
+    "last3f": 39.2,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F35.4秒・後半3F38.8秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "昨年のこのレース。10番手から7番手まで上げたが、上がり39.2秒と伸びが鈍く1.4秒差の5着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202544122909/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/12/17",
+    "course": "美浦W",
+    "time": "6F 84.3",
+    "last1f": 12.0,
+    "style": null,
+    "partner": null,
+    "eval": null
+   },
+   "final": {
+    "date": "2026/12/24",
+    "course": "美浦W(重)",
+    "time": "5F 69.4-3F 38.5",
+    "last1f": 11.6,
+    "style": "馬なり",
+    "partner": "2歳1勝クラスの馬に半馬身遅れ",
+    "eval": "馬なりのまま差を詰めた。馬体は仕上がっている"
+   },
+   "trend": "好調維持",
+   "grade": "A",
+   "trainer_comment": "栗田師は、動きに弾みがあり、手前の替え方も良かったと話した。",
+   "sources": [
+    "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-oikiri-2026/",
+    "https://umasiru.com/archives/22912",
+    "https://news.yahoo.co.jp/articles/ae80fbb6ad82213c5f706d04520661f963704612"
+   ]
+  },
+  "notes": []
+ },
+ "ケンシレインボー": {
+  "profile": {
+   "sire": "レインボーライン",
+   "dam": "グローリアスイリス",
+   "dam_sire": "メイショウサムソン",
+   "trainer": "佐藤裕太 (船橋)",
+   "owner": null,
+   "breeder": null,
+   "career": "通算20戦4勝。1着4回・2着1回・3着1回・着外14回",
+   "running_style": "差し",
+   "course_record": "大井ダート2000mは1着0回・2着0回・3着0回・着外2回。大井全体では1着0回・2着0回・3着0回・着外4回。重・不良のダートは1着1回・2着0回・3着1回・着外6回。",
+   "sources": [
+    "https://db.netkeiba.com/horse/2022106883/"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/12/08",
+    "race_name": "好機到来特別",
+    "grade": "",
+    "venue": "船橋",
+    "distance": 1700,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 14,
+    "finish": 4,
+    "popularity": 5,
+    "jockey": "山中悠希",
+    "time": "1:48.0",
+    "margin": "1.1",
+    "passing": "5→5→3→3番手",
+    "last3f": 38.6,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "5→5→3→3番手で運び、1.1秒差の4着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643120812/"
+    ]
+   },
+   {
+    "date": "2026/11/06",
+    "race_name": "大福山特別",
+    "grade": "",
+    "venue": "船橋",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 14,
+    "finish": 6,
+    "popularity": 10,
+    "jockey": "山中悠希",
+    "time": "1:57.0",
+    "margin": "0.8",
+    "passing": "7→7→3→1番手",
+    "last3f": 41.8,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F35.5秒・後半3F41.4秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "7→7→3→1番手で運び、0.8秒差の6着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643110611/"
+    ]
+   },
+   {
+    "date": "2026/10/02",
+    "race_name": "千葉ダートマイル",
+    "grade": "OP",
+    "venue": "船橋",
+    "distance": 1600,
+    "surface": "ダート",
+    "track": "重",
+    "field_size": 14,
+    "finish": 12,
+    "popularity": 12,
+    "jockey": "山中悠希",
+    "time": "1:44.0",
+    "margin": "2.3",
+    "passing": "9→9→10→10番手",
+    "last3f": 41.2,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F36.5秒・後半3F40.3秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "9→9→10→10番手で運び、2.3秒差の12着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643100211/"
+    ]
+   },
+   {
+    "date": "2026/04/02",
+    "race_name": "アンデルセン特別",
+    "grade": "",
+    "venue": "船橋",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "不良",
+    "field_size": 12,
+    "finish": 8,
+    "popularity": 10,
+    "jockey": "山中悠希",
+    "time": "1:57.3",
+    "margin": "1.7",
+    "passing": "6→6→6→5番手",
+    "last3f": 41.7,
+    "last3f_rank": null,
+    "pace": "H",
+    "pace_detail": "前半3F36.2秒・後半3F41.0秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "6→6→6→5番手で運び、1.7秒差の8着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643040212/"
+    ]
+   },
+   {
+    "date": "2026/03/11",
+    "race_name": "ダイオライト記念",
+    "grade": "JpnII",
+    "venue": "船橋",
+    "distance": 2400,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 12,
+    "finish": 10,
+    "popularity": 11,
+    "jockey": "山中悠希",
+    "time": "2:44.1",
+    "margin": "6.9",
+    "passing": "10→8→10→10番手",
+    "last3f": 45.1,
+    "last3f_rank": null,
+    "pace": "M",
+    "pace_detail": "前半3F38.7秒・後半3F40.0秒",
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "10→8→10→10番手で運び、6.9秒差の10着。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/202643031111/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {},
+   "final": {
+    "date": "2026/12/25",
+    "course": "船橋・外回り(重)",
+    "time": "5F 67.4-3F 38.1",
+    "last1f": null,
+    "style": "強め",
+    "partner": "単走",
+    "eval": "前走時の馬なりより遅い時計"
+   },
+   "trend": "平行線",
+   "grade": "C",
+   "trainer_comment": null,
+   "sources": [
+    "https://umasiru.com/archives/22912",
+    "https://rihua-keiba.com/workout/%E3%80%90%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E3%80%91%E8%BF%BD%E3%81%84%E5%88%87%E3%82%8A%E8%A8%BA%E6%96%AD/"
+   ]
+  },
+  "notes": []
+ },
+ "フォーエバーヤング": {
+  "profile": {
+   "sire": "リアルスティール",
+   "dam": "フォエヴァーダーリング",
+   "dam_sire": "Congrats",
+   "trainer": "矢作芳人 (栗東)",
+   "owner": null,
+   "breeder": null,
+   "career": "通算17戦12勝。1着12回・2着1回・3着3回・着外1回",
+   "running_style": "先行",
+   "course_record": "大井ダート2000mは1着2回・2着0回・3着0回・着外0回。大井全体では1着2回・2着0回・3着0回・着外0回。重・不良のダートは経験がない。",
+   "sources": [
+    "https://db.netkeiba.com/horse/2021105727/"
+   ]
+  },
+  "races": [
+   {
+    "date": "2026/11/01",
+    "race_name": "BCクラシック",
+    "grade": "G1",
+    "venue": "キーンランド",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": null,
+    "finish": 5,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": null,
+    "margin": null,
+    "passing": null,
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 0,
+    "content_comment": "好スタートから2番手につけたが、勝負どころで手が動いても反応が鈍く、直線で失速。ソヴリンティに差し切られ、17戦目で初めて3着を外した。理由ははっきりしておらず、状態面の不安が残る負け方。",
+    "jockey_comment": "坂井騎手は、調教の時からいつもと違う感じがあり、ゲートの周りでも落ち着きがなかったと振り返った。矢作師も敗因をつかみ切れていない。",
+    "sources": [
+     "https://db.netkeiba.com/race/2026F5010112/"
+    ]
+   },
+   {
+    "date": "2026/09/19",
+    "race_name": "JCゴールドC",
+    "grade": "G1",
+    "venue": "ベルモントパーク",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 4,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": "2:01.23",
+    "margin": "-0.5",
+    "passing": "2→2→1→1番手",
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 1,
+    "content_comment": "4頭立ての2番手から早めに先頭に立ち、0.5秒差をつけて完勝。海外G1の4勝目。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/2026FD010105/"
+    ]
+   },
+   {
+    "date": "2026/03/29",
+    "race_name": "ドバイワールドC",
+    "grade": "G1",
+    "venue": "メイダン",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 9,
+    "finish": 2,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": "2:04.5",
+    "margin": "0.2",
+    "passing": "2→2→2→2番手",
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 1,
+    "content_comment": "2番手から運んで勝ち馬に0.2秒差の2着。世界の一線級を相手に崩れていない。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/2026J0010109/"
+    ]
+   },
+   {
+    "date": "2026/02/15",
+    "race_name": "サウジC",
+    "grade": "G1",
+    "venue": "キングアブドゥル",
+    "distance": 1800,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 13,
+    "finish": 1,
+    "popularity": 1,
+    "jockey": "坂井瑠星",
+    "time": "1:51.02",
+    "margin": "-0.2",
+    "passing": "4→5→4→1番手",
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 2,
+    "content_comment": "好位から4コーナーで先頭に立ち、0.2秒差で押し切ってサウジC連覇。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/2026P0010109/"
+    ]
+   },
+   {
+    "date": "2025/11/01",
+    "race_name": "BCクラシック",
+    "grade": "G1",
+    "venue": "デルマー",
+    "distance": 2000,
+    "surface": "ダート",
+    "track": "良",
+    "field_size": 9,
+    "finish": 1,
+    "popularity": 2,
+    "jockey": "坂井瑠星",
+    "time": "2:00.19",
+    "margin": "-0.1",
+    "passing": "2→3→1→1番手",
+    "last3f": null,
+    "last3f_rank": null,
+    "pace": null,
+    "pace_detail": null,
+    "trouble": null,
+    "content_grade": 2,
+    "content_comment": "2〜3番手から3コーナーで先頭に立ち、そのまま押し切った。日本調教馬で初めてのBCクラシック制覇。",
+    "jockey_comment": null,
+    "sources": [
+     "https://db.netkeiba.com/race/2025FP010109/"
+    ]
+   }
+  ],
+  "training": {
+   "week_before": {
+    "date": "2026/12/16",
+    "course": "栗東CW",
+    "time": "6F 80.6",
+    "last1f": 11.4,
+    "style": "直線で一杯",
+    "partner": "3頭併せ。3勝クラスの相手にクビ差遅れ",
+    "eval": "時計は出たが、追われてから加速に時間がかかった"
+   },
+   "final": {
+    "date": "2026/12/24",
+    "course": "栗東CW",
+    "time": "6F 80.7",
+    "last1f": 11.4,
+    "style": "一杯",
+    "partner": "3頭併せ。未勝利馬には先着、3勝クラスのオリーブグリーンに遅れ",
+    "eval": "一度は前に出たが差し返された。いい頃の迫力には届かない"
+   },
+   "trend": "良化途上",
+   "grade": "C",
+   "trainer_comment": "矢作師は、最後に抜け切らないところが本当にいい時と違い、いいところ7分くらいと率直に話した。残り5日間で少しでも上向かせ、あとは底力に懸けるという。",
+   "sources": [
+    "https://news.yahoo.co.jp/articles/ae80fbb6ad82213c5f706d04520661f963704612",
+    "https://umasiru.com/archives/22912",
+    "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-oikiri-2026/"
+   ]
+  },
+  "notes": []
+ }
+}

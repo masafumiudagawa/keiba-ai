@@ -132,15 +132,22 @@ def update_weather(race: dict):
         log.error(f"  天気更新エラー: {e}")
 
 
+def _nk_host(netkeiba_race_id: str) -> str:
+    """race_id の5〜6桁目が場コード。01〜10 が中央、それ以外（大井 44 など）は地方のページにある"""
+    code = str(netkeiba_race_id)[4:6]
+    return "nar.netkeiba.com" if code.isdigit() and int(code) > 10 else "race.netkeiba.com"
+
+
 def update_track_official(race: dict) -> str | None:
     """当日の発表馬場（出馬表の「馬場:良」など）を取り、weather.csv の predicted_track_condition と
     research/track.json に書く。天気予報からの推定より優先される。"""
     import re
     nk = race.get("netkeiba_race_id", "")
     rid = race.get("id", "")
-    if not nk or race.get("course_type") == "nar":
+    if not nk:
         return None
-    html = requests.get(f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}",
+    page = f"https://{_nk_host(nk)}/race/shutuba.html?race_id={nk}"
+    html = requests.get(page,
                         headers={"User-Agent": "Mozilla/5.0"}, timeout=20).content.decode("utf-8", "replace")
     d1 = re.search(r'<div class="RaceData01">(.*?)</div>', html, re.S)
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d1.group(1))) if d1 else ""
@@ -151,7 +158,7 @@ def update_track_official(race: dict) -> str | None:
     rdir = os.path.join(RACES_DIR, rid)
     os.makedirs(os.path.join(rdir, "research"), exist_ok=True)
     rec = {"track": tr.group(1), "weather": wt.group(1) if wt else "", "fetched_at": _now_jst().strftime("%Y-%m-%d %H:%M"),
-           "race_date": race.get("date", ""), "source": f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}"}
+           "race_date": race.get("date", ""), "source": page}
     with open(os.path.join(rdir, "research", "track.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=2)
     wpath = os.path.join(rdir, "weather.csv")
@@ -445,7 +452,7 @@ def update_horse_weights(race: dict) -> bool:
     import re
     race_id = race.get("id", "")
     nk = race.get("netkeiba_race_id", "")
-    if not nk or race.get("course_type") == "nar":
+    if not nk:
         return False
     rdir = os.path.join(RACES_DIR, race_id)
     out = os.path.join(rdir, "research", "weights.json")
@@ -454,7 +461,7 @@ def update_horse_weights(race: dict) -> bool:
             with open(out, encoding="utf-8") as f:
                 if json.load(f).get("complete"):
                     return True
-        html = requests.get(f"https://race.netkeiba.com/race/shutuba.html?race_id={nk}",
+        html = requests.get(f"https://{_nk_host(nk)}/race/shutuba.html?race_id={nk}",
                             headers={"User-Agent": "Mozilla/5.0"}, timeout=20).content.decode("utf-8", "replace")
         rows = re.findall(r'<tr class="[^"]*HorseList.*?</tr>', html, re.S)
         res = {}
@@ -566,11 +573,69 @@ def update_odds_nar(race: dict):
             df = pd.DataFrame(odds_list)
             df.to_csv(os.path.join(RACES_DIR, race_id, "odds.csv"), index=False, encoding="utf-8-sig")
             log.info(f"  オッズ更新: {len(odds_list)}馬")
+            # 複勝・馬連・ワイド・3連複・3連単も保存（資金配分プランの実オッズ用）
+            if os.path.isdir(os.path.join(RACES_DIR, race_id, "research")):
+                _update_combo_odds_nar(race, netkeiba_race_id, resp.text, [o["gate_number"] for o in odds_list[:4]])
         else:
             log.info("  オッズデータなし（発売前？）")
 
     except Exception as e:
         log.error(f"  オッズ更新エラー: {e}")
+
+
+def _update_combo_odds_nar(race: dict, netkeiba_race_id: str, b1_html: str, axes: list[int]):
+    """地方の組み合わせオッズを research/combo_odds.json に書く。
+    地方は API がなく、3連系は軸1頭ごとに1ページなので、人気上位4頭を含む組み合わせだけ取る。
+    ページ数を抑えるため、前日までは30分、当日は15分空ける。取れなかった券種は前回の値を残す。"""
+    import re
+    path = os.path.join(RACES_DIR, race.get("id", ""), "research", "combo_odds.json")
+    now = _now_jst()
+    out = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+        out = old.get("odds", {})
+        wait = 15 if race.get("date") == now.strftime("%Y-%m-%d") else 30
+        age = (now.replace(tzinfo=None) - datetime.strptime(old["fetched_at"][:16], "%Y-%m-%d %H:%M")).total_seconds() / 60
+        if 0 <= age < wait - 1:
+            return
+    except (OSError, ValueError, KeyError):
+        pass
+
+    new = {}
+    # 複勝: 単勝と同じページの2つ目の表（1.1 - 1.3 の低い方を使う。中央と同じ扱い）
+    tables = re.findall(r'<table[^>]*RaceOdds_HorseList_Table.*?</table>', b1_html, re.S)
+    if len(tables) > 1:
+        for tr in re.findall(r"<tr.*?</tr>", tables[1], re.S):
+            td = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip() for x in re.findall(r"<td.*?</td>", tr, re.S)]
+            m = re.match(r"([\d,.]+) ?-", td[5]) if len(td) > 5 else None
+            if m and td[1].isdigit():
+                new[f"複勝:{int(td[1])}"] = float(m.group(1).replace(",", ""))
+    pages = [("b4", "馬連", ""), ("b5", "ワイド", "")]
+    pages += [("b7", "3連複", f"&jiku={a}") for a in axes] + [("b8", "3連単", f"&jiku={a}") for a in axes]
+    for t, bt, extra in pages:
+        try:
+            time.sleep(1.2)
+            r = requests.get(f"https://nar.netkeiba.com/odds/index.html?race_id={netkeiba_race_id}&type={t}{extra}",
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            if r.status_code != 200:
+                log.warning(f"  組み合わせオッズ取得失敗 {bt}: HTTP {r.status_code}")
+                break
+            h = r.content.decode("utf-8", "replace")
+        except requests.RequestException as e:
+            log.warning(f"  組み合わせオッズ取得失敗 {bt}: {e}")
+            break
+        for nums, od in re.findall(rf'<td[^>]*id="chk_[^"]*?_{t}_c\d+_([\d_]+)"[^>]*>\s*([\d,.]+)', h):
+            v = float(od.replace(",", ""))
+            if v > 0:   # 0.0 は票が入っていない組み合わせ
+                ns = [int(x) for x in nums.split("_")]
+                new[f"{bt}:{'-'.join(map(str, ns if bt == '3連単' else sorted(ns)))}"] = v
+    if new:
+        out.update(new)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"fetched_at": now.strftime("%Y-%m-%d %H:%M:%S"), "source": "nar.netkeiba.com odds", "odds": out},
+                      f, ensure_ascii=False)
+        log.info(f"  組み合わせオッズ更新（地方）: {len(new)}件")
 
 
 def update_horse_ids(race: dict):

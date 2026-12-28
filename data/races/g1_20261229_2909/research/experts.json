@@ -1,0 +1,1800 @@
+{
+ "updated_at": "2026-12-28 13:45 JST",
+ "experts": [
+  {
+   "name": "ペナルティ・ヒデ",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ジュンゴールド": "▲",
+    "ディクテオン": "△",
+    "イッテラッシャイ": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "神部美咲（タレント）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "△",
+    "イッテラッシャイ": "△",
+    "フィンガー": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "的場文男（元騎手）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "フィンガー": "▲",
+    "ディクテオン": "△",
+    "イッテラッシャイ": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "須田鷹雄",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フィンガー": "○",
+    "フォーエバーヤング": "▲",
+    "イッテラッシャイ": "△",
+    "ディクテオン": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": "前の馬が残る展開を想定し、対抗にフィンガーを挙げた。",
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "インスタントジョンソン・じゃい",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "セラフィックコール": "○",
+    "メルカントゥール": "▲",
+    "アウトレンジ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "栗林宏（元騎手）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "フォーエバーヤング": "○",
+    "アウトレンジ": "▲",
+    "ホウオウルーレット": "☆",
+    "フィンガー": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "藤田浩貴（研究ニュース）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "フォーエバーヤング": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "一瀬恵菜",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "小林茉里奈（フリーアナウンサー）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "キムラヨウヘイ（競馬予想家）",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "△",
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬場の住人たち",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "フィンガー": "☆",
+    "ホウオウルーレット": "☆",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "uma-x 競馬攻略チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "データで読む競馬予想",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "イッテラッシャイ": "☆",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△",
+    "フィンガー": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "本命と穴馬の競馬ノート",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "メルカントゥール": "☆",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "トッパー隊長",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "鮭茶漬け",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "本気予想チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "イッテラッシャイ": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "山通信",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ウマノート",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ホウオウルーレット": "☆"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ホリデー鶴岡（日刊競馬）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬かふぇ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "きまぐれ馬爺ちゃんねる",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "アウトレンジ": "○",
+    "メルカントゥール": "☆",
+    "フォーエバーヤング": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "二頭立て競馬塾",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "△",
+    "ディクテオン": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "夢月（ウマニティ）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "△",
+    "ディクテオン": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "山崎エリカ（ウマニティ）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "フィンガー": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "わがまま新馬券ふくたん",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "○",
+    "ホウオウルーレット": "▲",
+    "フォーエバーヤング": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "らく塾亭志ら智の競馬予想ちゃんねる",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "フィンガー": "▲",
+    "イッテラッシャイ": "☆",
+    "ディクテオン": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "還暦からの競馬予想",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ホウオウルーレット": "△",
+    "フォーエバーヤング": "△",
+    "セラフィックコール": "△",
+    "アウトレンジ": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ニート王の競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "ディクテオン": "△",
+    "アウトレンジ": "△",
+    "ホウオウルーレット": "△",
+    "フィンガー": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ケイバリオ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "サイン馬券予想チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "細井記者（日刊スポーツ・SPAT4プレミアムポイント）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "ホウオウルーレット": "△",
+    "フォーエバーヤング": "△",
+    "フィンガー": "△",
+    "セラフィックコール": "△",
+    "アウトレンジ": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "激絞り競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "アウトレンジ": "○"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "材木屋専務の競馬チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "△",
+    "フォーエバーヤング": "△",
+    "セラフィックコール": "△",
+    "ホウオウルーレット": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "安井涼太",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "タイガーAI競馬予想TV",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "○"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "不死鳥の競馬ノート",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": "国内6戦6勝、大井2戦2勝の実績を本命の理由に挙げた。",
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬総合情報社シンクタンク",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "○"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "馬イニング",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "早稲田チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "△",
+    "フィンガー": "△",
+    "ディクテオン": "△",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ウマるぱ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△",
+    "ディクテオン": "△",
+    "フィンガー": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ウマロー競馬ch",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "○",
+    "アウトレンジ": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ナーツ中井（ウマキんグ）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "ディクテオン": "△",
+    "アウトレンジ": "△",
+    "メルカントゥール": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "マスターの競馬情報",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△",
+    "フィンガー": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": "フォーエバーヤングを本命にしない理由に、前走の負け方と最終追い切りを挙げた。",
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬ネコ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "クドーエルの競馬情報チャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬少年ヨシヒサ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "フィンガー": "○",
+    "アウトレンジ": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬大好きチャンネルNYD",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "メルカントゥール": "☆",
+    "フォーエバーヤング": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "馬券師タッチ",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ホウオウルーレット": "☆",
+    "ナンセイホワイト": "☆",
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△",
+    "ディクテオン": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "チロちゃんねる",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "ディクテオン": "○"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ツヨシ（ホーーースカンパニー）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "あや競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "○",
+    "フォーエバーヤング": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ふわラボ競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "○",
+    "ディクテオン": "△",
+    "フォーエバーヤング": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "アンユウの競馬予想",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "穴から狙う一攫千金競馬ドリーム",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "△",
+    "ディクテオン": "△",
+    "フィンガー": "△",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "にんじんチャンネル",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ホウオウルーレット": "☆",
+    "フィンガー": "☆",
+    "セラフィックコール": "☆",
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "お肉くん",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "メルカントゥール": "☆"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "チェルシー（VTuber）",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "コスパ最強競馬研究所",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "☆",
+    "フォーエバーヤング": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "エイシン競馬録",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "リキヲ厩舎",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "メルカントゥール": "△",
+    "ディクテオン": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Jackson競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "○",
+    "ディクテオン": "○",
+    "アウトレンジ": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "たかたか競馬愛",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "フォーエバーヤング": "○",
+    "セラフィックコール": "▲",
+    "メルカントゥール": "☆",
+    "ホウオウルーレット": "△",
+    "アウトレンジ": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "じーーたん",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "○",
+    "フォーエバーヤング": "▲",
+    "メルカントゥール": "☆"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ひでまる競馬研究所",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "フィンガー": "☆",
+    "セラフィックコール": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "おーかの競馬サイエンス",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ディクテオン": "○"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "まめたか競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "☆",
+    "ディクテオン": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ダイキチ競馬",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "ホウオウルーレット": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "GODの天啓",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "タキシード画面の競馬予想法",
+   "type": "YouTube",
+   "published": "2026/12/28",
+   "marks": {
+    "フィンガー": "◎",
+    "フォーエバーヤング": "○",
+    "アウトレンジ": "▲",
+    "メルカントゥール": "☆",
+    "ディクテオン": "△"
+   },
+   "honmei": "フィンガー",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "AI予想ヤマちゃん",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "☆",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "AI競馬予想発信",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "○",
+    "フォーエバーヤング": "○"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "瀬尾ユタカ（AI予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "セラフィックコール": "◎",
+    "ディクテオン": "○"
+   },
+   "honmei": "セラフィックコール",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ChatGPT（確率の答え合わせ）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "☆",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Gemini（確率の答え合わせ）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Claude（確率の答え合わせ）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "イッテラッシャイ": "☆",
+    "メルカントゥール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "漁師がAIいろいろ触ってみた",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬メモ【AI重賞解説】",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ミューズにお任せ競馬",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "フィンガー": "☆",
+    "メルカントゥール": "☆",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "凛々（AI競馬実験記録）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "○",
+    "ディクテオン": "○",
+    "フォーエバーヤング": "△",
+    "フィンガー": "△",
+    "ホウオウルーレット": "△",
+    "イッテラッシャイ": "△",
+    "セラフィックコール": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "青馬AI",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Claude（データ調査室）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "☆"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ChatGPT（データ調査室）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "☆"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Gemini（データ調査室）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "REINSIGHT",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "ディクテオン": "○",
+    "アウトレンジ": "▲",
+    "メルカントゥール": "☆",
+    "セラフィックコール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ペンネ（AI競馬予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎",
+    "アウトレンジ": "○",
+    "フォーエバーヤング": "▲",
+    "ホウオウルーレット": "☆",
+    "セラフィックコール": "△"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "マル（マル競馬ラボ）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "リベイクフルシティ": "☆",
+    "フィンガー": "☆",
+    "メルカントゥール": "☆",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "△",
+    "イッテラッシャイ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "競馬録（AI予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "☆",
+    "セラフィックコール": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "四角先頭（1万回シミュレーション）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ChatGPT（ごるちゃんのAI合議）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Gemini（ごるちゃんのAI合議）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "Grok（ごるちゃんのAI合議）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ゴールドサークル（ごるちゃんのAI合議）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ねいろ（AI）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "ディクテオン": "○",
+    "アウトレンジ": "▲",
+    "ホウオウルーレット": "△",
+    "メルカントゥール": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "EQUINOX Lab（AI競馬分析）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "イッテラッシャイ": "☆",
+    "セラフィックコール": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "ドゥちゃんAI競馬",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "☆",
+    "フィンガー": "△",
+    "セラフィックコール": "△",
+    "メルカントゥール": "△",
+    "リベイクフルシティ": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "安道全（AI予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "ディクテオン": "☆"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "T.C（AI予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "AI競馬の収支ノート",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "トモキン（Gemini予想）",
+   "type": "AI",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "アドレナリン競馬",
+   "type": "サイト",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "セラフィックコール": "☆",
+    "イッテラッシャイ": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "うましる",
+   "type": "サイト",
+   "published": "2026/12/28",
+   "marks": {
+    "セラフィックコール": "☆",
+    "イッテラッシャイ": "☆",
+    "フォーエバーヤング": "△",
+    "アウトレンジ": "△",
+    "ディクテオン": "△"
+   },
+   "honmei": null,
+   "reason": null,
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/"
+  },
+  {
+   "name": "日刊スポーツ 本紙",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "日刊スポーツ デスク",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ 本紙",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ デスク",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ 金子",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ 手島",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ 菊池敬太",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "サンケイスポーツ 小須田浩貴",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "セラフィックコール": "◎"
+   },
+   "honmei": "セラフィックコール",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "東京スポーツ 本紙",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "東京スポーツ 舟元祐二",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "東京スポーツ 大坂寅生",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "デイリー 本紙",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "デイリー デスク",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "メルカントゥール": "◎"
+   },
+   "honmei": "メルカントゥール",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "日刊競馬 久保木正則",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎"
+   },
+   "honmei": "アウトレンジ",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "日刊競馬 市川俊吾",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "ゴルゴ松本",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "ディクテオン": "◎"
+   },
+   "honmei": "ディクテオン",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "福原直英",
+   "type": "記者・芸能人",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": null,
+   "bets": null,
+   "source": "https://gkeiba51.com/blog-entry-tokyodaishoten.html"
+  },
+  {
+   "name": "鉄矢の競馬予想",
+   "type": "サイト",
+   "published": "2026/12/28",
+   "marks": {
+    "アウトレンジ": "◎",
+    "フォーエバーヤング": "○",
+    "ディクテオン": "▲",
+    "ホウオウルーレット": "△",
+    "セラフィックコール": "☆"
+   },
+   "honmei": "アウトレンジ",
+   "reason": "アウトレンジはJBCクラシックの勝ち方、大井2000mでの安定感、仕上がりを評価。フォーエバーヤングは力を認めつつ、海外帰りの状態を割り引いた。",
+   "bets": null,
+   "source": "https://www.keiba-jiku2.net/tokyo-daishoten-2026-yosou/"
+  },
+  {
+   "name": "競馬ナビ",
+   "type": "サイト",
+   "published": "2026/12/28",
+   "marks": {
+    "フォーエバーヤング": "◎",
+    "アウトレンジ": "○",
+    "ディクテオン": "▲",
+    "イッテラッシャイ": "☆",
+    "メルカントゥール": "△",
+    "ホウオウルーレット": "△"
+   },
+   "honmei": "フォーエバーヤング",
+   "reason": "2024年にこの舞台を勝った実績を重視。仕上がりに不安があるため、相手同士の決着も押さえる。",
+   "bets": null,
+   "source": "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026/"
+  }
+ ],
+ "odds": {},
+ "odds_fetched_at": null,
+ "weather": {
+  "forecast": "29日（火）の大井は晴れで、雨の心配はない。発走の15時40分ごろは気温11度前後、北寄りの弱い風の見込み。",
+  "track_condition": "重",
+  "note": "24日に約19mm、25日に約16mmの雨が降り、28日の発表は不良。26日以降は雨がなく晴れているが、冬は乾きが遅く、29日は重か不良のままと推定。昨年も重馬場で勝ち時計は2分4秒3だった。当日は発表馬場に自動で置き換わる。",
+  "source": "https://open-meteo.com/、https://nar.netkeiba.com/race/shutuba.html?race_id=202644122802",
+  "updated_at": "2026-12-28 13:45 JST"
+ },
+ "pace_forecast": {
+  "leaders": [
+   "フィンガー",
+   "イッテラッシャイ",
+   "フォーエバーヤング"
+  ],
+  "expected_pace": "H",
+  "comment": "逃げ候補は⑥フィンガーと⑫イッテラッシャイ。同じ大井2000mのジャパンダートクラシックでは2頭が前半3F34.0秒で競り合い、9着と16着に沈んだ。今回は⑥が内で、羽田盃・東京ダービーを逃げ切った戸崎騎手に戻るため、⑥が先手を取る可能性が高い。⑫は控えるか競るかで流れが変わる。⑤フォーエバーヤング・⑧アウトレンジ・⑭メルカントゥールが好位、⑦セラフィックコール・⑪ディクテオンが中団、③ホウオウルーレットが後方。前半3F35秒台のやや速い流れとみる（推定）。昨年は前半3F35.4秒・後半3F38.8秒で、8番手のディクテオンが差し切った。",
+  "sources": [
+   "https://db.netkeiba.com/race/202644100711/",
+   "https://db.netkeiba.com/race/202544122909/"
+  ],
+  "updated_at": "2026-12-28 13:45 JST"
+ },
+ "trends": [
+  "コース: 大井ダート2000mは外回り。最初のコーナーまで約500m、直線は386mと地方では長く、差しも届く。",
+  "人気: 過去10年で1番人気は1着4回・2着3回・3着2回・着外1回（3着内率90.0%）と信頼度が高い。2番人気は1着2回・2着2回・3着2回・着外4回（60.0%）、3番人気は1着2回・2着1回・3着1回・着外6回（40.0%）、4番人気は1着0回・2着1回・3着4回・着外5回（50.0%）。5番人気以下の勝ちは2016年の5番人気アポロケンタッキーと2025年の7番人気ディクテオンの2回で、10番人気以下の3着内はない（各年の結果から独自集計）",
+  "年齢: 3歳1着2回・2着1回・3着2回・着外18回（3着内率21.7%）、4歳1着2回・2着3回・3着2回・着外22回（24.1%）、5歳1着2回・2着2回・3着3回・着外24回（22.6%）、6歳1着2回・2着1回・3着1回・着外21回（16.0%）、7歳1着2回・2着3回・3着0回・着外13回（27.8%）と、3〜7歳はほぼ互角。8歳以上は1着0回・2着0回・3着2回・着外10回で勝ちがない（独自集計）",
+  "枠: 過去10年（2016〜2025年）の枠別成績: 7枠が1着2回・2着5回・3着0回・着外12回（3着内率36.8%）で最も良く、5枠1着3回・2着1回・3着1回・着外12回（29.4%）、4枠1着3回・2着0回・3着2回・着外13回（27.8%）が続く。2枠は1着0回・2着3回・3着0回・着外12回（20.0%）、3枠1着1回・2着0回・3着2回・着外14回（17.6%）、6枠1着1回・2着0回・3着2回・着外15回（16.7%）、8枠1着0回・2着1回・3着2回・着外17回（15.0%）。1枠は1着0回・2着0回・3着1回・着外13回（7.1%）と不振で、1・2・8枠からの勝ち馬はいない。最初のコーナーまで約500mあり、外めの枠でも位置を取りやすい（各年の結果から独自集計）",
+  "前走・ローテ: 同じ年のJBCクラシックで3着以内だった馬は3着内率73.3%、帝王賞7着以内は64.0%と、主要なダート大レースの好走馬が中心（2016〜2025年、予想サイトの集計）",
+  "脚質: 4コーナー2〜4番手の馬が1着5回・2着4回・3着5回・着外16回（3着内率46.7%）で最も良く、5〜8番手が1着4回・2着5回・3着4回・着外27回（32.5%）。逃げ切りは2017年コパノリッキーの1回だけで、9番手以下は1着0回・2着0回・3着1回・着外57回。直線は386mあり、4コーナーで中団より前にいて長く脚を使える馬が勝つ（独自集計）",
+  "所属: 過去10年の3着内率はJRA所属馬37.7%、地方所属馬5.8%。地方馬の勝ちは昨年のディクテオンだけ。"
+ ],
+ "track_bias": "28日の大井は不良の発表。24〜25日の雨が残り、砂が締まって時計は出やすい（推定）。28日のレース結果はまだ出ておらず、内外や脚質の偏りは分からない。前開催の結果もここには反映していない。",
+ "track_bias_sources": [
+  "https://nar.netkeiba.com/race/shutuba.html?race_id=202644122802"
+ ],
+ "sources": [
+  "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026-yosou-matome/",
+  "https://gkeiba51.com/blog-entry-tokyodaishoten.html",
+  "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-2026/",
+  "https://m-jockey.co.jp/keiba-navi/localrace/gradedrace/tokyo-daishoten-oikiri-2026/",
+  "https://www.keiba-jiku2.net/tokyo-daishoten-2026-yosou/",
+  "https://umasiru.com/archives/22912",
+  "https://news.yahoo.co.jp/articles/ae80fbb6ad82213c5f706d04520661f963704612",
+  "https://news.yahoo.co.jp/articles/6e65ebb37e315353511069ea3f24361a0ec791e1",
+  "https://news.netkeiba.com/?pid=news_view&no=353842",
+  "https://nar.netkeiba.com/race/shutuba.html?race_id=202644122909"
+ ]
+}
