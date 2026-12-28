@@ -1,31 +1,15 @@
 {
-  "checked_at": "2026-12-27 20:06",
-  "g1": [
-    {
-      "id": "g1_20261227_0811",
-      "name": "有馬記念",
-      "date": "2026-12-27",
-      "post_time": "15:40",
-      "netkeiba_race_id": "202606050811",
-      "entries": 16,
-      "draw_fixed": true,
-      "research": {
-        "horses_": true,
-        "experts": true,
-        "reviews": true,
-        "weights": false
-      }
-    }
-  ],
+  "checked_at": "2026-12-28 09:01",
+  "g1": [],
   "win5": [
     {
       "date": "2026-12-26",
       "race_ids": [
-        "202606050809",
-        "202609050810",
-        "202606050810",
-        "202609050811",
-        "202606050811"
+        "202606050709",
+        "202609050710",
+        "202606050710",
+        "202609050711",
+        "202606050711"
       ],
       "researched_legs": 5
     },
@@ -41,6 +25,6 @@
       "researched_legs": 5
     }
   ],
-  "fetched_ok": 11,
+  "fetched_ok": 10,
   "fetch_failed": 0
 }
